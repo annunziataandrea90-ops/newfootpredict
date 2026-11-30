@@ -411,6 +411,7 @@ function renderMatchRow(m, showLeague = false) {
         ${isStar ? '<span class="text-[9px] font-bold text-emerald-400">⭐ TOP</span>' : ''}
         ${m.lowData ? '<span class="text-[9px] text-amber-400/90" title="Pochi dati statistici">⚠️</span>' : ''}
         ${divBadge}
+        ${m.stateType === "pre" && p.audit ? `<span class="text-[9px] text-slate-300" title="${esc(p.audit.reasons.join("; "))}">${esc(p.audit.label)}</span>` : ""}
         ${m.stateType !== "pre" && !m.predictionVerified ? '<span class="text-[9px] text-amber-300">Non verificato</span>' : ""}
         ${xiBadge}
         ${injBadge}
@@ -489,8 +490,8 @@ function renderSchedule() {
     topBox.classList.remove("hidden");
     topBox.innerHTML = `
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs font-extrabold text-emerald-300 tracking-wide">🔥 SELEZIONI SOPRA SOGLIA (${st.tab.toUpperCase()})</span>
-        <button id="loadTop6SlipBtn" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-[10px] font-bold text-emerald-300">🎟️ Carica Top 6 in Schedina</button>
+        <span class="text-xs font-extrabold text-emerald-300 tracking-wide">PREVISIONI IN OSSERVAZIONE (${st.tab.toUpperCase()})</span>
+        
       </div>
       <div class="space-y-1.5">
         ${topList.map(m => {
@@ -509,23 +510,7 @@ function renderSchedule() {
           </div>`;
         }).join("")}
       </div>`;
-    document.getElementById("loadTop6SlipBtn").onclick = () => {
-      const playableTop = allFiltered.filter(m => m.stateType === "pre" && m.prediction.eligible && m.startTs > Date.now())
-        .sort((a, b) => b.prediction.rankScore - a.prediction.rankScore).slice(0, 6);
-      const chosen = playableTop;
-      if (!chosen.length) return;
-      SLIP.clear();
-      chosen.forEach(m => {
-        const code = m.prediction.bestPick.code;
-        const realOdd = m.odds?.best?.[code]?.odd || null;
-        SLIP.set(m.id, {
-          id: m.id, slug: m.slug, dp: m.dp, espnDp: m.espnDp, startTs: m.startTs,
-          leagueId: m.leagueId, leagueName: m.leagueName, home: m.home, away: m.away,
-          code, prob: m.prediction.bestPick.prob, bookOdd: realOdd, manualOdd: false, custom: false
-        });
-      });
-      saveSlip(); renderSlipBar(); renderSchedule(); openSlipModal();
-    };
+
   } else {
     topBox.classList.add("hidden");
   }
@@ -832,9 +817,9 @@ function updateModalDynamic(m, ov = {}, selectedCode = null) {
     </div>` : ""}
     <div class="grid grid-cols-2 gap-2.5">
       <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
-        <div class="text-[11px] text-slate-400">Pronostico Top · ${p.mlActive ? "ML ibrido" : "Statistico"}${p.v14Applied ? " + V14" : ""}</div>
+        <div class="text-[11px] text-slate-400">Pronostico Top · ${p.mlActive ? "ML ibrido" : "Statistico"}${p.v14Applied ? " + V15" : ""}</div>
         <div class="text-xl font-extrabold text-cyan-400">${esc(p.bestPick.code)} <span class="text-sm text-cyan-200">@${fairOdd(p.bestPick.prob)}</span></div>
-        <div class="text-[11px] text-slate-300">${esc(p.bestPick.label)} (${(p.bestPick.prob * 100).toFixed(0)}%)</div>${p.reliability ? `<div class="text-[11px] text-slate-300 mt-1">V15: ${p.eligible ? 'Controlli superati' : esc(p.reliability.reasons.join(' · ') || 'Filtro precedente non superato')} | N storico: ${p.reliability.historicalN} | limite inferiore storico: ${p.reliability.historicalLower === null ? '—' : (100*p.reliability.historicalLower).toFixed(1)+'%'}</div>` : ''}
+        <div class="text-[11px] text-slate-300">${esc(p.bestPick.label)} (${(p.bestPick.prob * 100).toFixed(0)}%)</div>
       </div>
       <div class="p-3 rounded-xl border ${cs.bg} ${cs.border}">
         <div class="text-[11px] text-slate-300">Qualità dati (indice)</div>

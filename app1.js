@@ -545,7 +545,7 @@ function attachOddsToLeagues(leagues) {
       });
       if (bestEv) {
         const parsed = extractOddsData(bestEv);
-        if (parsed) { m.odds = parsed; matched++; }
+        if (parsed) { m.odds = {...parsed, fetchedAt: cached.ts}; matched++; }
       }
     });
   });
@@ -920,10 +920,7 @@ function calcPred(m, ov = {}, useCal = true, learningModel = null) {
     p1: sumWhere(home), px: sumWhere(draw), p2: sumWhere(away),
     pO: sumWhere(over), pU: 1 - sumWhere(over), pG: sumWhere(golFn), pNG: 1 - sumWhere(golFn)
   };
-  const v13Base = { probs: v13Probs, combos: [
-    { code: "Over 1.5", prob: sumWhere(x => x.i + x.j >= 2) },
-    { code: "Under 3.5", prob: sumWhere(x => x.i + x.j <= 3) }
-  ] };
+  const v13Base = { probs: v13Probs, combos: [{code: "Over 1.5", prob: sumWhere(x => x.i+x.j>=2)}, {code: "Under 3.5", prob: sumWhere(x => x.i+x.j<=3)}] };
 
   let v14Applied = false;
   if (useCal && !learningModel && st.autoCal && typeof v14Candidate === "function" && typeof V14_DATA !== "undefined") {
@@ -933,21 +930,9 @@ function calcPred(m, ov = {}, useCal = true, learningModel = null) {
       const t1x2 = [cal["1"] / z1x2, cal["X"] / z1x2, cal["2"] / z1x2];
       const tO = Number.isFinite(cal["Over 2.5"]) ? clamp(cal["Over 2.5"], 0.05, 0.95) : null;
       const tG = Number.isFinite(cal["Gol"]) ? clamp(cal["Gol"], 0.05, 0.95) : null;
-      for (let n = 0; n < 20; n++) {
-        const cur1x2 = [sumWhere(home), sumWhere(draw), sumWhere(away)];
-        scores.forEach(x => { const idx = home(x) ? 0 : draw(x) ? 1 : 2; x.p *= t1x2[idx] / Math.max(1e-12, cur1x2[idx]); });
-        if (tO !== null) {
-          const curO = sumWhere(over);
-          scores.forEach(x => { x.p *= over(x) ? tO / Math.max(1e-12, curO) : (1 - tO) / Math.max(1e-12, 1 - curO); });
-        }
-        if (tG !== null) {
-          const curG = sumWhere(golFn);
-          scores.forEach(x => { x.p *= golFn(x) ? tG / Math.max(1e-12, curG) : (1 - tG) / Math.max(1e-12, 1 - curG); });
-        }
-      }
-      const normV14 = sumWhere(() => true);
-      scores.forEach(x => x.p /= normV14);
-      v14Applied = true;
+      const targets = [[home,t1x2[0]],[draw,t1x2[1]],[away,t1x2[2]], [over,tO],[golFn,tG], [x=>x.i+x.j>=2,cal["Over 1.5"]], [x=>x.i+x.j<=3,cal["Under 3.5"]]];
+      v14Applied = v15Project(scores, targets);
+
     }
   }
 
@@ -1010,9 +995,7 @@ function calcPred(m, ov = {}, useCal = true, learningModel = null) {
 
   const bestOddForPick = m.odds?.best?.[bestPick.code]?.odd;
   const priceOk = !bestOddForPick || (bestOddForPick * bestPick.prob >= 0.94);
-  const legacyEligible = bestPick.prob >= 0.74 && conf >= 75 && !m.lowData && marketDiv < 0.14 && priceOk;
-  const reliability = typeof v15Audit === 'function' && useCal && !learningModel ? v15Audit({pick:bestPick, sample, conf, lowData:m.lowData, validMarket, marketDiv, calibrated:v14Applied, base:buildPickMap(v13Base)[bestPick.code], final:bestPick.prob, live:m.stateType === 'pre' && Number.isFinite(m.startTs) && Date.now() < m.startTs}) : null;
-  const eligible = reliability ? legacyEligible && reliability.passed : legacyEligible;
+  const eligible = bestPick.prob >= 0.74 && conf >= 75 && !m.lowData && marketDiv < 0.14 && priceOk;
 
   let bestValue = null;
   if (m.odds?.best) {
@@ -1055,8 +1038,8 @@ function calcPred(m, ov = {}, useCal = true, learningModel = null) {
     lamH: lamH.toFixed(2), lamA: lamA.toFixed(2),
     probs: { p1, px, p2, pO, pU: 1 - pO, pG, pNG: 1 - pG },
     rawProbs, v13Base, v14Applied, marketDiv, bestValue,
-    bestPick, best1X2, ouPick, topScores, combos, confidence: conf, rankScore, eligible, reliability,
-    modelVersion: reliability ? "15.0" : "13.0", calibrated: Boolean(ml?.active || v14Applied), ml: learningModel ? ml : undefined, mlActive: Boolean(ml?.active)
+    bestPick, best1X2, ouPick, topScores, combos, confidence: conf, rankScore, eligible,
+    modelVersion: learningModel ? "13.0" : "15.0", calibrated: Boolean(ml?.active || v14Applied), ml: learningModel ? ml : undefined, mlActive: Boolean(ml?.active)
   };
 }
 
