@@ -1,0 +1,116 @@
+name: StatsBomb catalogo storico xG
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  download-xg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Acquisizione catalogo StatsBomb
+        run: |
+          python3 - <<'PY'
+          import json
+          import csv
+          import urllib.request
+          from pathlib import Path
+
+          BASE = (
+              "https://raw.githubusercontent.com/"
+              "hudl/open-data/master/data/"
+          )
+
+          def get_json(path):
+              req = urllib.request.Request(
+                  BASE + path,
+                  headers={
+                      "User-Agent": "FootPredict Research"
+                  }
+              )
+              with urllib.request.urlopen(
+                  req, timeout=60
+              ) as response:
+                  return json.load(response)
+
+          competitions = get_json("competitions.json")
+
+          output = Path("xg-catalog")
+          output.mkdir(exist_ok=True)
+
+          rows = []
+
+          for item in competitions:
+              row = {
+                  "competition_id":
+                      item["competition_id"],
+                  "season_id":
+                      item["season_id"],
+                  "country":
+                      item["country_name"],
+                  "competition":
+                      item["competition_name"],
+                  "season":
+                      item["season_name"],
+                  "gender":
+                      item["competition_gender"],
+                  "international":
+                      item["competition_international"]
+              }
+
+              rows.append(row)
+
+              print(
+                  row["country"],
+                  row["competition"],
+                  row["season"],
+                  row["gender"]
+              )
+
+          if not rows:
+              raise SystemExit("Catalogo vuoto")
+
+          with open(
+              output / "competitions.csv",
+              "w",
+              encoding="utf-8",
+              newline=""
+          ) as file:
+              writer = csv.DictWriter(
+                  file,
+                  fieldnames=list(rows[0])
+              )
+              writer.writeheader()
+              writer.writerows(rows)
+
+          summary = {
+              "source": "StatsBomb Open Data",
+              "competition_seasons": len(rows),
+              "competitions": len({
+                  r["competition_id"] for r in rows
+              }),
+              "countries": sorted({
+                  r["country"] for r in rows
+              })
+          }
+
+          (output / "report.json").write_text(
+              json.dumps(summary, indent=2),
+              encoding="utf-8"
+          )
+
+          print("\n=== RIEPILOGO ===")
+          print(json.dumps(summary, indent=2))
+          PY
+
+      - name: Archivio catalogo scaricabile
+        uses: actions/upload-artifact@v4
+        with:
+          name: statsbomb-catalog
+          path: xg-catalog/
+          retention-days: 7
+          if-no-files-found: error
