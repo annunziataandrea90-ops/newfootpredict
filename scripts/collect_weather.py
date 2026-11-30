@@ -95,28 +95,93 @@ def kickoff(row):
 
 def request_json(url, params, source, headers=None):
 
-    calls[source] += 1
+    max_attempts = 4
 
-    request = urllib.request.Request(
-        url + "?" + urllib.parse.urlencode(params),
-        headers=headers or {
-            "User-Agent": "FootPredict Research"
-        }
-    )
+    for attempt in range(1, max_attempts + 1):
 
-    with urllib.request.urlopen(
-        request, timeout=20
-    ) as response:
+        if time.monotonic() - START >= MAX_SECONDS:
+            raise RuntimeError("Limite interno raggiunto")
 
-        data = json.load(response)
+        if source == "weather" and calls["weather"] >= 500:
+            raise RuntimeError("Limite richieste raggiunto")
 
-    if data.get("error") or data.get("errors"):
+        calls[source] += 1
 
-        raise RuntimeError(
-            str(data.get("reason") or data.get("errors"))
+        request = urllib.request.Request(
+            url + "?" + urllib.parse.urlencode(params),
+            headers=headers or {
+                "User-Agent": "FootPredict Research"
+            }
         )
 
-    return data
+        try:
+
+            with urllib.request.urlopen(
+                request, timeout=40
+            ) as response:
+
+                data = json.load(response)
+
+            if data.get("error") or data.get("errors"):
+
+                raise RuntimeError(
+                    str(
+                        data.get("reason")
+                        or data.get("errors")
+                    )
+                )
+
+            return data
+
+        except urllib.error.HTTPError as error:
+
+            if error.code == 429:
+                raise
+
+            if error.code not in (
+                408, 500, 502, 503, 504
+            ):
+                raise
+
+            if attempt == max_attempts:
+                raise
+
+            print(
+                "HTTP ERROR:",
+                error.code,
+                "| Tentativo:",
+                attempt,
+                "/",
+                max_attempts
+            )
+
+        except (
+            urllib.error.URLError,
+            TimeoutError,
+            ConnectionError
+        ) as error:
+
+            if attempt == max_attempts:
+                raise
+
+            print(
+                "ERRORE CONNESSIONE:",
+                str(error),
+                "| Tentativo:",
+                attempt,
+                "/",
+                max_attempts
+            )
+
+        delay = 5 * (2 ** (attempt - 1))
+
+        print(
+            "Nuovo tentativo tra",
+            delay,
+            "secondi"
+        )
+
+        time.sleep(delay)
 
 
 def save_results():
