@@ -1,579 +1,128 @@
-name: Download storico meteorologico
-
-on:
-  workflow_dispatch:
-    inputs:
-      league:
-        description: Campionato da acquisire
-        required: true
-        default: "135"
-        type: choice
-        options:
-          - "135"
-          - "39"
-          - "78"
-          - "140"
-          - "61"
-          - "88"
-      mode:
-        description: Modalita acquisizione
-        required: true
-        default: "test"
-        type: choice
-        options:
-          - test
-          - full
-
-permissions:
-  contents: read
-
-concurrency:
-  group: weather-download
-  cancel-in-progress: false
-
-jobs:
-  download-weather:
-    runs-on: ubuntu-latest
-    timeout-minutes: 180
-
-    steps:
-      - name: Acquisizione storico meteo
-        env:
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-          LEAGUE_ID: ${{ inputs.league }}
-          MODE: ${{ inputs.mode }}
-          PYTHONUNBUFFERED: "1"
-        run: |
-          python3 -u - <<'PY'
-          import os
-          import csv
-          import json
-          import time
-          import urllib.request
-          import urllib.parse
-          import urllib.error
-          import unicodedata
-
-          from collections import defaultdict, Counter
-          from datetime import datetime, timezone
-          from pathlib import Path
-
-          KEY = os.environ["API_FOOTBALL_KEY"]
-          LEAGUE_ID = int(os.environ["LEAGUE_ID"])
-          MODE = os.environ["MODE"]
-
-          LEAGUES = {
-              135: ("Serie A", "IT"),
-              39: ("Premier League", "GB"),
-              78: ("Bundesliga", "DE"),
-              140: ("La Liga", "ES"),
-              61: ("Ligue 1", "FR"),
-              88: ("Eredivisie", "NL")
-          }
-
-          LEAGUE, COUNTRY = LEAGUES[LEAGUE_ID]
-
-          FOOTBALL = (
-              "https://v3.football.api-sports.io"
-          )
-
-          GEO = (
-              "https://geocoding-api.open-meteo.com"
-              "/v1/search"
-          )
-
-          WEATHER = (
-              "https://previous-runs-api.open-meteo.com"
-              "/v1/forecast"
-          )
-
-          VARIABLES = [
-              "temperature_2m",
-              "relative_humidity_2m",
-              "precipitation",
-              "rain",
-              "snowfall",
-              "wind_speed_10m"
-          ]
-
-          HOURLY = [
-              v + "_previous_day1"
-              for v in VARIABLES
-          ]
-
-          output = Path("weather-data")
-          output.mkdir(exist_ok=True)
-
-          errors = []
-          rows = []
-          calls = Counter()
-          locations = {}
-          groups = defaultdict(list)
-
-          deadline = time.monotonic() + 150 * 60
-
-          class StopDownload(Exception):
-              pass
-
-          def request_json(url, params, source, headers=None):
-
-              if time.monotonic() >= deadline:
-                  raise StopDownload("Limite interno raggiunto")
-
-              if calls["geo"] + calls["weather"] >= 500:
-                  raise StopDownload("Limite richieste raggiunto")
-
-              time.sleep(2)
-
-              calls[source] += 1
-
-              req = urllib.request.Request(
-                  url + "?" + urllib.parse.urlencode(params),
-                  headers=headers or {
-                      "User-Agent": "FootPredict Research"
-                  }
-              )
-
-              try:
-                  with urllib.request.urlopen(
-                      req, timeout=20
-                  ) as response:
-                      data = json.load(response)
-
-              except urllib.error.HTTPError as e:
-
-                  if e.code == 429:
-                      raise StopDownload(
-                          "HTTP 429: limite servizio raggiunto"
-                      )
-
-                  raise
-
-              if data.get("error") or data.get("errors"):
-                  raise ValueError(
-                      str(
-                          data.get("reason")
-                          or data.get("errors")
-                      )
-                  )
-
-              return data
-
-          def normalize(value):
-
-              value = unicodedata.normalize(
-                  "NFKD", str(value)
-              )
-
-              return "".join(
-                  c for c in value
-                  if not unicodedata.combining(c)
-                  and c.isalnum()
-              ).casefold()
-
-          def save_progress():
-
-              if not rows:
-                  return
-
-              fields = sorted({
-                  field
-                  for row in rows
-                  for field in row
-              })
-
-              temp = output / "weather_matches.tmp"
-
-              with temp.open(
-                  "w",
-                  newline="",
-                  encoding="utf-8"
-              ) as f:
-
-                  writer = csv.DictWriter(
-                      f, fieldnames=fields
-                  )
-
-                  writer.writeheader()
-                  writer.writerows(rows)
-
-              temp.replace(
-                  output / "weather_matches.csv"
-              )
-
-              complete = sum(
-                  r.get("weather_status") == "complete"
-                  for r in rows
-              )
-
-              summary = {
-                  "league": LEAGUE,
-                  "season": 2024,
-                  "mode": MODE,
-                  "matches": len(rows),
-                  "weather_complete": complete,
-                  "coverage_pct": round(
-                      100 * complete / len(rows), 2
-                  ),
-                  "status_counts": dict(Counter(
-                      r.get("weather_status", "pending")
-                      for r in rows
-                  )),
-                  "requests": dict(calls),
-                  "location_precision": "city_proxy",
-                  "forecast_lead_hours": 24,
-                  "errors": len(errors)
-              }
-
-              (output / "report.json").write_text(
-                  json.dumps(summary, indent=2),
-                  encoding="utf-8"
-              )
-
-              (output / "errors.json").write_text(
-                  json.dumps(errors, indent=2),
-                  encoding="utf-8"
-              )
-
-          print("Campionato:", LEAGUE)
-          print("Modalita:", MODE)
+              if rows:
+                  fields = sorted({field for row in rows for field in row})
+                  temp = output / 'weather_matches.tmp'
+                  with temp.open('w', newline='', encoding='utf-8') as f:
+                      writer = csv.DictWriter(f, fieldnames=fields)
+                      writer.writeheader()
+                      writer.writerows(rows)
+                  temp.replace(output / 'weather_matches.csv')
+              counts = Counter(r['weather_status'] for r in rows)
+              complete = counts['complete']
+              summary = {'league': LEAGUE, 'season': SEASON, 'mode': MODE,
+                         'matches': len(rows), 'weather_complete': complete,
+                         'coverage_pct': round(100 * complete / len(rows), 2) if rows else 0,
+                         'status_counts': dict(counts), 'requests': dict(calls),
+                         'location_precision': 'city_proxy', 'forecast_lead_hours': 24,
+                         'interrupted': interrupted, 'errors': len(errors)}
+              (output / 'report.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')
+              (output / 'errors.json').write_text(json.dumps(errors, indent=2), encoding='utf-8')
+              return summary
 
           try:
-
-              data = request_json(
-                  FOOTBALL + "/fixtures",
-                  {
-                      "league": LEAGUE_ID,
-                      "season": 2024,
-                      "timezone": "UTC"
-                  },
-                  "football",
-                  {"x-apisports-key": KEY}
-              )
-
+              print('Campionato:', LEAGUE, '| Modalita:', MODE)
+              if COUNTRY not in CITY_COORDINATES:
+                  raise StopDownload('Coordinate di questo campionato non ancora predisposte. Selezionare 135.')
+              if not KEY:
+                  raise StopDownload('Secret API_FOOTBALL_KEY assente')
+              data = request_json(FOOTBALL, {'league': LEAGUE_ID, 'season': SEASON,
+                                           'timezone': 'UTC'}, 'football',
+                                  {'x-apisports-key': KEY})
               seen = set()
-
-              for item in data.get("response", []):
-
-                  fixture = item["fixture"]
-
-                  if fixture["status"]["short"] != "FT":
+              for item in data.get('response', []):
+                  fixture = item['fixture']
+                  if fixture['status']['short'] != 'FT' or fixture['id'] in seen:
                       continue
-
-                  if fixture["id"] in seen:
-                      continue
-
-                  seen.add(fixture["id"])
-
-                  venue = fixture.get("venue") or {}
-
-                  rows.append({
-                      "fixture_id": fixture["id"],
-                      "league": LEAGUE,
-                      "league_id": LEAGUE_ID,
-                      "season": 2024,
-                      "kickoff_utc": fixture["date"],
-                      "venue": venue.get("name"),
-                      "city": venue.get("city"),
-                      "home": item["teams"]["home"]["name"],
-                      "away": item["teams"]["away"]["name"],
-                      "home_goals": item["goals"]["home"],
-                      "away_goals": item["goals"]["away"],
-                      "weather_status": "pending"
-                  })
-
-              if MODE == "test":
-
-                  rows.sort(
-                      key=lambda x: x["kickoff_utc"],
-                      reverse=True
-                  )
-
+                  seen.add(fixture['id'])
+                  venue = fixture.get('venue') or {}
+                  rows.append({'fixture_id': fixture['id'], 'league': LEAGUE,
+                               'league_id': LEAGUE_ID, 'season': SEASON,
+                               'kickoff_utc': fixture['date'], 'venue_id': venue.get('id'),
+                               'venue': venue.get('name'), 'city': venue.get('city'),
+                               'home': item['teams']['home']['name'],
+                               'away': item['teams']['away']['name'],
+                               'home_goals': item['goals']['home'],
+                               'away_goals': item['goals']['away'], 'weather_status': 'pending'})
+              rows.sort(key=lambda r: (kickoff(r), r['fixture_id']), reverse=True)
+              if MODE == 'test':
                   rows = rows[:10]
-
-              print("Partite selezionate:", len(rows))
-
+              print('Partite selezionate:', len(rows))
               if not rows:
-                  raise ValueError("Nessuna partita disponibile")
-
-              save_progress()
-
+                  raise StopDownload('Nessuna partita disponibile')
               for row in rows:
-
-                  city = row["city"]
-
-                  if not city:
-                      row["weather_status"] = "missing_city"
+                  city = row['city']
+                  coords = CITY_COORDINATES[COUNTRY].get(normalize(city))
+                  if coords is None:
+                      row['weather_status'] = 'missing_coordinates' if city else 'missing_city'
+                      errors.append({'stage': 'coordinates', 'city': city,
+                                     'fixture_id': row['fixture_id'], 'error': 'City not in mapping'})
                       continue
-
-                  if city not in locations:
-
-                      locations[city] = None
-
-                      try:
-
-                          geo = request_json(
-                              GEO,
-                              {
-                                  "name": city,
-                                  "countryCode": COUNTRY,
-                                  "count": 20,
-                                  "language": "en"
-                              },
-                              "geo"
-                          )
-
-                          candidates = [
-                              p for p in geo.get("results", [])
-                              if p.get("country_code") == COUNTRY
-                              and normalize(p.get("name", ""))
-                                  == normalize(city)
-                          ]
-
-                          if len(candidates) != 1:
-                              raise ValueError(
-                                  "Localita assente o ambigua"
-                              )
-
-                          p = candidates[0]
-
-                          locations[city] = (
-                              p["latitude"],
-                              p["longitude"]
-                          )
-
-                      except StopDownload:
-                          raise
-
-                      except Exception as e:
-
-                          errors.append({
-                              "stage": "geocoding",
-                              "city": city,
-                              "error": str(e)
-                          })
-
-                  coords = locations[city]
-
-                  if not coords:
-
-                      row["weather_status"] = (
-                          "missing_coordinates"
-                      )
-
-                      continue
-
                   lat, lon = coords
-
-                  row["latitude"] = lat
-                  row["longitude"] = lon
-                  row["location_precision"] = "city_proxy"
-
-                  dt = datetime.fromisoformat(
-                      row["kickoff_utc"].replace(
-                          "Z", "+00:00"
-                      )
-                  ).astimezone(timezone.utc)
-
-                  groups[
-                      (lat, lon, dt.year, dt.month)
-                  ].append(row)
-
+                  row.update(latitude=lat, longitude=lon, location_precision='city_proxy',
+                             coordinate_source='static_city_mapping')
+                  dt = kickoff(row)
+                  groups[(lat, lon, dt.year, dt.month)].append(row)
               save_progress()
-
-              print("Gruppi meteo:", len(groups))
-
-              for number, (group, matches) in enumerate(
-                  groups.items(), 1
-              ):
-
+              print('Gruppi meteo:', len(groups))
+              for number, (group, matches) in enumerate(groups.items(), 1):
                   lat, lon, year, month = group
-
-                  dates = [
-                      datetime.fromisoformat(
-                          r["kickoff_utc"].replace(
-                              "Z", "+00:00"
-                          )
-                      ).astimezone(timezone.utc).date()
-                      for r in matches
-                  ]
-
+                  dates = [kickoff(r).date() for r in matches]
                   try:
-
-                      weather = request_json(
-                          WEATHER,
-                          {
-                              "latitude": lat,
-                              "longitude": lon,
-                              "start_date": min(dates).isoformat(),
-                              "end_date": max(dates).isoformat(),
-                              "hourly": ",".join(HOURLY),
-                              "timezone": "GMT",
-                              "temperature_unit": "celsius",
-                              "wind_speed_unit": "kmh",
-                              "precipitation_unit": "mm"
-                          },
-                          "weather"
-                      )
-
-                      hourly = weather.get("hourly", {})
-
-                      lookup = {
-                          t[:16]: i
-                          for i, t in enumerate(
-                              hourly.get("time", [])
-                          )
-                      }
-
+                      weather = request_json(WEATHER, {
+                          'latitude': lat, 'longitude': lon,
+                          'start_date': min(dates).isoformat(), 'end_date': max(dates).isoformat(),
+                          'hourly': ','.join(HOURLY), 'timezone': 'GMT',
+                          'temperature_unit': 'celsius', 'wind_speed_unit': 'kmh',
+                          'precipitation_unit': 'mm'}, 'weather')
+                      hourly = weather.get('hourly', {})
+                      lookup = {t[:16]: i for i, t in enumerate(hourly.get('time', []))}
                       for row in matches:
-
-                          dt = datetime.fromisoformat(
-                              row["kickoff_utc"].replace(
-                                  "Z", "+00:00"
-                              )
-                          ).astimezone(timezone.utc)
-
-                          target = dt.replace(
-                              minute=0,
-                              second=0,
-                              microsecond=0
-                          )
-
-                          row["weather_valid_time_utc"] = (
-                              target.isoformat()
-                          )
-
-                          row["weather_lead_hours"] = 24
-
-                          row["weather_source"] = (
-                              "Open-Meteo Previous Runs API"
-                          )
-
-                          idx = lookup.get(
-                              target.strftime("%Y-%m-%dT%H:%M")
-                          )
-
+                          target = kickoff(row).replace(minute=0, second=0, microsecond=0)
+                          row.update(weather_valid_time_utc=target.isoformat(), weather_lead_hours=24,
+                                     weather_source='Open-Meteo Previous Runs API')
+                          idx = lookup.get(target.strftime('%Y-%m-%dT%H:%M'))
                           if idx is None:
-
-                              row["weather_status"] = (
-                                  "missing_hour"
-                              )
-
+                              row['weather_status'] = 'missing_hour'
                               continue
-
                           valid = 0
-
                           for variable in VARIABLES:
-
-                              series = hourly.get(
-                                  variable + "_previous_day1",
-                                  []
-                              )
-
-                              value = (
-                                  series[idx]
-                                  if idx < len(series)
-                                  else None
-                              )
-
+                              series = hourly.get(variable + '_previous_day1') or []
+                              value = series[idx] if idx < len(series) else None
                               row[variable] = value
-
                               valid += int(value is not None)
-
-                          if valid == len(VARIABLES):
-
-                              row["weather_status"] = "complete"
-
-                          elif valid:
-
-                              row["weather_status"] = "partial"
-
-                          else:
-
-                              row["weather_status"] = "missing"
-
-                      print(
-                          "Gruppo", number, "/", len(groups),
-                          "| Partite:", len(matches),
-                          "| Complete totali:",
-                          sum(
-                              r["weather_status"] == "complete"
-                              for r in rows
-                          )
-                      )
-
+                          row['weather_status'] = ('complete' if valid == len(VARIABLES)
+                                                   else 'partial' if valid else 'missing')
                   except StopDownload:
                       raise
-
                   except Exception as e:
-
                       for row in matches:
-
-                          row["weather_status"] = (
-                              "download_error"
-                          )
-
-                      errors.append({
-                          "stage": "weather",
-                          "group": str(group),
-                          "error": str(e)
-                      })
-
-                      print("ERRORE:", str(e))
-
-                  save_progress()
-
+                          row['weather_status'] = 'download_error'
+                      errors.append({'stage': 'weather', 'group': str(group), 'error': str(e)})
+                      print('ERRORE:', str(e))
+                  summary = save_progress()
+                  print('Gruppo', number, '/', len(groups), '| Partite:', len(matches),
+                        '| Complete totali:', summary['weather_complete'])
           except Exception as e:
-
-              errors.append({
-                  "stage": "execution",
-                  "error": str(e)
-              })
-
-              print("ACQUISIZIONE INTERROTTA:", str(e))
-
+              interrupted = True
+              errors.append({'stage': 'execution', 'error': str(e)})
+              print('ACQUISIZIONE INTERROTTA:', str(e))
           finally:
-
               for row in rows:
-
-                  if row["weather_status"] == "pending":
-
-                      row["weather_status"] = "not_processed"
-
-              save_progress()
-
-              (output / "SOURCE.txt").write_text(
-                  "Source: Open-Meteo\n"
-                  "https://open-meteo.com/\n"
-                  "CC BY 4.0\n"
-                  "Coordinates: city proxy.\n"
-                  "Historical forecasts: previous_day1.\n",
-                  encoding="utf-8"
-              )
-
-              report = output / "report.json"
-
-              if report.exists():
-
-                  print("\n=== RIEPILOGO ===")
-                  print(report.read_text())
-
-              if not any(
-                  r.get("weather_status") == "complete"
-                  for r in rows
-              ):
-
-                  raise SystemExit(
-                      "Nessuna partita con meteo completo"
-                  )
-
+                  if row['weather_status'] == 'pending':
+                      row['weather_status'] = 'not_processed'
+              summary = save_progress()
+              (output / 'SOURCE.txt').write_text(
+                  'Weather data: Open-Meteo https://open-meteo.com/\nCC BY 4.0\n'
+                  'Coordinates: approximate city centres, not stadiums.\n'
+                  'Historical forecasts: previous_day1; nominal lead relative to valid hour.\n',
+                  encoding='utf-8')
+              print('\n=== RIEPILOGO ===')
+              print(json.dumps(summary, indent=2))
+          if interrupted or not summary['weather_complete']:
+              raise SystemExit('Acquisizione interrotta o nessuna partita con meteo completo')
+          if summary['coverage_pct'] < 100:
+              print('ATTENZIONE: copertura parziale, consultare report.json ed errors.json')
           PY
 
       - name: Pubblica archivio meteorologico
         if: always()
         uses: actions/upload-artifact@v4
-        with:
-          name: weather-${{ inputs.league }}-${{ inputs.mode }}
-          path: weather-data/
-          retention-days: 7
-          if-no-files-found: warn
