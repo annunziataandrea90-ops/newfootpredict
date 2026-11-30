@@ -1,0 +1,143 @@
+name: Test dati avanzati API-Football
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-advanced:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Verifica quote e statistiche avanzate
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import json
+          import time
+          import urllib.request
+          import urllib.parse
+          from datetime import datetime, timezone, timedelta
+
+          KEY = os.environ["API_FOOTBALL_KEY"]
+          BASE = "https://v3.football.api-sports.io"
+          calls = 0
+
+          def api(endpoint, **params):
+              global calls
+              time.sleep(7)
+              calls += 1
+
+              url = BASE + "/" + endpoint
+              if params:
+                  url += "?" + urllib.parse.urlencode(params)
+
+              req = urllib.request.Request(
+                  url,
+                  headers={"x-apisports-key": KEY}
+              )
+
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      data = json.load(r)
+                      remaining = r.headers.get(
+                          "x-ratelimit-requests-remaining"
+                      )
+
+                  if data.get("errors"):
+                      print("API ERROR:", endpoint, data["errors"])
+                      return {}
+
+                  print(endpoint,
+                        "| Record:", data.get("results"),
+                        "| Rimanenti:", remaining)
+
+                  return data
+
+              except Exception as e:
+                  print("ERRORE:", endpoint, str(e))
+                  return {}
+
+          today = datetime.now(timezone.utc).date()
+          yesterday = today - timedelta(days=1)
+
+          print("\n=== DISPONIBILITA QUOTE ===")
+
+          odds = api("odds", date=str(today), page=1)
+          print("Paginazione:", odds.get("paging"))
+
+          markets = set()
+          bookmakers = set()
+
+          for match in odds.get("response", []):
+              for bookmaker in match.get("bookmakers", []):
+                  bookmakers.add(bookmaker["name"])
+
+                  for bet in bookmaker.get("bets", []):
+                      markets.add(bet["name"])
+
+          print("Bookmaker rilevati:", len(bookmakers))
+          print("Tipologie di mercato:", sorted(markets))
+
+          print("\n=== STATISTICHE AVANZATE ===")
+
+          results = api("fixtures", date=str(yesterday))
+
+          major_leagues = [135, 39, 140, 78, 61, 88]
+
+          finished = [
+              f for f in results.get("response", [])
+              if f["fixture"]["status"]["short"] == "FT"
+              and f["league"]["id"] in major_leagues
+          ]
+
+          print("Partite campionati campione:", len(finished))
+
+          selected = []
+          seen_leagues = set()
+
+          for match in finished:
+              league = match["league"]["id"]
+              if league not in seen_leagues:
+                  selected.append(match)
+                  seen_leagues.add(league)
+
+          for match in selected[:6]:
+              fixture_id = match["fixture"]["id"]
+
+              print("\nCampionato:", match["league"]["name"])
+
+              stats = api(
+                  "fixtures/statistics",
+                  fixture=fixture_id
+              )
+
+              fields = {}
+
+              for team in stats.get("response", []):
+                  for item in team.get("statistics", []):
+                      field = item["type"]
+                      value = item["value"]
+                      fields.setdefault(field, []).append(value)
+
+              print("Statistiche disponibili:")
+              for field, values in sorted(fields.items()):
+                  print(field, ":", values)
+
+              xg_fields = [
+                  field for field in fields
+                  if "expected" in field.lower()
+                  or "xg" in field.lower()
+              ]
+
+              print("Campi xG:",
+                    {field: fields[field] for field in xg_fields})
+
+          print("\n=== FINE TEST ===")
+          print("Chiamate tentate:", calls)
+          PY
