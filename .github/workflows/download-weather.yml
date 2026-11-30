@@ -1,96 +1,48 @@
 name: Download storico meteorologico
-
-"on":
+'on':
   workflow_dispatch:
     inputs:
       league:
-        description: "Campionato da acquisire (solo Serie A supportata)"
+        description: Campionato da acquisire (solo Serie A supportata)
         required: true
-        default: "135"
+        default: '135'
         type: choice
         options:
-          - "135"
+        - '135'
       mode:
         description: Modalita acquisizione
         required: true
         default: test
         type: choice
         options:
-          - test
-          - full
-
+        - test
+        - full
 permissions:
   contents: read
-
 concurrency:
   group: weather-download
   cancel-in-progress: false
-
 jobs:
   download-weather:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
-      - name: Acquisizione storico meteo
-        env:
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-          LEAGUE_ID: ${{ inputs.league }}
-          MODE: ${{ inputs.mode }}
-          PYTHONUNBUFFERED: "1"
-        run: |
-          python3 -u - <<'PY'
-          import os
-          import csv
-          import json
-          import time
-          import urllib.request
-          import urllib.parse
-          import urllib.error
-          import unicodedata
-          from collections import defaultdict, Counter
-          from datetime import datetime, timezone
-          from pathlib import Path
-
-          KEY = os.environ['API_FOOTBALL_KEY']
-          LEAGUE_ID = int(os.environ['LEAGUE_ID'])
-          MODE = os.environ['MODE']
-          LEAGUES = {135: ('Serie A', 'IT'), 39: ('Premier League', 'GB'),
-                     78: ('Bundesliga', 'DE'), 140: ('La Liga', 'ES'),
-                     61: ('Ligue 1', 'FR'), 88: ('Eredivisie', 'NL')}
-          LEAGUE, COUNTRY = LEAGUES[LEAGUE_ID]
-          SEASON = 2024
-
-          # Approximate city centres, not stadium coordinates.
-          CITY_COORDINATES = {'IT': {
-              'roma': (41.9028, 12.4964), 'rome': (41.9028, 12.4964),
-              'milano': (45.4642, 9.1900), 'milan': (45.4642, 9.1900),
-              'napoli': (40.8518, 14.2681), 'naples': (40.8518, 14.2681),
-              'torino': (45.0703, 7.6869), 'turin': (45.0703, 7.6869),
-              'bergamo': (45.6983, 9.6773), 'bologna': (44.4949, 11.3426),
-              'udine': (46.0711, 13.2346), 'venezia': (45.4408, 12.3155),
-              'venice': (45.4408, 12.3155), 'empoli': (43.7170, 10.9476),
-              'como': (45.8081, 9.0852), 'monza': (45.5845, 9.2744),
-              'parma': (44.8015, 10.3279), 'genova': (44.4056, 8.9463),
-              'genoa': (44.4056, 8.9463), 'firenze': (43.7696, 11.2558),
-              'florence': (43.7696, 11.2558), 'cagliari': (39.2238, 9.1217),
-              'lecce': (40.3515, 18.1750), 'verona': (45.4384, 10.9916)
-          }}
-          FOOTBALL = 'https://v3.football.api-sports.io/fixtures'
-          WEATHER = 'https://previous-runs-api.open-meteo.com/v1/forecast'
-          VARIABLES = ['temperature_2m', 'relative_humidity_2m',
-                       'precipitation', 'rain', 'snowfall', 'wind_speed_10m']
-          HOURLY = [v + '_previous_day1' for v in VARIABLES]
-          output = Path('weather-data')
-          output.mkdir(exist_ok=True)
-          rows, errors = [], []
-          calls = Counter({'football': 0, 'geo': 0, 'weather': 0})
-          groups = defaultdict(list)
-          deadline = time.monotonic() + 150 * 60
-          interrupted = False
-
-          class StopDownload(Exception):
-              pass
-
-          def request_json(url, params, source, headers=None):
-              if time.monotonic() >= deadline:
-                  raise StopDownload('Limite interno raggiunto')
+    - name: Scarica sorgenti
+      uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - name: Acquisizione storico meteo
+      env:
+        API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        LEAGUE_ID: ${{ inputs.league }}
+        MODE: ${{ inputs.mode }}
+        PYTHONUNBUFFERED: '1'
+      run: python3 -u scripts/collect_weather.py
+    - name: Pubblica archivio meteorologico
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: weather-${{ inputs.league }}-${{ inputs.mode }}
+        path: weather-data/
+        retention-days: 7
+        if-no-files-found: warn
