@@ -1,0 +1,56 @@
+name: Test API-Football
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Verifica connessione API-Football
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import json
+          import urllib.request
+
+          key = os.environ.get("API_FOOTBALL_KEY")
+
+          if not key:
+              raise SystemExit("ERRORE: Secret non disponibile")
+
+          req = urllib.request.Request(
+              "https://v3.football.api-sports.io/status",
+              headers={"x-apisports-key": key}
+          )
+
+          with urllib.request.urlopen(req, timeout=30) as response:
+              data = json.load(response)
+
+          if data.get("errors"):
+              raise SystemExit("ERRORE: API non autorizzata o non disponibile")
+
+          status = data.get("response", {})
+
+          if not isinstance(status, dict) or "subscription" not in status:
+              raise SystemExit("ERRORE: Risposta API inattesa")
+
+          subscription = status.get("subscription", {})
+          requests = status.get("requests", {})
+
+          print("CONNESSIONE API-FOOTBALL RIUSCITA")
+          print("Piano:", subscription.get("plan"))
+          print("Abbonamento attivo:", subscription.get("active"))
+          print("Richieste utilizzate:", requests.get("current"))
+          print("Limite giornaliero:", requests.get("limit_day"))
+
+          if not subscription.get("active"):
+              raise SystemExit("ERRORE: Abbonamento non attivo")
+          PY
