@@ -1,0 +1,123 @@
+name: Test copertura API-Football
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Analisi disponibilita dati
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import json
+          import time
+          import urllib.request
+          import urllib.parse
+          from datetime import datetime, timezone, timedelta
+
+          KEY = os.environ["API_FOOTBALL_KEY"]
+          BASE = "https://v3.football.api-sports.io"
+          calls = 0
+
+          def api(endpoint, **params):
+              global calls
+              time.sleep(6)
+              calls += 1
+              url = BASE + "/" + endpoint
+              if params:
+                  url += "?" + urllib.parse.urlencode(params)
+
+              req = urllib.request.Request(
+                  url,
+                  headers={"x-apisports-key": KEY}
+              )
+
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      data = json.load(r)
+
+                  if data.get("errors"):
+                      print("API ERROR:", endpoint, data["errors"])
+                      return []
+
+                  response = data.get("response", [])
+                  print(endpoint, "- record:", len(response))
+                  return response
+
+              except Exception as e:
+                  print("ERRORE:", endpoint, str(e))
+                  return []
+
+          print("=== COMPETIZIONI ===")
+          leagues = api("leagues")
+          print("Competizioni disponibili:", len(leagues))
+
+          for league_id in [135, 39, 140, 78, 61, 88]:
+              for item in leagues:
+                  if item["league"]["id"] != league_id:
+                      continue
+
+                  print("\nCampionato:", item["league"]["name"])
+                  seasons = item.get("seasons", [])
+                  print("Stagioni:", [s["year"] for s in seasons])
+
+                  current = [
+                      s for s in seasons if s.get("current")
+                  ]
+
+                  if current:
+                      print("Copertura:",
+                            json.dumps(current[0].get("coverage", {})))
+
+          print("\n=== PARTITE ODIERNE ===")
+          today = datetime.now(timezone.utc).date()
+          fixtures = api("fixtures", date=str(today))
+
+          print("Partite:", len(fixtures))
+          print("Competizioni odierne:",
+                len({f["league"]["id"] for f in fixtures}))
+
+          print("\n=== RISULTATI DI IERI ===")
+          yesterday = today - timedelta(days=1)
+          results = api("fixtures", date=str(yesterday))
+
+          finished = [
+              f for f in results
+              if f["fixture"]["status"]["short"] == "FT"
+          ]
+
+          print("Partite terminate:", len(finished))
+
+          if finished:
+              fixture_id = finished[0]["fixture"]["id"]
+
+              print("\n=== STATISTICHE PARTITA ===")
+              api("fixtures/statistics", fixture=fixture_id)
+
+              print("\n=== FORMAZIONI ===")
+              api("fixtures/lineups", fixture=fixture_id)
+
+          print("\n=== INFORTUNI ===")
+          api("injuries", date=str(today))
+
+          print("\n=== DISPONIBILITA STORICO ===")
+          for year in [2016, 2020, 2023, 2024, 2025, 2026]:
+              matches = api(
+                  "fixtures",
+                  league=135,
+                  season=year
+              )
+              print("Serie A", year, "partite:", len(matches))
+
+          print("\n=== FINE TEST ===")
+          print("Chiamate tentate:", calls)
+          PY
