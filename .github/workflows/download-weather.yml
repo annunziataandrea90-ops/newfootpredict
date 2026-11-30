@@ -1,48 +1,76 @@
 name: Download storico meteorologico
-'on':
+
+"on":
   workflow_dispatch:
     inputs:
       league:
-        description: Campionato da acquisire (solo Serie A supportata)
+        description: "Campionato"
         required: true
-        default: '135'
+        default: "135"
         type: choice
         options:
-        - '135'
+          - "135"
+
       mode:
-        description: Modalita acquisizione
+        description: "Modalita acquisizione"
         required: true
-        default: test
+        default: "test"
         type: choice
         options:
-        - test
-        - full
+          - "test"
+          - "full"
+
 permissions:
   contents: read
+
 concurrency:
   group: weather-download
   cancel-in-progress: false
+
 jobs:
   download-weather:
     runs-on: ubuntu-latest
     timeout-minutes: 180
+
     steps:
-    - name: Scarica sorgenti
-      uses: actions/checkout@v4
-      with:
-        persist-credentials: false
-    - name: Acquisizione storico meteo
-      env:
-        API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-        LEAGUE_ID: ${{ inputs.league }}
-        MODE: ${{ inputs.mode }}
-        PYTHONUNBUFFERED: '1'
-      run: python3 -u scripts/collect_weather.py
-    - name: Pubblica archivio meteorologico
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: weather-${{ inputs.league }}-${{ inputs.mode }}
-        path: weather-data/
-        retention-days: 7
-        if-no-files-found: warn
+
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Verifica struttura repository
+        run: |
+          echo "=== DIRECTORY CORRENTE ==="
+          pwd
+          echo "=== FILE DISPONIBILI ==="
+          ls -la
+          echo "=== CARTELLA SCRIPTS ==="
+          ls -la scripts
+          echo "=== VERSIONE PYTHON ==="
+          python3 --version
+          echo "=== VERIFICA FILE PYTHON ==="
+          test -f scripts/collect_weather.py
+          echo "File Python trovato"
+          echo "=== CONTROLLO SINTASSI PYTHON ==="
+          python3 -m py_compile scripts/collect_weather.py
+          echo "Sintassi Python corretta"
+
+      - name: Acquisizione storico meteo
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          LEAGUE_ID: ${{ inputs.league }}
+          MODE: ${{ inputs.mode }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          mkdir -p weather-data
+          python3 -u scripts/collect_weather.py
+
+      - name: Pubblica archivio meteorologico
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: weather-${{ inputs.league }}-${{ inputs.mode }}
+          path: weather-data/
+          retention-days: 7
+          if-no-files-found: warn
