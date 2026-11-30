@@ -1,0 +1,169 @@
+name: Download Football-Data storico
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  download-history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Download e verifica dataset
+        run: |
+          python3 - <<'PY'
+          import csv
+          import io
+          import json
+          import time
+          import urllib.request
+          import zipfile
+          from pathlib import Path
+
+          BASE = "https://www.football-data.co.uk/mmz4281"
+
+          LEAGUES = [
+              "I1", "I2",
+              "E0", "E1", "E2", "E3", "EC",
+              "D1", "D2",
+              "SP1", "SP2",
+              "F1", "F2",
+              "N1", "B1", "P1", "T1", "G1",
+              "SC0", "SC1", "SC2", "SC3"
+          ]
+
+          SEASONS = [
+              f"{y % 100:02d}{(y + 1) % 100:02d}"
+              for y in range(2016, 2027)
+          ]
+
+          output = Path("football-data")
+          output.mkdir(exist_ok=True)
+
+          report = []
+          errors = []
+
+          for season in SEASONS:
+              for league in LEAGUES:
+                  url = f"{BASE}/{season}/{league}.csv"
+                  filename = f"{season}_{league}.csv"
+
+                  try:
+                      req = urllib.request.Request(
+                          url,
+                          headers={
+                              "User-Agent": "FootPredict Research"
+                          }
+                      )
+
+                      with urllib.request.urlopen(
+                          req, timeout=20
+                      ) as response:
+                          raw = response.read()
+
+                      try:
+                          content = raw.decode("utf-8-sig")
+                      except UnicodeDecodeError:
+                          content = raw.decode("cp1252")
+
+                      reader = csv.DictReader(
+                          io.StringIO(content)
+                      )
+
+                      columns = reader.fieldnames or []
+
+                      required = {
+                          "Date", "HomeTeam", "AwayTeam",
+                          "FTHG", "FTAG"
+                      }
+
+                      if not required.issubset(columns):
+                          raise ValueError("CSV non valido")
+
+                      rows = [
+                          r for r in reader
+                          if r.get("HomeTeam")
+                          and r.get("AwayTeam")
+                          and str(r.get("FTHG", "")).isdigit()
+                          and str(r.get("FTAG", "")).isdigit()
+                      ]
+
+                      if not rows:
+                          raise ValueError(
+                              "Nessuna partita conclusa"
+                          )
+
+                      (output / filename).write_bytes(raw)
+
+                      info = {
+                          "file": filename,
+                          "season": season,
+                          "league": league,
+                          "matches": len(rows),
+                          "shots": "HS" in columns,
+                          "shots_on_target": "HST" in columns,
+                          "corners": "HC" in columns,
+                          "odds_1x2": "B365H" in columns,
+                          "odds_over25": "B365>2.5" in columns
+                      }
+
+                      report.append(info)
+                      print("OK", filename, len(rows))
+
+                  except Exception as e:
+                      errors.append({
+                          "file": filename,
+                          "error": str(e)
+                      })
+
+                      print("NON DISPONIBILE", filename)
+
+                  time.sleep(1)
+
+          summary = {
+              "files_expected": len(SEASONS) * len(LEAGUES),
+              "files_downloaded": len(report),
+              "files_failed": len(errors),
+              "total_matches": sum(
+                  r["matches"] for r in report
+              ),
+              "datasets": report,
+              "errors": errors
+          }
+
+          (output / "report.json").write_text(
+              json.dumps(summary, indent=2),
+              encoding="utf-8"
+          )
+
+          if not report:
+              raise SystemExit(
+                  "ERRORE: nessun dataset acquisito"
+              )
+
+          with zipfile.ZipFile(
+              "football-data-storico.zip",
+              "w",
+              zipfile.ZIP_DEFLATED
+          ) as z:
+              for file in output.iterdir():
+                  z.write(file, file.name)
+
+          print("\n=== RIEPILOGO ===")
+          print("File attesi:", summary["files_expected"])
+          print("File scaricati:", summary["files_downloaded"])
+          print("File non disponibili:", summary["files_failed"])
+          print("Partite:", summary["total_matches"])
+
+          PY
+
+      - name: Pubblica archivio scaricabile
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-data-storico
+          path: football-data-storico.zip
+          retention-days: 7
+          if-no-files-found: error
