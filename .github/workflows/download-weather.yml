@@ -4,17 +4,22 @@ name: Download storico meteorologico
   workflow_dispatch:
     inputs:
       league:
-        description: "Campionato"
+        description: "Campionato da acquisire"
         required: true
-        default: "135"
+        default: "39"
         type: choice
         options:
           - "135"
+          - "39"
+          - "78"
+          - "140"
+          - "61"
+          - "88"
 
       mode:
         description: "Modalita acquisizione"
         required: true
-        default: "test"
+        default: "full"
         type: choice
         options:
           - "test"
@@ -24,7 +29,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: weather-download
+  group: weather-download-${{ inputs.league }}
   cancel-in-progress: false
 
 jobs:
@@ -43,16 +48,12 @@ jobs:
         run: |
           echo "=== DIRECTORY CORRENTE ==="
           pwd
-          echo "=== FILE DISPONIBILI ==="
-          ls -la
-          echo "=== CARTELLA SCRIPTS ==="
-          ls -la scripts
-          echo "=== VERSIONE PYTHON ==="
-          python3 --version
-          echo "=== VERIFICA FILE PYTHON ==="
+          echo "=== FILE PYTHON ==="
           test -f scripts/collect_weather.py
           echo "File Python trovato"
-          echo "=== CONTROLLO SINTASSI PYTHON ==="
+          echo "=== VERSIONE PYTHON ==="
+          python3 --version
+          echo "=== CONTROLLO SINTASSI ==="
           python3 -m py_compile scripts/collect_weather.py
           echo "Sintassi Python corretta"
 
