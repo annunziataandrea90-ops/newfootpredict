@@ -221,8 +221,13 @@ MAX_FOOTBALL_CALLS = 4
 
 def normalize(value):
 
+    value = str(value or "").strip()
+
+    if "," in value:
+        value = value.split(",", 1)[0].strip()
+
     value = unicodedata.normalize(
-        "NFKD", str(value or "")
+        "NFKD", value
     )
 
     return "".join(
