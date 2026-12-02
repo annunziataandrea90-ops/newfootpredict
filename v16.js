@@ -2,6 +2,9 @@
 const V16_DAY = 86400000;
 const V16_MARKETS = ['Over 1.5','Under 3.5'];
 const V16_KEY = 'fp_v16_paired_snapshots_v1';
+const V16_CENTRAL_KEY = 'fp_v16_central_cache_v1';
+const V16_CENTRAL_URL = 'https://raw.githubusercontent.com/annunziataandrea90-ops/newfootpredict/main/data/v16-auto/validation.json';
+let v16CentralRows=[], v16CentralMeta=null, v16CentralError='', v16CentralBusy=false;
 const V16_MIN_LEAD = 60*60000, V16_MAX_LEAD = V16_DAY;
 let v16Rows = {}, v16Ready = false, v16Error = '', v16Saving = Promise.resolve(), v16Busy = false;
 const v16Cache = new WeakMap();
@@ -66,9 +69,38 @@ function v16ValidSnapshot(s) {
   return s&&typeof FP16_MODEL!=='undefined'&&s.version===FP16_MODEL.version&&Number.isFinite(s.startTs)&&Number.isFinite(s.capturedAt)&&s.startTs-s.capturedAt>=V16_MIN_LEAD&&s.startTs-s.capturedAt<=V16_MAX_LEAD&&V16_MARKETS.every(k=>v16Prob(s.markets?.[k]?.baseline)&&v16Prob(s.markets?.[k]?.candidate));
 }
 function v16SnapshotKey(m){return `${FP16_MODEL.version}|${String(m.id)}|${m.startTs}`;}
+function v16Scope(){return document.getElementById('v16Scope')?.value||'local';}
+function v16VisibleSnapshots(){const scope=v16Scope();return scope==='local'?Object.values(v16Rows):v16CentralRows.filter(s=>s.captureSource===(scope==='github'?'github-actions':'browser-import'));}
+function v16ValidateCentral(data){
+  if(!data||typeof FP16_MODEL==='undefined'||data.version!==FP16_MODEL.version||!Array.isArray(data.snapshots)||!Number.isFinite(Date.parse(data.exportedAt)))throw new Error('Archivio incompatibile');
+  const keys=new Set();for(const s of data.snapshots){
+    const k=`${s?.version}|${s?.id}|${s?.startTs}`;
+    if(!v16ValidSnapshot(s)||keys.has(k)||!['github-actions','browser-import'].includes(s.captureSource)||!V16_MARKETS.every(m=>v16Prob(s.markets?.[m]?.lightgbm)&&v16Prob(s.markets?.[m]?.catboost)))throw new Error('Record centrale non valido');
+    if(s.result&&(!v16Score(s.result.h)||!v16Score(s.result.a)||!Number.isSafeInteger(s.result.settledAt)||s.result.settledAt<s.startTs+2*3600000))throw new Error('Esito centrale non valido');
+    keys.add(k);
+  }
+  return data;
+}
+function v16UseCentral(data){v16ValidateCentral(data);v16CentralRows=data.snapshots;v16CentralMeta={...(data.meta||{}),exportedAt:data.exportedAt};}
+async function v16FetchCentral(){
+  if(v16CentralBusy)return;v16CentralBusy=true;v16Render();
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
+  try{
+    const r=await fetch(V16_CENTRAL_URL+'?t='+Date.now(),{cache:'no-store',signal:ctrl.signal});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const data=v16ValidateCentral(await r.json());
+    // Never replace a newer valid cached archive with an older response.
+    if(v16CentralMeta&&Date.parse(data.exportedAt)<Date.parse(v16CentralMeta.exportedAt))throw new Error('Archivio remoto meno recente della cache');
+    v16UseCentral(data);v16CentralError='';
+    try{await idbSet(V16_CENTRAL_KEY,data);}catch(e){console.warn('Cache archivio centrale',e);}
+  }catch(e){v16CentralError='Archivio GitHub non raggiungibile: '+String(e.message||e)+'. '+(v16CentralMeta?'Visualizzata ultima copia disponibile.':'Seleziona Browser locale o verifica repository pubblico.');}
+  finally{clearTimeout(timer);v16CentralBusy=false;v16Render();}
+}
 async function v16Load(){
   try {const saved=await idbGet(V16_KEY);if(saved&&typeof saved==='object'&&!Array.isArray(saved)){v16Rows=Object.fromEntries(Object.entries(saved).filter(([,s])=>v16ValidSnapshot(s)));}v16Ready=true;}
   catch(e){v16Error='IndexedDB non disponibile: acquisizione prospettica sospesa.';console.warn('V16 load',e);}
+  try{const cached=await idbGet(V16_CENTRAL_KEY);if(cached)v16UseCentral(cached);}catch(e){console.warn('Cache archivio GitHub',e);}
+  void v16FetchCentral();
 }
 function v16Save(){
   if(!v16Ready)return;
@@ -127,7 +159,7 @@ async function v16FetchPending(){
   }finally{v16Busy=false;v16Render();const el=document.getElementById('v16FetchStatus');if(el)el.textContent=`Gruppi verificati: ${checked}; esiti aggiunti: ${updated}; richieste non riuscite: ${failed}. Massimo 20 gruppi per operazione.`;}
 }
 function v16Export(){
-  const blob=new Blob([JSON.stringify({version:typeof FP16_MODEL==='undefined'?null:FP16_MODEL.version,exportedAt:new Date().toISOString(),snapshots:Object.values(v16Rows)},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='footpredict-v16-validation-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const scope=v16Scope(),blob=new Blob([JSON.stringify({version:typeof FP16_MODEL==='undefined'?null:FP16_MODEL.version,exportedAt:new Date().toISOString(),scope,snapshots:v16VisibleSnapshots(),...(scope==='local'?{}:{meta:v16CentralMeta})},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='footpredict-v16-'+scope+'-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function v16Metric(rows,market,model){
   let b=0,ll=0,actual=0,sum=0;for(const s of rows){const y=Number(market==='Over 1.5'?s.result.h+s.result.a>=2:s.result.h+s.result.a<=3),p=s.markets[market][model];b+=(p-y)**2;ll-=y*Math.log(p)+(1-y)*Math.log(1-p);actual+=y;sum+=p;}const n=rows.length;return n?{n,brier:b/n,logloss:ll/n,observed:actual/n,mean_pred:sum/n}:null;
@@ -143,23 +175,37 @@ function v16Render(){
   const el=document.getElementById('v16Panel');if(!el)return;
   if(typeof FP16_MODEL==='undefined'||typeof FP16_AUDIT==='undefined'){el.textContent='File V16 mancanti: verificare v16-model.js e v16-audit-data.js.';return;}
   const market=document.getElementById('v16Market')?.value||V16_MARKETS[0],league=document.getElementById('v16League')?.value||'all';
-  const saved=Object.values(v16Rows).filter(v16ValidSnapshot),filtered=saved.filter(s=>league==='all'||s.league===league),resolved=filtered.filter(s=>!s.conflict&&s.result&&v16Score(s.result.h)&&v16Score(s.result.a));
+  const scope=v16Scope(),saved=v16VisibleSnapshots().filter(v16ValidSnapshot),filtered=saved.filter(s=>league==='all'||s.league===league),resolved=filtered.filter(s=>!s.conflict&&s.result&&v16Score(s.result.h)&&v16Score(s.result.a));
   const v=FP16_AUDIT.markets[market],hist=league==='all'?v.diagnostic:v.leagues[league],base=v16Metric(resolved,market,'baseline'),cand=v16Metric(resolved,market,'candidate'),interval=v16Interval(resolved,market);
   const cell=x=>`<td class="px-2 py-1 text-right tabular-nums">${x}</td>`,row=(name,m)=>`<tr class="border-t border-slate-800"><td class="px-2 py-1">${esc(name)}</td>${cell(m?.n??0)}${cell(v16Fmt(m?.brier))}${cell(v16Fmt(m?.logloss))}${cell(v16Pct(m?.mean_pred))}${cell(v16Pct(m?.observed))}</tr>`;
   const table=rows=>`<div class="overflow-x-auto"><table class="w-full text-xs whitespace-nowrap"><thead class="text-slate-400"><tr><th class="text-left px-2">Modello</th><th>N</th><th>Brier ↓</th><th>Log loss ↓</th><th>Previsto</th><th>Reale</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   const bins=[];for(let i=0;i<10;i++){const set=resolved.filter(s=>Math.min(9,Math.floor(s.markets[market].candidate*10))===i);if(!set.length)continue;const m=v16Metric(set,market,'candidate'),low=v15Wilson(Math.round(m.observed*m.n),m.n);bins.push(`<tr class="border-t border-slate-800"><td>${i*10}–${(i+1)*10}%</td>${cell(m.n)}${cell(v16Pct(m.mean_pred))}${cell(v16Pct(m.observed))}${cell(v16Pct(low))}</tr>`);}
   const quarterRows=Object.entries(v.quarters).map(([k,r])=>`<tr class="border-t border-slate-800"><td>${esc(k)}</td>${cell(r.v15.n)}${cell(v16Fmt(r.v15.brier))}${cell(v16Fmt(r.ensemble.brier))}</tr>`).join('');
-  el.innerHTML=`<div class="text-xs text-slate-300">Modello operativo: V15. Candidato V16 in osservazione, non sostituisce le probabilità o le selezioni esistenti. Versione ${esc(FP16_MODEL.version)}. ${!v16Ready?'Archivio non ancora pronto.':''}</div>${v16Error?`<div class="text-rose-300 text-xs">${esc(v16Error)}</div>`:''}
+  el.innerHTML=`<div class="text-xs text-slate-300">Modello operativo: V15. Candidato V16 in osservazione, non sostituisce le probabilità o le selezioni esistenti. Versione ${esc(FP16_MODEL.version)}. ${scope==='local'&&!v16Ready?'Archivio locale non ancora pronto.':''}</div>${v16Error?`<div class="text-rose-300 text-xs">${esc(v16Error)}</div>`:''}
   <div class="grid grid-cols-3 gap-2 text-center"><div class="bg-slate-950 p-2 rounded-lg"><div class="text-[10px] text-slate-400">Snapshot</div><strong>${filtered.length}</strong></div><div class="bg-slate-950 p-2 rounded-lg"><div class="text-[10px] text-slate-400">Esiti validi</div><strong>${resolved.length}</strong></div><div class="bg-slate-950 p-2 rounded-lg"><div class="text-[10px] text-slate-400">In attesa / esclusi</div><strong>${filtered.length-resolved.length}</strong></div></div>
   <div class="border border-slate-700 p-3 rounded-xl space-y-2"><h3 class="font-bold text-cyan-300">01 · Verifica prospettica reale</h3>${table(row('V15',base)+row('V16 candidato',cand))}<div class="text-xs text-slate-400">${interval?`Delta Brier V16−V15, IC95% bootstrap per settimane: [${v16Fmt(interval[0])}; ${v16Fmt(interval[1])}].`:'Intervallo non calcolato: servono almeno 200 esiti e 8 settimane. Soglia descrittiva, non prova di affidabilità.'} ${resolved.length?'Nessuna promozione automatica.':'Nessun esito prospettico disponibile: si parte da zero.'}</div><div class="text-xs text-slate-400">Prima previsione registrata tra 24h e 1h prima del calcio d'inizio. Solo partite appaiate con esiti validi. Nessun recupero retroattivo di previsioni.</div></div>
   <div class="border border-slate-700 p-3 rounded-xl space-y-2"><h3 class="font-bold text-cyan-300">02 · Calibrazione prospettica</h3>${bins.length?`<div class="overflow-x-auto"><table class="w-full text-xs"><thead><tr><th class="text-left">Fascia V16</th><th>N</th><th>Prevista</th><th>Reale</th><th>Wilson inf.</th></tr></thead><tbody>${bins.join('')}</tbody></table></div>`:'<div class="text-xs text-slate-400">In attesa di esiti.</div>'}<div class="text-xs text-slate-400">Wilson descrive l'incertezza della frequenza aggregata, non la probabilità della singola partita.</div></div>
   <div class="border border-slate-700 p-3 rounded-xl space-y-2"><h3 class="font-bold text-cyan-300">03 · Diagnostica storica (2026, già esaminato)</h3><div class="text-xs text-slate-400">${FP16_AUDIT.counts.eligible.toLocaleString('it-IT')} match con variabili compatibili; addestramento fino al 31/12/2024. Pesi scelti sul 2025 H2. Pesi: V15 ${v16Pct(v.weights.v15)} · LightGBM ${v16Pct(v.weights.lightgbm)} · CatBoost ${v16Pct(v.weights.catboost)}.</div>${hist?table(row('V15 ricostruita',hist.v15)+row('LightGBM',hist.lightgbm)+row('CatBoost',hist.catboost)+row('V16 candidato',hist.ensemble)):'<div class="text-xs">Nessun confronto storico per questo campionato.</div>'}${league==='all'?`<div class="text-xs text-slate-400">Delta Brier storico IC95%: [${v16Fmt(v.delta_brier_ci95[0])}; ${v16Fmt(v.delta_brier_ci95[1])}]. Non è una validazione indipendente.</div><div class="overflow-x-auto"><table class="w-full text-xs"><thead><tr><th>Periodo</th><th>N</th><th>V15 Brier</th><th>V16 Brier</th></tr></thead><tbody>${quarterRows}</tbody></table></div>`:''}</div>
-  <div class="text-xs text-slate-400">Solo 15 campionati domestici coperti dal nuovo ML; altri tornei restano V15. Meteo, xG, quote e formazioni non entrano negli alberi ML. Lo storico deve essere aggiornato. Dati salvati nel browser: apri l'app prima delle partite e verifica gli esiti dopo; nessun processo in background.</div>`;
-  const btn=document.getElementById('v16FetchBtn');if(btn)btn.disabled=v16Busy||!v16Ready;
+  <div class="text-xs text-slate-400">Solo 15 campionati domestici coperti dal nuovo ML; altri tornei restano V15. Meteo, xG, quote e formazioni non entrano negli alberi ML. Lo storico deve essere aggiornato. ${scope==='local'?'Dati locali: apri l’app prima delle partite e verifica gli esiti dopo.':'Archivio centrale: GitHub Actions raccoglie previsioni ed esiti quando configurato. Coorti separate: il replay ricostruisce lo stato adattivo e non replica necessariamente il browser. Quote e formazioni non vengono acquisite dal job.'}</div>`;
+  const btn=document.getElementById('v16FetchBtn');if(btn)btn.disabled=scope!=='local'||v16Busy||!v16Ready;
+  const histBtn=document.getElementById('v16HistoryBtn');if(histBtn)histBtn.disabled=scope!=='local'||!v16Ready;
+  const sync=document.getElementById('v16CentralBtn');if(sync)sync.disabled=v16CentralBusy;
+  const info=document.getElementById('v16CentralStatus');if(info){
+    const meta=v16CentralMeta,ts=meta?.lastRun||meta?.exportedAt,age=ts?Date.now()-Date.parse(ts):null;
+    let msg=scope==='local'?'Archivio locale del browser, separato da GitHub.':scope==='github'?'Solo previsioni registrate da GitHub Actions.':'Solo snapshot importati dal browser (coorte iniziale).';
+    if(scope!=='local'){
+      if(v16CentralBusy)msg+=' Aggiornamento in corso.';
+      if(meta)msg+=' Stato job: '+(meta.status||'non noto')+'. '+(meta.message||'')+' Ultimo aggiornamento: '+(ts?new Date(ts).toLocaleString('it-IT'):'—')+'.'+(age!==null&&age>18*3600000?' Attenzione: archivio non recente.':'');
+      else msg+=' Nessun archivio centrale caricato.';
+      if(v16CentralError)msg+=' '+v16CentralError;
+    }
+    info.textContent=msg;info.className='text-xs '+(scope!=='local'&&(v16CentralError||meta?.status==='degraded'||(age!==null&&age>18*3600000))?'text-amber-300':'text-slate-400');
+  }
 }
 function v16InitUI(){
   const league=document.getElementById('v16League');if(league&&typeof FP16_MODEL!=='undefined')for(const name of FP16_MODEL.leagues){const opt=document.createElement('option');opt.value=name;opt.textContent=name;league.appendChild(opt);}
-  for(const id of ['v16Market','v16League']){const el=document.getElementById(id);if(el)el.onchange=v16Render;}
+  for(const id of ['v16Market','v16League','v16Scope']){const el=document.getElementById(id);if(el)el.onchange=v16Render;}
+  const central=document.getElementById('v16CentralBtn');if(central)central.onclick=v16FetchCentral;
   const ex=document.getElementById('v16ExportBtn');if(ex)ex.onclick=v16Export;
   const fetchBtn=document.getElementById('v16FetchBtn');if(fetchBtn)fetchBtn.onclick=v16FetchPending;
   const histBtn=document.getElementById('v16HistoryBtn');if(histBtn)histBtn.onclick=()=>{const n=v16ReconcileHistory();v16Render();const el=document.getElementById('v16FetchStatus');if(el)el.textContent=`Riconciliazione storico: ${n} aggiornamenti.`;};

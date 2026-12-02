@@ -185,7 +185,9 @@
           <label>Mercato<select id="v16Market" class="block w-full mt-1 p-2 bg-slate-900 rounded-lg border border-slate-700"><option>Over 1.5</option><option>Under 3.5</option></select></label>
           <label>Campionato<select id="v16League" class="block w-full mt-1 p-2 bg-slate-900 rounded-lg border border-slate-700"><option value="all">Tutti i campionati supportati</option></select></label>
         </div>
-        <div class="flex flex-wrap gap-2 text-xs"><button id="v16FetchBtn" class="p-2 bg-slate-800 rounded-lg border border-slate-700">Recupera esiti mancanti</button><button id="v16HistoryBtn" class="p-2 bg-slate-800 rounded-lg border border-slate-700">Riconcilia storico</button><button id="v16ExportBtn" class="p-2 bg-slate-800 rounded-lg border border-slate-700">Esporta snapshot</button></div>
+        <label class="block text-xs">Archivio di validazione<select id="v16Scope" class="block w-full mt-1 p-2 bg-slate-900 rounded-lg border border-slate-700"><option value="github" selected>GitHub — previsioni automatiche</option><option value="import">GitHub — snapshot iniziali importati</option><option value="local">Browser — archivio locale</option></select></label>
+        <div class="text-xs text-slate-400" id="v16CentralStatus" role="status">Caricamento archivio GitHub…</div>
+        <div class="flex flex-wrap gap-2 text-xs"><button id="v16CentralBtn" class="p-2 bg-emerald-900 rounded-lg border border-emerald-700">Aggiorna archivio GitHub</button><button id="v16FetchBtn" class="p-2 bg-slate-800 rounded-lg border border-slate-700">Recupera esiti mancanti</button><button id="v16HistoryBtn" class="p-2 bg-slate-800 rounded-lg border border-slate-700">Riconcilia storico</button><button id="v16ExportBtn" class="p-2 bg-slate-800 rounded-lg border border-slate-700">Esporta snapshot</button></div>
         <div id="v16FetchStatus" class="text-xs text-slate-400" role="status"></div>
         <div id="v16Panel" class="space-y-3" aria-live="polite">Caricamento…</div>
       </section>
@@ -225,7 +227,7 @@
   <script src="v15.js?v=16.0"></script>
   <script src="v16-model.js?v=16.0"></script>
   <script src="v16-audit-data.js?v=16.0"></script>
-  <script src="v16.js?v=16.0"></script>
+  <script src="v16.js?v=16.0-auto1"></script>
   <script src="app2.js?v=16.0"></script>
   <script src="app3.js?v=16.0"></script>
 </body>

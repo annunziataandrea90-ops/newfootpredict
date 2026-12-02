@@ -1,0 +1,69 @@
+name: FootPredict V16 - Validazione automatica
+
+"on":
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: footpredict-v16-auto-main
+  cancel-in-progress: false
+
+jobs:
+  validate-v16:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      TZ: Europe/Rome
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Configura Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Controllo sintassi e test offline
+        run: |
+          node --check scripts/v16-auto.mjs
+          node scripts/v16-auto.mjs --self-test
+
+      - name: Aggiorna storico, snapshot ed esiti
+        run: node --max-old-space-size=4096 scripts/v16-auto.mjs
+
+      - name: Salva archivio nel repository
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/v16-auto/history-updates.json data/v16-auto/validation.json
+          if git diff --cached --quiet; then
+            echo 'Nessuna variazione da pubblicare.'
+          else
+            git commit -m 'FootPredict V16: aggiorna validazione automatica'
+            git push origin HEAD:main
+          fi
+
+      - name: Verifica stato acquisizione
+        run: |
+          node -e "const a=require('./data/v16-auto/validation.json'); if(a.meta.status!=='ok'){console.error(a.meta.message);process.exit(1)}"
+
+      - name: Backup risultati del run
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: v16-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            data/v16-auto/validation.json
+            data/v16-auto/history-updates.json
+          retention-days: 14
+          if-no-files-found: warn
