@@ -202,7 +202,7 @@ function loadSlip() {
 }
 
 async function initStorage() {
-  await Promise.all([v13Load(), v13LoadSnapshots()]); v13Status();
+  await Promise.all([v13Load(), v13LoadSnapshots(), v16Load()]); v13Status();
   loadSlip();
   renderSlipBar();
   try {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FootPredict AI — ELO 10A, Quote, Formazioni &amp; Sistemi</title>
+  <title>FootPredict V16 — Validation Center</title>
   <link rel="icon" href="data:," />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -17,16 +17,17 @@
     <div class="max-w-3xl mx-auto px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
       <div>
         <h1 class="text-base font-bold text-white flex items-center gap-1.5">
-          ⚽ FootPredict
+          ⚽ FootPredict V16
           <span id="modeBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">CARICO...</span>
         </h1>
-        <p id="subStatus" class="text-[11px] text-slate-400">v13 sperimentale • Poisson + ELO 10A + Quote + Formazioni • Value &amp; Diario</p>
+        <p id="subStatus" class="text-[11px] text-slate-400">V15 operativo · V16 in validazione prospettica</p>
       </div>
       <div class="flex flex-wrap bg-slate-900 p-1 rounded-xl border border-slate-800 gap-0.5">
         <button data-tab="ieri" class="tab-btn px-2 py-1 text-xs font-semibold rounded-lg text-slate-300">Ieri</button>
         <button data-tab="oggi" class="tab-btn px-2 py-1 text-xs font-semibold rounded-lg bg-emerald-500 text-slate-950">Oggi</button>
         <button data-tab="domani" class="tab-btn px-2 py-1 text-xs font-semibold rounded-lg text-slate-300">Domani</button>
         <button data-tab="storico" class="tab-btn px-2 py-1 text-xs font-semibold rounded-lg text-cyan-300">📊 10A</button>
+        <button data-tab="validazione" class="tab-btn px-2 py-1 text-xs font-semibold rounded-lg text-sky-300">Validazione V16</button>
         <button data-tab="diario" class="tab-btn px-2 py-1 text-xs font-semibold rounded-lg text-amber-300">💼 Diario</button>
       </div>
     </div>
@@ -177,6 +178,18 @@
       </section>
       <section id="betLogList" class="space-y-2"></section>
     </div>
+    <div id="viewValidazione" class="hidden space-y-3">
+      <section class="glass rounded-2xl p-4 space-y-3">
+        <h2 class="text-base font-bold text-white">Validation Center V16</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          <label>Mercato<select id="v16Market" class="block w-full mt-1 p-2 bg-slate-900 rounded-lg border border-slate-700"><option>Over 1.5</option><option>Under 3.5</option></select></label>
+          <label>Campionato<select id="v16League" class="block w-full mt-1 p-2 bg-slate-900 rounded-lg border border-slate-700"><option value="all">Tutti i campionati supportati</option></select></label>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs"><button id="v16FetchBtn" class="p-2 bg-slate-800 rounded-lg border border-slate-700">Recupera esiti mancanti</button><button id="v16HistoryBtn" class="p-2 bg-slate-800 rounded-lg border border-slate-700">Riconcilia storico</button><button id="v16ExportBtn" class="p-2 bg-slate-800 rounded-lg border border-slate-700">Esporta snapshot</button></div>
+        <div id="v16FetchStatus" class="text-xs text-slate-400" role="status"></div>
+        <div id="v16Panel" class="space-y-3" aria-live="polite">Caricamento…</div>
+      </section>
+    </div>
   </main>
 
   <div id="slipBar" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 hidden w-[calc(100%-1.5rem)] max-w-2xl">
@@ -205,12 +218,15 @@
     </div>
   </div>
 
-<script src="v14-model.js?v=15.0"></script>
-<script src="v14.js?v=15.0"></script>
-<script src="app1.js?v=15.0"></script>
-  <script src="adaptive.js?v=15.0"></script>
-  <script src="v15.js?v=15.0"></script>
-  <script src="app2.js?v=15.0"></script>
-  <script src="app3.js?v=15.0"></script>
+<script src="v14-model.js?v=16.0"></script>
+<script src="v14.js?v=16.0"></script>
+<script src="app1.js?v=16.0"></script>
+  <script src="adaptive.js?v=16.0"></script>
+  <script src="v15.js?v=16.0"></script>
+  <script src="v16-model.js?v=16.0"></script>
+  <script src="v16-audit-data.js?v=16.0"></script>
+  <script src="v16.js?v=16.0"></script>
+  <script src="app2.js?v=16.0"></script>
+  <script src="app3.js?v=16.0"></script>
 </body>
 </html>

@@ -49,6 +49,7 @@ function recalcAllPredictions() {
     for (const [k, v] of Object.entries(predictionSnapshots)) if (v.startTs < now - 180 * 86400000) delete predictionSnapshots[k];
     idbSet(SNAP_KEY, predictionSnapshots).catch(e => { console.warn('Snapshot non salvato', e); const el = document.getElementById('v13LiveStatus'); if (el) el.textContent = 'Errore persistenza snapshot: controllare spazio e IndexedDB.'; });
   }
+  try { v16Update(LEAGUES, now); v16Render(); } catch (e) { console.warn("V16 shadow", e); }
   v15Render(); v13LiveStatus(); if (typeof v14Render === "function") { try { v14Render(); } catch (e) { console.warn("V14 shadow render", e); } }
 }
 
@@ -379,7 +380,7 @@ async function loadDay(offset, force = false) {
           id: ev.id, dp, espnDp: ev._espnDp || dp, slug: b.slug, leagueId: b.slug, leagueName: b.name, kind: b.kind, flag: b.flag,
           time: timeStr, startTs, stateType, isExtra, hasScore, hScore, aScore, neutralSite: isNeutral,
           scoreStr: ((stateType === "in" || stateType === "post") && hasScore) ? `${hScore} - ${aScore}` : "- : -",
-          statusTxt, homeId: hId, awayId: aId,
+          statusTxt, officialFinal90: statusObj.state === "post" && statusObj.completed === true && !isCanceled && !isExtra, homeId: hId, awayId: aId,
           home: home.team?.displayName || "Casa", away: away.team?.displayName || "Ospite",
           homeLogo: home.team?.logo || "", awayLogo: away.team?.logo || "", lowData: !ok,
           formH: hf.pills, formA: af.pills,

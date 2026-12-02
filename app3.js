@@ -412,6 +412,7 @@ function renderMatchRow(m, showLeague = false) {
         ${m.lowData ? '<span class="text-[9px] text-amber-400/90" title="Pochi dati statistici">⚠️</span>' : ''}
         ${divBadge}
         ${m.stateType === "pre" && p.audit ? `<span class="text-[9px] text-slate-300" title="${esc(p.audit.reasons.join("; "))}">${esc(p.audit.label)}</span>` : ""}
+        ${m.stateType === "pre" ? v16MatchLabel(m) : ""}
         ${m.stateType !== "pre" && !m.predictionVerified ? '<span class="text-[9px] text-amber-300">Non verificato</span>' : ""}
         ${xiBadge}
         ${injBadge}
@@ -1025,10 +1026,12 @@ document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => {
   });
   b.className = "tab-btn px-2 py-1 text-xs font-semibold rounded-lg bg-emerald-500 text-slate-950";
   st.tab = b.dataset.tab;
-  document.getElementById("viewPalinsesto").classList.toggle("hidden", st.tab === "storico" || st.tab === "diario");
+  document.getElementById("viewPalinsesto").classList.toggle("hidden", st.tab === "storico" || st.tab === "diario" || st.tab === "validazione");
   document.getElementById("viewStorico").classList.toggle("hidden", st.tab !== "storico");
   document.getElementById("viewDiario").classList.toggle("hidden", st.tab !== "diario");
-  if (st.tab === "storico") renderTeamLeaderboard();
+  document.getElementById("viewValidazione").classList.toggle("hidden", st.tab !== "validazione");
+  if (st.tab === "validazione") { v16ReconcileHistory(); v16Render(); }
+  else if (st.tab === "storico") renderTeamLeaderboard();
   else if (st.tab === "diario") renderDiario();
   else loadDay(dayOffset());
 });
@@ -1085,8 +1088,10 @@ function shouldAutoRefreshToday() {
   ));
 }
 
+v16InitUI();
 (async () => {
   const storagePromise = initStorage().then(() => {
+    v16ReconcileHistory(); v16Render();
     if (LEAGUES.length) { recalcAllPredictions(); syncSlipFromLeagues(); renderSchedule(); }
   });
   await Promise.race([storagePromise, new Promise(res => setTimeout(res, 1500))]);
