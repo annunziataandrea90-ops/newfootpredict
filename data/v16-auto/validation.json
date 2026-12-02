@@ -1,0 +1,1057 @@
+{
+  "version": "16-shadow-2026-12-02-a",
+  "exportedAt": "2026-12-02T12:17:35.964Z",
+  "snapshots": [
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401879222",
+      "startTs": 1796239800000,
+      "capturedAt": 1796211539824,
+      "league": "Premier League",
+      "slug": "eng.1",
+      "dp": "20261202",
+      "home": "Chelsea",
+      "away": "Crystal Palace",
+      "homeId": "363",
+      "awayId": "384",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.8471136159583035,
+          "lightgbm": 0.7838187981945948,
+          "catboost": 0.8007597798536886,
+          "candidate": 0.8249604297410054
+        },
+        "Under 3.5": {
+          "baseline": 0.5680276875739538,
+          "lightgbm": 0.6598567113773437,
+          "catboost": 0.6798867985433038,
+          "candidate": 0.6351431541555639
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 11.1875,
+        "awayRest": 11.1875
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401879220",
+      "startTs": 1796239800000,
+      "capturedAt": 1796211539824,
+      "league": "Premier League",
+      "slug": "eng.1",
+      "dp": "20261202",
+      "home": "Hull City",
+      "away": "Nottingham Forest",
+      "homeId": "306",
+      "awayId": "393",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7227902263020252,
+          "lightgbm": 0.7131278568139663,
+          "catboost": 0.7430854316313448,
+          "candidate": 0.7194083969812045
+        },
+        "Under 3.5": {
+          "baseline": 0.7505874600297457,
+          "lightgbm": 0.7538852414885489,
+          "catboost": 0.7567961905056343,
+          "candidate": 0.7543126983152788
+        }
+      },
+      "quality": {
+        "homeHistory": 11,
+        "awayHistory": 20,
+        "homeRest": 10.229166666666666,
+        "awayRest": 11.1875
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401879219",
+      "startTs": 1796239800000,
+      "capturedAt": 1796211539824,
+      "league": "Premier League",
+      "slug": "eng.1",
+      "dp": "20261202",
+      "home": "Liverpool",
+      "away": "Sunderland",
+      "homeId": "364",
+      "awayId": "366",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7445612760907278,
+          "lightgbm": 0.7851094437417271,
+          "catboost": 0.7760591248126745,
+          "candidate": 0.7587531347685775
+        },
+        "Under 3.5": {
+          "baseline": 0.7333350220452364,
+          "lightgbm": 0.7228748981159223,
+          "catboost": 0.7109895794500724,
+          "candidate": 0.7199277564881379
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 10.125,
+        "awayRest": 11.1875
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401879218",
+      "startTs": 1796239800000,
+      "capturedAt": 1796211539824,
+      "league": "Premier League",
+      "slug": "eng.1",
+      "dp": "20261202",
+      "home": "Manchester City",
+      "away": "Leeds United",
+      "homeId": "382",
+      "awayId": "357",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.759132922201193,
+          "lightgbm": 0.7779926347244444,
+          "catboost": 0.7782531742184869,
+          "candidate": 0.765733821584331
+        },
+        "Under 3.5": {
+          "baseline": 0.7004780476827835,
+          "lightgbm": 0.6779812614152319,
+          "catboost": 0.7008070157417066,
+          "candidate": 0.7006754285181374
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 11.291666666666666,
+        "awayRest": 11.1875
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401879223",
+      "startTs": 1796242500000,
+      "capturedAt": 1796211539824,
+      "league": "Premier League",
+      "slug": "eng.1",
+      "dp": "20261202",
+      "home": "AFC Bournemouth",
+      "away": "Brighton & Hove Albion",
+      "homeId": "349",
+      "awayId": "331",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7672852973309167,
+          "lightgbm": 0.7616974145057158,
+          "catboost": 0.7865358120324326,
+          "candidate": 0.7653295383420964
+        },
+        "Under 3.5": {
+          "baseline": 0.6893011952768344,
+          "lightgbm": 0.7114930897818459,
+          "catboost": 0.6852885020121393,
+          "candidate": 0.6868935793180173
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 11.21875,
+        "awayRest": 10.260416666666666
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401878751",
+      "startTs": 1796242500000,
+      "capturedAt": 1796211539824,
+      "league": "Premier League",
+      "slug": "eng.1",
+      "dp": "20261202",
+      "home": "Aston Villa",
+      "away": "Everton",
+      "homeId": "362",
+      "awayId": "368",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7503888329431562,
+          "lightgbm": 0.7783690421165295,
+          "catboost": 0.7751717777816466,
+          "candidate": 0.7601819061538369
+        },
+        "Under 3.5": {
+          "baseline": 0.7110072364598514,
+          "lightgbm": 0.7033023625079101,
+          "catboost": 0.6972387297545002,
+          "candidate": 0.7027461324366406
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 11.21875,
+        "awayRest": 9.010416666666666
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401878750",
+      "startTs": 1796242500000,
+      "capturedAt": 1796211539824,
+      "league": "Premier League",
+      "slug": "eng.1",
+      "dp": "20261202",
+      "home": "Brentford",
+      "away": "Arsenal",
+      "homeId": "337",
+      "awayId": "359",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7418692987913528,
+          "lightgbm": 0.7664899396775183,
+          "catboost": 0.7609760737089176,
+          "candidate": 0.7504865231015108
+        },
+        "Under 3.5": {
+          "baseline": 0.7236351193158382,
+          "lightgbm": 0.7320416377689332,
+          "catboost": 0.7424219994400835,
+          "candidate": 0.7349072473903854
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 9.010416666666666,
+        "awayRest": 11.114583333333334
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401879217",
+      "startTs": 1796242500000,
+      "capturedAt": 1796211539824,
+      "league": "Premier League",
+      "slug": "eng.1",
+      "dp": "20261202",
+      "home": "Newcastle United",
+      "away": "Manchester United",
+      "homeId": "361",
+      "awayId": "360",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.8071523900004091,
+          "lightgbm": 0.8040812840916304,
+          "catboost": 0.7836108889718064,
+          "candidate": 0.8060775029323366
+        },
+        "Under 3.5": {
+          "baseline": 0.6365295870049328,
+          "lightgbm": 0.6695913109454252,
+          "catboost": 0.6757458442625791,
+          "candidate": 0.6600593413595206
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 11.114583333333334,
+        "awayRest": 10.15625
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401882698",
+      "startTs": 1796234400000,
+      "capturedAt": 1796211539824,
+      "league": "La Liga",
+      "slug": "esp.1",
+      "dp": "20261202",
+      "home": "Real Sociedad",
+      "away": "Real Madrid",
+      "homeId": "89",
+      "awayId": "86",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7843686352497388,
+          "lightgbm": 0.7939600065256972,
+          "catboost": 0.8008775679725023,
+          "candidate": 0.7877256151963243
+        },
+        "Under 3.5": {
+          "baseline": 0.6630825697778735,
+          "lightgbm": 0.6282828528794211,
+          "catboost": 0.6511159037917685,
+          "candidate": 0.6559025701862105
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 10.114583333333334,
+        "awayRest": 10.916666666666666
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401882700",
+      "startTs": 1796243400000,
+      "capturedAt": 1796211539824,
+      "league": "La Liga",
+      "slug": "esp.1",
+      "dp": "20261202",
+      "home": "Barcelona",
+      "away": "Atlético Madrid",
+      "homeId": "83",
+      "awayId": "1068",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.8040718550325664,
+          "lightgbm": 0.8522120081083616,
+          "catboost": 0.8392775998998858,
+          "candidate": 0.8209209086090947
+        },
+        "Under 3.5": {
+          "baseline": 0.6510205173462074,
+          "lightgbm": 0.5795811109772229,
+          "catboost": 0.575295780090591,
+          "candidate": 0.6055856749928376
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 10.3125,
+        "awayRest": 10.020833333333334
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401878326",
+      "startTs": 1796240700000,
+      "capturedAt": 1796211539824,
+      "league": "Premiership",
+      "slug": "sco.1",
+      "dp": "20261202",
+      "home": "Dundee",
+      "away": "Celtic",
+      "homeId": "261",
+      "awayId": "256",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.8182056668864239,
+          "lightgbm": 0.8033485839140265,
+          "catboost": 0.812881310448043,
+          "candidate": 0.8130056878460847
+        },
+        "Under 3.5": {
+          "baseline": 0.6302953096149201,
+          "lightgbm": 0.632824425176361,
+          "catboost": 0.6282081573670412,
+          "candidate": 0.6290430182661928
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 8,
+        "awayRest": 11.197916666666666
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401878325",
+      "startTs": 1796240700000,
+      "capturedAt": 1796211539824,
+      "league": "Premiership",
+      "slug": "sco.1",
+      "dp": "20261202",
+      "home": "Falkirk",
+      "away": "Motherwell",
+      "homeId": "254",
+      "awayId": "266",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7730914361663854,
+          "lightgbm": 0.7974185245990475,
+          "catboost": 0.8047929844830785,
+          "candidate": 0.7816059171178171
+        },
+        "Under 3.5": {
+          "baseline": 0.6965061705892874,
+          "lightgbm": 0.6706288952413331,
+          "catboost": 0.676240766155479,
+          "candidate": 0.6843469279290024
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 11.197916666666666,
+        "awayRest": 10.989583333333334
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401878324",
+      "startTs": 1796240700000,
+      "capturedAt": 1796211539824,
+      "league": "Premiership",
+      "slug": "sco.1",
+      "dp": "20261202",
+      "home": "Heart of Midlothian",
+      "away": "Aberdeen",
+      "homeId": "262",
+      "awayId": "263",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.870145932868875,
+          "lightgbm": 0.856514118907144,
+          "catboost": 0.8628088366512339,
+          "candidate": 0.8653747979822692
+        },
+        "Under 3.5": {
+          "baseline": 0.5350440306255014,
+          "lightgbm": 0.5569246724269709,
+          "catboost": 0.5396583781306036,
+          "candidate": 0.5378126391285627
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 11.083333333333334,
+        "awayRest": 7.989583333333333
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401878323",
+      "startTs": 1796240700000,
+      "capturedAt": 1796211539824,
+      "league": "Premiership",
+      "slug": "sco.1",
+      "dp": "20261202",
+      "home": "Kilmarnock",
+      "away": "Hibernian",
+      "homeId": "260",
+      "awayId": "258",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7999647338553654,
+          "lightgbm": 0.7909451166971616,
+          "catboost": 0.7837540792935354,
+          "candidate": 0.796807867849994
+        },
+        "Under 3.5": {
+          "baseline": 0.6592574653047244,
+          "lightgbm": 0.6858459135077931,
+          "catboost": 0.6844913728628533,
+          "candidate": 0.6743978098396017
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 11.197916666666666,
+        "awayRest": 8
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401878322",
+      "startTs": 1796240700000,
+      "capturedAt": 1796211539824,
+      "league": "Premiership",
+      "slug": "sco.1",
+      "dp": "20261202",
+      "home": "Rangers",
+      "away": "Dundee United",
+      "homeId": "257",
+      "awayId": "264",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.8045004285203774,
+          "lightgbm": 0.8514784770588182,
+          "catboost": 0.8525970976625415,
+          "candidate": 0.8209427455088316
+        },
+        "Under 3.5": {
+          "baseline": 0.6532675048806106,
+          "lightgbm": 0.5867334350334611,
+          "catboost": 0.5746776405059214,
+          "candidate": 0.6061135862557971
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 7.989583333333333,
+        "awayRest": 11.197916666666666
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401878321",
+      "startTs": 1796240700000,
+      "capturedAt": 1796211539824,
+      "league": "Premiership",
+      "slug": "sco.1",
+      "dp": "20261202",
+      "home": "St Johnstone",
+      "away": "St Mirren",
+      "homeId": "267",
+      "awayId": "250",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.8081226834080971,
+          "lightgbm": 0.7165831314983865,
+          "catboost": 0.7342376265032973,
+          "candidate": 0.7760838402396983
+        },
+        "Under 3.5": {
+          "baseline": 0.647199439245941,
+          "lightgbm": 0.7126989769495838,
+          "catboost": 0.724472519318537,
+          "candidate": 0.6935632872894986
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 11.197916666666666,
+        "awayRest": 11.197916666666666
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401841338",
+      "startTs": 1796257800000,
+      "capturedAt": 1796211669598,
+      "league": "Brasileirão",
+      "slug": "bra.1",
+      "dp": "20261202",
+      "home": "Athletico-PR",
+      "away": "São Paulo",
+      "homeId": "3458",
+      "awayId": "2026",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.724632617627279,
+          "lightgbm": 0.8106022040303895,
+          "catboost": 0.7952679394694149,
+          "candidate": 0.7547219728683677
+        },
+        "Under 3.5": {
+          "baseline": 0.7854773663630739,
+          "lightgbm": 0.7512828267444555,
+          "catboost": 0.735166889788796,
+          "candidate": 0.7552910804185071
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 10.229166666666666,
+        "awayRest": 9.0625
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401841339",
+      "startTs": 1796257800000,
+      "capturedAt": 1796211669598,
+      "league": "Brasileirão",
+      "slug": "bra.1",
+      "dp": "20261202",
+      "home": "Bahia",
+      "away": "Atlético-MG",
+      "homeId": "9967",
+      "awayId": "7632",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.6918417175948233,
+          "lightgbm": 0.7135695165115266,
+          "catboost": 0.6947720802534375,
+          "candidate": 0.6994464472156694
+        },
+        "Under 3.5": {
+          "baseline": 0.8164416708936963,
+          "lightgbm": 0.8177595722621043,
+          "catboost": 0.8141560648116978,
+          "candidate": 0.8150703072444971
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 11.166666666666666,
+        "awayRest": 7.0625
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401841340",
+      "startTs": 1796257800000,
+      "capturedAt": 1796211669598,
+      "league": "Brasileirão",
+      "slug": "bra.1",
+      "dp": "20261202",
+      "home": "Cruzeiro",
+      "away": "Internacional",
+      "homeId": "2022",
+      "awayId": "1936",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7797857376303272,
+          "lightgbm": 0.8099025055614478,
+          "catboost": 0.8006283096048943,
+          "candidate": 0.7903266064062194
+        },
+        "Under 3.5": {
+          "baseline": 0.7285772115521464,
+          "lightgbm": 0.6719721743292009,
+          "catboost": 0.6739061880599785,
+          "candidate": 0.6957745974568457
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 11.020833333333334,
+        "awayRest": 9.083333333333334
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401841341",
+      "startTs": 1796257800000,
+      "capturedAt": 1796211669598,
+      "league": "Brasileirão",
+      "slug": "bra.1",
+      "dp": "20261202",
+      "home": "Flamengo",
+      "away": "Chapecoense",
+      "homeId": "819",
+      "awayId": "9318",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.8393893799808214,
+          "lightgbm": 0.847922548252108,
+          "catboost": 0.8461230591971891,
+          "candidate": 0.8423759888757718
+        },
+        "Under 3.5": {
+          "baseline": 0.6457860043439757,
+          "lightgbm": 0.6202101773326313,
+          "catboost": 0.6038475402135912,
+          "candidate": 0.620622925865745
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 11.208333333333334,
+        "awayRest": 8.145833333333334
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401841347",
+      "startTs": 1796257800000,
+      "capturedAt": 1796211669598,
+      "league": "Brasileirão",
+      "slug": "bra.1",
+      "dp": "20261202",
+      "home": "Grêmio",
+      "away": "Mirassol",
+      "homeId": "6273",
+      "awayId": "9169",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.6792909152362284,
+          "lightgbm": 0.698265133701597,
+          "catboost": 0.7169173671478527,
+          "candidate": 0.6859318916991074
+        },
+        "Under 3.5": {
+          "baseline": 0.825030571311716,
+          "lightgbm": 0.7959869711321428,
+          "catboost": 0.7846182971657073,
+          "candidate": 0.8007832068241107
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 9.020833333333334,
+        "awayRest": 10.125
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401841343",
+      "startTs": 1796257800000,
+      "capturedAt": 1796211669598,
+      "league": "Brasileirão",
+      "slug": "bra.1",
+      "dp": "20261202",
+      "home": "Palmeiras",
+      "away": "Coritiba",
+      "homeId": "2029",
+      "awayId": "3456",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7411283599244928,
+          "lightgbm": 0.8070689425982402,
+          "catboost": 0.7844203859203746,
+          "candidate": 0.7642075638603044
+        },
+        "Under 3.5": {
+          "baseline": 0.771941158237968,
+          "lightgbm": 0.6683543445548583,
+          "catboost": 0.7135494546702724,
+          "candidate": 0.7369061360973508
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 8.145833333333334,
+        "awayRest": 11.166666666666666
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401841344",
+      "startTs": 1796257800000,
+      "capturedAt": 1796211669598,
+      "league": "Brasileirão",
+      "slug": "bra.1",
+      "dp": "20261202",
+      "home": "Red Bull Bragantino",
+      "away": "Fluminense",
+      "homeId": "6079",
+      "awayId": "3445",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7071571453502912,
+          "lightgbm": 0.7505351463036104,
+          "catboost": 0.7435281678840836,
+          "candidate": 0.7223394456839529
+        },
+        "Under 3.5": {
+          "baseline": 0.7983507646614242,
+          "lightgbm": 0.756922823141811,
+          "catboost": 0.774699142051237,
+          "candidate": 0.7841597910953119
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 10.083333333333334,
+        "awayRest": 10.125
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401841345",
+      "startTs": 1796257800000,
+      "capturedAt": 1796211669598,
+      "league": "Brasileirão",
+      "slug": "bra.1",
+      "dp": "20261202",
+      "home": "Remo",
+      "away": "Corinthians",
+      "homeId": "4936",
+      "awayId": "874",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7297203769760604,
+          "lightgbm": 0.7613333873486653,
+          "catboost": 0.7500504658605367,
+          "candidate": 0.7407849306064721
+        },
+        "Under 3.5": {
+          "baseline": 0.7730100358618504,
+          "lightgbm": 0.7497890250702866,
+          "catboost": 0.7379384321581947,
+          "candidate": 0.7519670736396569
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 10.229166666666666,
+        "awayRest": 7.0625
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401841346",
+      "startTs": 1796257800000,
+      "capturedAt": 1796211669598,
+      "league": "Brasileirão",
+      "slug": "bra.1",
+      "dp": "20261202",
+      "home": "Santos",
+      "away": "Botafogo",
+      "homeId": "2674",
+      "awayId": "6086",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7598486817231261,
+          "lightgbm": 0.7504489789793822,
+          "catboost": 0.7453127098409938,
+          "candidate": 0.7565587857628158
+        },
+        "Under 3.5": {
+          "baseline": 0.7494378558129844,
+          "lightgbm": 0.7601672438493879,
+          "catboost": 0.7606515781625615,
+          "candidate": 0.7561660892227307
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 9.020833333333334,
+        "awayRest": 9.0625
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401841342",
+      "startTs": 1796257800000,
+      "capturedAt": 1796211669598,
+      "league": "Brasileirão",
+      "slug": "bra.1",
+      "dp": "20261202",
+      "home": "Vasco da Gama",
+      "away": "Vitória",
+      "homeId": "3454",
+      "awayId": "3457",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7593044761994475,
+          "lightgbm": 0.7590782108676571,
+          "catboost": 0.7750892983727039,
+          "candidate": 0.7592252833333208
+        },
+        "Under 3.5": {
+          "baseline": 0.7494479421163254,
+          "lightgbm": 0.7372567133716977,
+          "catboost": 0.7252204542774935,
+          "candidate": 0.7349114494130262
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 10.083333333333334,
+        "awayRest": 9.083333333333334
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401933719",
+      "startTs": 1796256000000,
+      "capturedAt": 1796211669598,
+      "league": "MLS",
+      "slug": "usa.1",
+      "dp": "20261202",
+      "home": "New England Revolution",
+      "away": "Philadelphia Union",
+      "homeId": "189",
+      "awayId": "10739",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7921248312070771,
+          "lightgbm": 0.8162151208430268,
+          "catboost": 0.8183824518546948,
+          "candidate": 0.8005564325796596
+        },
+        "Under 3.5": {
+          "baseline": 0.6635656865597227,
+          "lightgbm": 0.6244948030136842,
+          "catboost": 0.6309189097522887,
+          "candidate": 0.6439776204752623
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 11.208333333333334,
+        "awayRest": 11.208333333333334
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401933735",
+      "startTs": 1796261400000,
+      "capturedAt": 1796211669598,
+      "league": "MLS",
+      "slug": "usa.1",
+      "dp": "20261202",
+      "home": "St. Louis CITY SC",
+      "away": "LAFC",
+      "homeId": "21812",
+      "awayId": "18966",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7905488756321237,
+          "lightgbm": 0.8255919071621098,
+          "catboost": 0.8271740461555385,
+          "candidate": 0.8028139366676188
+        },
+        "Under 3.5": {
+          "baseline": 0.6664491836345436,
+          "lightgbm": 0.6172763898492214,
+          "catboost": 0.6054164261990682,
+          "candidate": 0.6298295291732583
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 9.010416666666666,
+        "awayRest": 9.010416666666666
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401933715",
+      "startTs": 1796266800000,
+      "capturedAt": 1796211669598,
+      "league": "MLS",
+      "slug": "usa.1",
+      "dp": "20261202",
+      "home": "San Jose Earthquakes",
+      "away": "Houston Dynamo FC",
+      "homeId": "191",
+      "awayId": "6077",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7653419451725313,
+          "lightgbm": 0.766367708454236,
+          "catboost": 0.7697662365691089,
+          "candidate": 0.7657009623211279
+        },
+        "Under 3.5": {
+          "baseline": 0.6992587145716428,
+          "lightgbm": 0.7403141861968684,
+          "catboost": 0.7193488839157609,
+          "candidate": 0.7113128161781137
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 8,
+        "awayRest": 8
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "browser-import"
+    }
+  ],
+  "meta": {
+    "status": "not-run",
+    "message": "29 snapshot importati dal browser; automazione non ancora eseguita",
+    "seedMatches": 61966,
+    "autoSnapshots": 0,
+    "historyThrough": 1795723200000
+  }
+}
