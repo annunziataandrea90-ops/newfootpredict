@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-02T14:06:58.632Z",
+  "exportedAt": "2026-12-02T20:09:24.184Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -36,7 +36,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796242107654,
+      "result": {
+        "h": 0,
+        "a": 4,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796242107654
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -1045,6 +1052,46 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401878749",
+      "startTs": 1796328000000,
+      "capturedAt": 1796242164113,
+      "league": "Premier League",
+      "slug": "eng.1",
+      "dp": "20261203",
+      "home": "Tottenham Hotspur",
+      "away": "Fulham",
+      "homeId": "367",
+      "awayId": "370",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.6963465091390141,
+          "lightgbm": 0.67621230199286,
+          "catboost": 0.6811676625536529,
+          "candidate": 0.6892995366378601
+        },
+        "Under 3.5": {
+          "baseline": 0.7763012935281443,
+          "lightgbm": 0.8112070421856546,
+          "catboost": 0.7963806487033345,
+          "candidate": 0.7883489066332584
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 4.246527777777778,
+        "awayRest": 4.246527777777778
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1796169600000,
+      "historyRefreshAt": 1796242107654,
+      "captureRunId": "46959913754"
     }
   ],
   "meta": {
@@ -1053,7 +1100,7 @@
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
     "historyThrough": 1796169600000,
-    "lastHistoryRefresh": 1796220364735,
+    "lastHistoryRefresh": 1796242107654,
     "historyMatches": 62148,
     "refresh": {
       "ok": true,
@@ -1061,8 +1108,8 @@
       "errors": 0,
       "conflicts": 0,
       "missingKnown": 0,
-      "found": 392,
-      "added": 182,
+      "found": 237,
+      "added": 0,
       "corrected": 0
     },
     "replay": {
@@ -1072,7 +1119,7 @@
       "retained": 59245
     },
     "capture": {
-      "added": 0,
+      "added": 1,
       "boards": [
         {
           "offset": 0,
@@ -1082,25 +1129,25 @@
         {
           "offset": 1,
           "status": "LIVE REALE",
-          "count": 19
+          "count": 14
         }
       ],
-      "eligible": 29,
+      "eligible": 14,
       "standingsMissing": 0
     },
     "settlement": {
-      "checked": 0,
-      "updated": 0,
+      "checked": 1,
+      "updated": 1,
       "failed": 0
     },
     "network": {
-      "calls": 97,
+      "calls": 98,
       "failed": 0
     },
     "failures": [],
     "cohorts": {
       "github-actions": {
-        "snapshots": 0,
+        "snapshots": 1,
         "resolved": 0,
         "markets": {
           "Over 1.5": {
@@ -1115,19 +1162,43 @@
       },
       "browser-import": {
         "snapshots": 29,
-        "resolved": 0,
+        "resolved": 1,
         "markets": {
           "Over 1.5": {
-            "baseline": null,
-            "candidate": null
+            "baseline": {
+              "n": 1,
+              "brier": 0.0464968854640602,
+              "logloss": 0.24287617111755425,
+              "observed": 1,
+              "mean_pred": 0.7843686352497388
+            },
+            "candidate": {
+              "n": 1,
+              "brier": 0.04506041444377897,
+              "logloss": 0.23860545382694828,
+              "observed": 1,
+              "mean_pred": 0.7877256151963243
+            }
           },
           "Under 3.5": {
-            "baseline": null,
-            "candidate": null
+            "baseline": {
+              "n": 1,
+              "brier": 0.4396784943432285,
+              "logloss": 1.0879173928283188,
+              "observed": 0,
+              "mean_pred": 0.6630825697778735
+            },
+            "candidate": {
+              "n": 1,
+              "brier": 0.43020818157687674,
+              "logloss": 1.0668304355068314,
+              "observed": 0,
+              "mean_pred": 0.6559025701862105
+            }
           }
         }
       }
     },
-    "lastRun": "2026-12-02T14:06:58.632Z"
+    "lastRun": "2026-12-02T20:09:24.184Z"
   }
 }
