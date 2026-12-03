@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-02T20:09:24.184Z",
+  "exportedAt": "2026-12-03T02:40:15.377Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -79,7 +79,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 2,
+        "a": 0,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -115,7 +122,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 2,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -151,7 +165,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 1,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -187,7 +208,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 2,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -223,7 +251,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 1,
+        "a": 4,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -259,7 +294,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 3,
+        "a": 0,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -295,7 +337,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 1,
+        "a": 2,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -331,7 +380,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 4,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -367,7 +423,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 1,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -403,7 +466,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 1,
+        "a": 3,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -439,7 +509,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 1,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -475,7 +552,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 2,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -511,7 +595,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 2,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -547,7 +638,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 0,
+        "a": 0,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -583,7 +681,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 2,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -619,7 +724,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 2,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -655,7 +767,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 1,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -691,7 +810,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 2,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -727,7 +853,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 3,
+        "a": 2,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -763,7 +896,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 0,
+        "a": 0,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -799,7 +939,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 3,
+        "a": 0,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -835,7 +982,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 1,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -871,7 +1025,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 2,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -907,7 +1068,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 0,
+        "a": 3,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -943,7 +1111,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 4,
+        "a": 0,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -979,7 +1154,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796265556455,
+      "result": {
+        "h": 1,
+        "a": 0,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796265556455
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -1099,49 +1281,49 @@
     "message": "Acquisizione automatica completata",
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
-    "historyThrough": 1796169600000,
-    "lastHistoryRefresh": 1796242107654,
-    "historyMatches": 62148,
+    "historyThrough": 1796257800000,
+    "lastHistoryRefresh": 1796265556455,
+    "historyMatches": 62176,
     "refresh": {
       "ok": true,
       "groups": 56,
       "errors": 0,
       "conflicts": 0,
       "missingKnown": 0,
-      "found": 237,
-      "added": 0,
+      "found": 248,
+      "added": 28,
       "corrected": 0
     },
     "replay": {
       "teams": 777,
-      "trained": 59245,
-      "through": 1796169600000,
-      "retained": 59245
+      "trained": 59265,
+      "through": 1796257800000,
+      "retained": 59265
     },
     "capture": {
-      "added": 1,
+      "added": 0,
       "boards": [
         {
           "offset": 0,
           "status": "LIVE REALE",
-          "count": 16
+          "count": 14
         },
         {
           "offset": 1,
           "status": "LIVE REALE",
-          "count": 14
+          "count": 9
         }
       ],
-      "eligible": 14,
+      "eligible": 1,
       "standingsMissing": 0
     },
     "settlement": {
-      "checked": 1,
-      "updated": 1,
+      "checked": 5,
+      "updated": 26,
       "failed": 0
     },
     "network": {
-      "calls": 98,
+      "calls": 109,
       "failed": 0
     },
     "failures": [],
@@ -1162,43 +1344,43 @@
       },
       "browser-import": {
         "snapshots": 29,
-        "resolved": 1,
+        "resolved": 27,
         "markets": {
           "Over 1.5": {
             "baseline": {
-              "n": 1,
-              "brier": 0.0464968854640602,
-              "logloss": 0.24287617111755425,
-              "observed": 1,
-              "mean_pred": 0.7843686352497388
+              "n": 27,
+              "brier": 0.11294849732560641,
+              "logloss": 0.39556465441596855,
+              "observed": 0.8888888888888888,
+              "mean_pred": 0.7706292396687365
             },
             "candidate": {
-              "n": 1,
-              "brier": 0.04506041444377897,
-              "logloss": 0.23860545382694828,
-              "observed": 1,
-              "mean_pred": 0.7877256151963243
+              "n": 27,
+              "brier": 0.11105244152868722,
+              "logloss": 0.39088820545934544,
+              "observed": 0.8888888888888888,
+              "mean_pred": 0.7751805178832102
             }
           },
           "Under 3.5": {
             "baseline": {
-              "n": 1,
-              "brier": 0.4396784943432285,
-              "logloss": 1.0879173928283188,
-              "observed": 0,
-              "mean_pred": 0.6630825697778735
+              "n": 27,
+              "brier": 0.1644045386305663,
+              "logloss": 0.5086289303638556,
+              "observed": 0.7777777777777778,
+              "mean_pred": 0.70206076409219
             },
             "candidate": {
-              "n": 1,
-              "brier": 0.43020818157687674,
-              "logloss": 1.0668304355068314,
-              "observed": 0,
-              "mean_pred": 0.6559025701862105
+              "n": 27,
+              "brier": 0.16867485534302257,
+              "logloss": 0.5195415415011874,
+              "observed": 0.7777777777777778,
+              "mean_pred": 0.6954467085045345
             }
           }
         }
       }
     },
-    "lastRun": "2026-12-02T20:09:24.184Z"
+    "lastRun": "2026-12-03T02:40:15.377Z"
   }
 }
