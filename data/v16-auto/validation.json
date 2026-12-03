@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-03T02:40:15.377Z",
+  "exportedAt": "2026-12-03T08:47:59.877Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -1197,7 +1197,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796287647657,
+      "result": {
+        "h": 1,
+        "a": 0,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796287647657
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -1233,7 +1240,14 @@
       },
       "oddsAvailable": false,
       "lineupsAvailable": false,
-      "captureSource": "browser-import"
+      "captureSource": "browser-import",
+      "lastCheckAt": 1796287647657,
+      "result": {
+        "h": 3,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796287647657
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -1281,24 +1295,24 @@
     "message": "Acquisizione automatica completata",
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
-    "historyThrough": 1796257800000,
-    "lastHistoryRefresh": 1796265556455,
-    "historyMatches": 62176,
+    "historyThrough": 1796281200000,
+    "lastHistoryRefresh": 1796287647657,
+    "historyMatches": 62189,
     "refresh": {
       "ok": true,
       "groups": 56,
       "errors": 0,
       "conflicts": 0,
       "missingKnown": 0,
-      "found": 248,
-      "added": 28,
+      "found": 259,
+      "added": 13,
       "corrected": 0
     },
     "replay": {
       "teams": 777,
-      "trained": 59265,
-      "through": 1796257800000,
-      "retained": 59265
+      "trained": 59278,
+      "through": 1796281200000,
+      "retained": 59278
     },
     "capture": {
       "added": 0,
@@ -1318,12 +1332,12 @@
       "standingsMissing": 0
     },
     "settlement": {
-      "checked": 5,
-      "updated": 26,
+      "checked": 1,
+      "updated": 2,
       "failed": 0
     },
     "network": {
-      "calls": 109,
+      "calls": 105,
       "failed": 0
     },
     "failures": [],
@@ -1344,43 +1358,43 @@
       },
       "browser-import": {
         "snapshots": 29,
-        "resolved": 27,
+        "resolved": 29,
         "markets": {
           "Over 1.5": {
             "baseline": {
-              "n": 27,
-              "brier": 0.11294849732560641,
-              "logloss": 0.39556465441596855,
-              "observed": 0.8888888888888888,
-              "mean_pred": 0.7706292396687365
+              "n": 29,
+              "brier": 0.12860832259482757,
+              "logloss": 0.43141183070735595,
+              "observed": 0.8620689655172413,
+              "mean_pred": 0.7711338031676047
             },
             "candidate": {
-              "n": 27,
-              "brier": 0.11105244152868722,
-              "logloss": 0.39088820545934544,
-              "observed": 0.8888888888888888,
-              "mean_pred": 0.7751805178832102
+              "n": 29,
+              "brier": 0.12751110955998485,
+              "logloss": 0.42912250460509616,
+              "observed": 0.8620689655172413,
+              "mean_pred": 0.7758065131667387
             }
           },
           "Under 3.5": {
             "baseline": {
-              "n": 27,
-              "brier": 0.1644045386305663,
-              "logloss": 0.5086289303638556,
-              "observed": 0.7777777777777778,
-              "mean_pred": 0.70206076409219
+              "n": 29,
+              "brier": 0.17376349793199103,
+              "logloss": 0.5289750829786977,
+              "observed": 0.7586206896551724,
+              "mean_pred": 0.7007361561619073
             },
             "candidate": {
-              "n": 27,
-              "brier": 0.16867485534302257,
-              "logloss": 0.5195415415011874,
-              "observed": 0.7777777777777778,
-              "mean_pred": 0.6954467085045345
+              "n": 29,
+              "brier": 0.17921424807561864,
+              "logloss": 0.542494458323321,
+              "observed": 0.7586206896551724,
+              "mean_pred": 0.6937311543094415
             }
           }
         }
       }
     },
-    "lastRun": "2026-12-03T02:40:15.377Z"
+    "lastRun": "2026-12-03T08:47:59.877Z"
   }
 }
