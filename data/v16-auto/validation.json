@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-03T20:11:30.012Z",
+  "exportedAt": "2026-12-04T02:33:17.390Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -1287,7 +1287,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796169600000,
       "historyRefreshAt": 1796242107654,
-      "captureRunId": "46959913754"
+      "captureRunId": "46959913754",
+      "lastCheckAt": 1796351557682,
+      "result": {
+        "h": 1,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796351557682
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -1608,6 +1615,46 @@
       "historyThrough": 1796281200000,
       "historyRefreshAt": 1796328644505,
       "captureRunId": "47193087686"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401885376",
+      "startTs": 1796415300000,
+      "capturedAt": 1796351596757,
+      "league": "Liga Portugal",
+      "slug": "por.1",
+      "dp": "20261204",
+      "home": "Sporting CP",
+      "away": "Maritimo",
+      "homeId": "2250",
+      "awayId": "552",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7941574774103561,
+          "lightgbm": 0.8442875244910909,
+          "catboost": 0.8420023721161626,
+          "candidate": 0.8117029938886133
+        },
+        "Under 3.5": {
+          "baseline": 0.6272495575268906,
+          "lightgbm": 0.6023010082639182,
+          "catboost": 0.6087958544127433,
+          "candidate": 0.6161773356584022
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 10,
+        "homeRest": 4.989583333333333,
+        "awayRest": 7
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1796342400000,
+      "historyRefreshAt": 1796351557682,
+      "captureRunId": "47252356571"
     }
   ],
   "meta": {
@@ -1615,64 +1662,88 @@
     "message": "Acquisizione automatica completata",
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
-    "historyThrough": 1796281200000,
-    "lastHistoryRefresh": 1796328644505,
-    "historyMatches": 62189,
+    "historyThrough": 1796342400000,
+    "lastHistoryRefresh": 1796351557682,
+    "historyMatches": 62197,
     "refresh": {
       "ok": true,
       "groups": 56,
       "errors": 0,
       "conflicts": 0,
       "missingKnown": 0,
-      "found": 259,
-      "added": 0,
+      "found": 231,
+      "added": 8,
       "corrected": 0
     },
     "replay": {
       "teams": 777,
-      "trained": 59278,
-      "through": 1796281200000,
-      "retained": 59278
+      "trained": 59280,
+      "through": 1796342400000,
+      "retained": 59280
     },
     "capture": {
-      "added": 8,
+      "added": 1,
       "boards": [
         {
           "offset": 0,
           "status": "LIVE REALE",
-          "count": 14
+          "count": 9
         },
         {
           "offset": 1,
           "status": "LIVE REALE",
-          "count": 9
+          "count": 55
         }
       ],
-      "eligible": 8,
+      "eligible": 9,
       "standingsMissing": 0
     },
     "settlement": {
       "checked": 1,
-      "updated": 0,
+      "updated": 1,
       "failed": 0
     },
     "network": {
-      "calls": 105,
+      "calls": 104,
       "failed": 0
     },
     "failures": [],
     "cohorts": {
       "github-actions": {
-        "snapshots": 9,
-        "resolved": 0,
+        "snapshots": 10,
+        "resolved": 1,
         "markets": {
           "Over 1.5": {
-            "baseline": null,
-            "candidate": null
+            "baseline": {
+              "n": 1,
+              "brier": 0.09220544251206286,
+              "logloss": 0.3619078845795191,
+              "observed": 1,
+              "mean_pred": 0.6963465091390141
+            },
+            "candidate": {
+              "n": 1,
+              "brier": 0.0965347779334484,
+              "logloss": 0.3720793613120536,
+              "observed": 1,
+              "mean_pred": 0.6892995366378601
+            }
           },
           "Under 3.5": {
-            "baseline": null,
-            "candidate": null
+            "baseline": {
+              "n": 1,
+              "brier": 0.05004111127718148,
+              "logloss": 0.2532145692983569,
+              "observed": 1,
+              "mean_pred": 0.7763012935281443
+            },
+            "candidate": {
+              "n": 1,
+              "brier": 0.044796185323337165,
+              "logloss": 0.2378145122048425,
+              "observed": 1,
+              "mean_pred": 0.7883489066332584
+            }
           }
         }
       },
@@ -1715,6 +1786,6 @@
         }
       }
     },
-    "lastRun": "2026-12-03T20:11:30.012Z"
+    "lastRun": "2026-12-04T02:33:17.390Z"
   }
 }
