@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-05T07:28:49.312Z",
+  "exportedAt": "2026-12-05T13:19:50.945Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -80,7 +80,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 2,
         "a": 0,
@@ -123,7 +123,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 2,
         "a": 1,
@@ -166,7 +166,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 1,
         "a": 1,
@@ -209,7 +209,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 2,
         "a": 1,
@@ -252,7 +252,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 1,
         "a": 4,
@@ -295,7 +295,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 3,
         "a": 0,
@@ -338,7 +338,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 1,
         "a": 2,
@@ -381,7 +381,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 4,
         "a": 1,
@@ -424,7 +424,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 1,
         "a": 1,
@@ -467,7 +467,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 1,
         "a": 3,
@@ -510,7 +510,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 1,
         "a": 1,
@@ -553,7 +553,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 2,
         "a": 1,
@@ -596,7 +596,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 2,
         "a": 1,
@@ -639,7 +639,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 0,
         "a": 0,
@@ -682,7 +682,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 2,
         "a": 1,
@@ -725,7 +725,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 2,
         "a": 1,
@@ -768,7 +768,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 1,
         "a": 1,
@@ -811,7 +811,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 2,
         "a": 1,
@@ -854,7 +854,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 3,
         "a": 2,
@@ -897,7 +897,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 0,
         "a": 0,
@@ -940,7 +940,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 3,
         "a": 0,
@@ -983,7 +983,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 1,
         "a": 1,
@@ -1026,7 +1026,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 2,
         "a": 1,
@@ -1069,7 +1069,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 0,
         "a": 3,
@@ -1112,7 +1112,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 4,
         "a": 0,
@@ -1155,7 +1155,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796370011412,
+      "lastCheckAt": 1796476748748,
       "result": {
         "h": 1,
         "a": 0,
@@ -1757,7 +1757,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796342400000,
       "historyRefreshAt": 1796391251586,
-      "captureRunId": "47345012581"
+      "captureRunId": "47345012581",
+      "lastCheckAt": 1796476748748,
+      "result": {
+        "h": 2,
+        "a": 0,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796476748748
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -3958,6 +3965,286 @@
       "historyThrough": 1796429700000,
       "historyRefreshAt": 1796434885483,
       "captureRunId": "47462937636"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401888229",
+      "startTs": 1796553000000,
+      "capturedAt": 1796476790856,
+      "league": "Süper Lig",
+      "slug": "tur.1",
+      "dp": "20261206",
+      "home": "Erzurum BB",
+      "away": "Kocaelispor",
+      "homeId": "19267",
+      "awayId": "995",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7173676577319659,
+          "lightgbm": 0.6627205497629521,
+          "catboost": 0.6661556064625117,
+          "candidate": 0.698241169942811
+        },
+        "Under 3.5": {
+          "baseline": 0.7640942223651589,
+          "lightgbm": 0.7962137769148752,
+          "catboost": 0.8003569349761636,
+          "candidate": 0.7858518499317617
+        }
+      },
+      "quality": {
+        "homeHistory": 12,
+        "awayHistory": 20,
+        "homeRest": 6.770833333333333,
+        "awayRest": 7
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1796429700000,
+      "historyRefreshAt": 1796476748748,
+      "captureRunId": "47524313513"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401875524",
+      "startTs": 1796555700000,
+      "capturedAt": 1796476790856,
+      "league": "Eredivisie",
+      "slug": "ned.1",
+      "dp": "20261206",
+      "home": "Heerenveen",
+      "away": "SC Cambuur",
+      "homeId": "146",
+      "awayId": "3736",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.8786427862058006,
+          "lightgbm": 0.8617747255097418,
+          "catboost": 0.8593948606107679,
+          "candidate": 0.8727389649621801
+        },
+        "Under 3.5": {
+          "baseline": 0.48799565048193516,
+          "lightgbm": 0.5789846380085508,
+          "catboost": 0.5648230352261183,
+          "candidate": 0.5340920813284451
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 14,
+        "homeRest": 6.90625,
+        "awayRest": 7.635416666666667
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1796429700000,
+      "historyRefreshAt": 1796476748748,
+      "captureRunId": "47524313513"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401875017",
+      "startTs": 1796556600000,
+      "capturedAt": 1796476790856,
+      "league": "Serie A",
+      "slug": "ita.1",
+      "dp": "20261206",
+      "home": "Genoa",
+      "away": "Torino",
+      "homeId": "3263",
+      "awayId": "239",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7339451328566594,
+          "lightgbm": 0.7003240325473452,
+          "catboost": 0.7133355717323538,
+          "candidate": 0.7221777477483995
+        },
+        "Under 3.5": {
+          "baseline": 0.756659043708411,
+          "lightgbm": 0.8085885486907626,
+          "catboost": 0.7895106351772939,
+          "candidate": 0.7763699985897408
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 7.65625,
+        "awayRest": 7.770833333333333
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1796429700000,
+      "historyRefreshAt": 1796476748748,
+      "captureRunId": "47524313513"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401880122",
+      "startTs": 1796558400000,
+      "capturedAt": 1796476790856,
+      "league": "Championship",
+      "slug": "eng.2",
+      "dp": "20261206",
+      "home": "Burnley",
+      "away": "Preston North End",
+      "homeId": "379",
+      "awayId": "394",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7687906851101312,
+          "lightgbm": 0.795307733777032,
+          "catboost": 0.804162277656679,
+          "candidate": 0.7780716521435465
+        },
+        "Under 3.5": {
+          "baseline": 0.7038753818379252,
+          "lightgbm": 0.6953891448090997,
+          "catboost": 0.6628076856971716,
+          "candidate": 0.6792347641534731
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 7.875,
+        "awayRest": 7.979166666666667
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1796429700000,
+      "historyRefreshAt": 1796476748748,
+      "captureRunId": "47524313513"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401882781",
+      "startTs": 1796562000000,
+      "capturedAt": 1796476790856,
+      "league": "La Liga",
+      "slug": "esp.1",
+      "dp": "20261206",
+      "home": "Osasuna",
+      "away": "Elche",
+      "homeId": "97",
+      "awayId": "3751",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7063190976234506,
+          "lightgbm": 0.7553306358318497,
+          "catboost": 0.7325668107466448,
+          "candidate": 0.7234731359963902
+        },
+        "Under 3.5": {
+          "baseline": 0.7702495458082282,
+          "lightgbm": 0.7432742581304153,
+          "catboost": 0.7609312478557453,
+          "candidate": 0.7646585670367385
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 7,
+        "awayRest": 7.8125
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1796429700000,
+      "historyRefreshAt": 1796476748748,
+      "captureRunId": "47524313513"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401888230",
+      "startTs": 1796562000000,
+      "capturedAt": 1796476790856,
+      "league": "Süper Lig",
+      "slug": "tur.1",
+      "dp": "20261206",
+      "home": "Besiktas",
+      "away": "Samsunspor",
+      "homeId": "1895",
+      "awayId": "11429",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.8582997892356031,
+          "lightgbm": 0.7868907721532155,
+          "catboost": 0.7956203188625516,
+          "candidate": 0.8333066332567675
+        },
+        "Under 3.5": {
+          "baseline": 0.5625476146304103,
+          "lightgbm": 0.6429889849055459,
+          "catboost": 0.6327295833129566,
+          "candidate": 0.604656795839938
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 5.791666666666667,
+        "awayRest": 8
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1796429700000,
+      "historyRefreshAt": 1796476748748,
+      "captureRunId": "47524313513"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401888233",
+      "startTs": 1796562000000,
+      "capturedAt": 1796476790856,
+      "league": "Süper Lig",
+      "slug": "tur.1",
+      "dp": "20261206",
+      "home": "Genclerbirligi",
+      "away": "Eyupspor",
+      "homeId": "996",
+      "awayId": "20729",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7888932217294228,
+          "lightgbm": 0.747120686337827,
+          "catboost": 0.7504654500120946,
+          "candidate": 0.7742728343423643
+        },
+        "Under 3.5": {
+          "baseline": 0.6819277699037544,
+          "lightgbm": 0.6744952979894897,
+          "catboost": 0.7080837840250299,
+          "candidate": 0.6976213783765197
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 8,
+        "awayRest": 7
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1796429700000,
+      "historyRefreshAt": 1796476748748,
+      "captureRunId": "47524313513"
     }
   ],
   "meta": {
@@ -3966,7 +4253,7 @@
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
     "historyThrough": 1796429700000,
-    "lastHistoryRefresh": 1796455690355,
+    "lastHistoryRefresh": 1796476748748,
     "historyMatches": 62208,
     "refresh": {
       "ok": true,
@@ -3974,7 +4261,7 @@
       "errors": 0,
       "conflicts": 0,
       "missingKnown": 0,
-      "found": 226,
+      "found": 225,
       "added": 0,
       "corrected": 0
     },
@@ -3985,7 +4272,7 @@
       "retained": 59289
     },
     "capture": {
-      "added": 0,
+      "added": 7,
       "boards": [
         {
           "offset": 0,
@@ -3998,54 +4285,54 @@
           "count": 37
         }
       ],
-      "eligible": 56,
+      "eligible": 51,
       "standingsMissing": 0
     },
     "settlement": {
-      "checked": 1,
-      "updated": 0,
+      "checked": 6,
+      "updated": 1,
       "failed": 0
     },
     "network": {
-      "calls": 106,
+      "calls": 111,
       "failed": 0
     },
     "failures": [],
     "cohorts": {
       "github-actions": {
-        "snapshots": 66,
-        "resolved": 10,
+        "snapshots": 73,
+        "resolved": 11,
         "markets": {
           "Over 1.5": {
             "baseline": {
-              "n": 10,
-              "brier": 0.1813019188692702,
-              "logloss": 0.5636048007347106,
-              "observed": 0.8,
-              "mean_pred": 0.7794647313904518
+              "n": 11,
+              "brier": 0.17151980997612315,
+              "logloss": 0.5411619508198808,
+              "observed": 0.8181818181818182,
+              "mean_pred": 0.7748338391137325
             },
             "candidate": {
-              "n": 10,
-              "brier": 0.17991192662443634,
-              "logloss": 0.559631604596057,
-              "observed": 0.8,
-              "mean_pred": 0.7845138025676632
+              "n": 11,
+              "brier": 0.17055274928458022,
+              "logloss": 0.5382946352894945,
+              "observed": 0.8181818181818182,
+              "mean_pred": 0.7788836011500322
             }
           },
           "Under 3.5": {
             "baseline": {
-              "n": 10,
-              "brier": 0.226719927202201,
-              "logloss": 0.6489810967566203,
-              "observed": 0.7,
-              "mean_pred": 0.6725882362675274
+              "n": 11,
+              "brier": 0.21149749291548836,
+              "logloss": 0.6153465333619049,
+              "observed": 0.7272727272727273,
+              "mean_pred": 0.680220144131589
             },
             "candidate": {
-              "n": 10,
-              "brier": 0.22400232244427137,
-              "logloss": 0.6453920028603951,
-              "observed": 0.7,
-              "mean_pred": 0.665193428882492
+              "n": 11,
+              "brier": 0.20883358096729684,
+              "logloss": 0.6115555571272648,
+              "observed": 0.7272727272727273,
+              "mean_pred": 0.6738983314248881
             }
           }
         }
@@ -4089,6 +4376,6 @@
         }
       }
     },
-    "lastRun": "2026-12-05T07:28:49.312Z"
+    "lastRun": "2026-12-05T13:19:50.945Z"
   }
 }
