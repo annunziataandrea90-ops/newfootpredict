@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-06T13:15:47.005Z",
+  "exportedAt": "2026-12-06T19:08:02.303Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -80,7 +80,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 2,
         "a": 0,
@@ -123,7 +123,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 2,
         "a": 1,
@@ -166,7 +166,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 1,
         "a": 1,
@@ -209,7 +209,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 2,
         "a": 1,
@@ -252,7 +252,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 1,
         "a": 4,
@@ -295,7 +295,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 3,
         "a": 0,
@@ -338,7 +338,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 1,
         "a": 2,
@@ -381,7 +381,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 4,
         "a": 1,
@@ -424,7 +424,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 1,
         "a": 1,
@@ -467,7 +467,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 1,
         "a": 3,
@@ -510,7 +510,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 1,
         "a": 1,
@@ -553,7 +553,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 2,
         "a": 1,
@@ -596,7 +596,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 2,
         "a": 1,
@@ -639,7 +639,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 0,
         "a": 0,
@@ -682,7 +682,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 2,
         "a": 1,
@@ -725,7 +725,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 2,
         "a": 1,
@@ -768,7 +768,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 1,
         "a": 1,
@@ -811,7 +811,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 2,
         "a": 1,
@@ -854,7 +854,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 3,
         "a": 2,
@@ -897,7 +897,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 0,
         "a": 0,
@@ -940,7 +940,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 3,
         "a": 0,
@@ -983,7 +983,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 1,
         "a": 1,
@@ -1026,7 +1026,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 2,
         "a": 1,
@@ -1069,7 +1069,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 0,
         "a": 3,
@@ -1112,7 +1112,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 4,
         "a": 0,
@@ -1155,7 +1155,7 @@
       "oddsAvailable": false,
       "lineupsAvailable": false,
       "captureSource": "browser-import",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 1,
         "a": 0,
@@ -1758,7 +1758,7 @@
       "historyThrough": 1796342400000,
       "historyRefreshAt": 1796391251586,
       "captureRunId": "47345012581",
-      "lastCheckAt": 1796476748748,
+      "lastCheckAt": 1796584033883,
       "result": {
         "h": 2,
         "a": 0,
@@ -2745,7 +2745,7 @@
       "historyThrough": 1796342400000,
       "historyRefreshAt": 1796412129036,
       "captureRunId": "47407525360",
-      "lastCheckAt": 1796562888458
+      "lastCheckAt": 1796584033883
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -4430,7 +4430,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796429700000,
       "historyRefreshAt": 1796476748748,
-      "captureRunId": "47524313513"
+      "captureRunId": "47524313513",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 2,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -4470,7 +4477,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796429700000,
       "historyRefreshAt": 1796476748748,
-      "captureRunId": "47524313513"
+      "captureRunId": "47524313513",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 2,
+        "a": 2,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -4510,7 +4524,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796429700000,
       "historyRefreshAt": 1796476748748,
-      "captureRunId": "47524313513"
+      "captureRunId": "47524313513",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 1,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -4550,7 +4571,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796429700000,
       "historyRefreshAt": 1796476748748,
-      "captureRunId": "47524313513"
+      "captureRunId": "47524313513",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 2,
+        "a": 0,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -4590,7 +4618,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796429700000,
       "historyRefreshAt": 1796476748748,
-      "captureRunId": "47524313513"
+      "captureRunId": "47524313513",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 6,
+        "a": 2,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -4630,7 +4665,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796429700000,
       "historyRefreshAt": 1796476748748,
-      "captureRunId": "47524313513"
+      "captureRunId": "47524313513",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 0,
+        "a": 0,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -4670,7 +4712,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
-      "captureRunId": "47557777680"
+      "captureRunId": "47557777680",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 3,
+        "a": 2,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -4710,7 +4759,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
-      "captureRunId": "47557777680"
+      "captureRunId": "47557777680",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 4,
+        "a": 0,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -4750,7 +4806,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
-      "captureRunId": "47557777680"
+      "captureRunId": "47557777680",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 2,
+        "a": 2,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -4790,7 +4853,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
-      "captureRunId": "47557777680"
+      "captureRunId": "47557777680",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 1,
+        "a": 2,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -4830,7 +4900,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
-      "captureRunId": "47557777680"
+      "captureRunId": "47557777680",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 0,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -4870,7 +4947,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
-      "captureRunId": "47557777680"
+      "captureRunId": "47557777680",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 2,
+        "a": 2,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -4910,7 +4994,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
-      "captureRunId": "47557777680"
+      "captureRunId": "47557777680",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 1,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -4950,7 +5041,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
-      "captureRunId": "47557777680"
+      "captureRunId": "47557777680",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 1,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -4990,7 +5088,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
-      "captureRunId": "47557777680"
+      "captureRunId": "47557777680",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 0,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -5030,7 +5135,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
-      "captureRunId": "47557777680"
+      "captureRunId": "47557777680",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 1,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -5070,7 +5182,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
-      "captureRunId": "47557777680"
+      "captureRunId": "47557777680",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 2,
+        "a": 2,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -5110,7 +5229,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
-      "captureRunId": "47557777680"
+      "captureRunId": "47557777680",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 1,
+        "a": 0,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -5150,7 +5276,8 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
-      "captureRunId": "47557777680"
+      "captureRunId": "47557777680",
+      "lastCheckAt": 1796584033883
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -5190,7 +5317,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
-      "captureRunId": "47557777680"
+      "captureRunId": "47557777680",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 3,
+        "a": 0,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -5230,7 +5364,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
-      "captureRunId": "47557777680"
+      "captureRunId": "47557777680",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 4,
+        "a": 3,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -5270,7 +5411,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
-      "captureRunId": "47557777680"
+      "captureRunId": "47557777680",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 2,
+        "a": 2,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -5310,7 +5458,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
-      "captureRunId": "47557777680"
+      "captureRunId": "47557777680",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 1,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -5350,7 +5505,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
-      "captureRunId": "47557777680"
+      "captureRunId": "47557777680",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 5,
+        "a": 2,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -5390,7 +5552,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
-      "captureRunId": "47557777680"
+      "captureRunId": "47557777680",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 4,
+        "a": 0,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -5430,7 +5599,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
-      "captureRunId": "47557777680"
+      "captureRunId": "47557777680",
+      "lastCheckAt": 1796584033883,
+      "result": {
+        "h": 3,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796584033883
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -5871,6 +6047,86 @@
       "historyThrough": 1796517000000,
       "historyRefreshAt": 1796520445248,
       "captureRunId": "47593159894"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401888235",
+      "startTs": 1796662800000,
+      "capturedAt": 1796584082274,
+      "league": "Süper Lig",
+      "slug": "tur.1",
+      "dp": "20261207",
+      "home": "Kasimpasa",
+      "away": "Goztepe",
+      "homeId": "6870",
+      "awayId": "789",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.791012089112608,
+          "lightgbm": 0.7851891409626996,
+          "catboost": 0.780645626399267,
+          "candidate": 0.78897405726014
+        },
+        "Under 3.5": {
+          "baseline": 0.6813561558861089,
+          "lightgbm": 0.6490915242798283,
+          "catboost": 0.6812476972999274,
+          "candidate": 0.6812910807343999
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 10,
+        "awayRest": 7.041666666666667
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1796581800000,
+      "historyRefreshAt": 1796584033883,
+      "captureRunId": "47689425905"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401875011",
+      "startTs": 1796664600000,
+      "capturedAt": 1796584082274,
+      "league": "Serie A",
+      "slug": "ita.1",
+      "dp": "20261207",
+      "home": "Venezia",
+      "away": "Sassuolo",
+      "homeId": "17530",
+      "awayId": "3997",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7783247666065054,
+          "lightgbm": 0.7299183173813074,
+          "catboost": 0.7354776906800791,
+          "candidate": 0.761382509377686
+        },
+        "Under 3.5": {
+          "baseline": 0.7105268780753936,
+          "lightgbm": 0.7536918460715635,
+          "catboost": 0.7509384231886308,
+          "candidate": 0.7347738051433359
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 9.90625,
+        "awayRest": 8.145833333333334
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1796581800000,
+      "historyRefreshAt": 1796584033883,
+      "captureRunId": "47689425905"
     }
   ],
   "meta": {
@@ -5878,27 +6134,27 @@
     "message": "Acquisizione automatica completata",
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
-    "historyThrough": 1796531400000,
-    "lastHistoryRefresh": 1796562888458,
-    "historyMatches": 62274,
+    "historyThrough": 1796581800000,
+    "lastHistoryRefresh": 1796584033883,
+    "historyMatches": 62292,
     "refresh": {
       "ok": true,
       "groups": 56,
       "errors": 0,
       "conflicts": 0,
       "missingKnown": 0,
-      "found": 202,
-      "added": 0,
+      "found": 207,
+      "added": 18,
       "corrected": 0
     },
     "replay": {
       "teams": 777,
-      "trained": 59345,
-      "through": 1796531400000,
-      "retained": 59345
+      "trained": 59361,
+      "through": 1796581800000,
+      "retained": 59361
     },
     "capture": {
-      "added": 0,
+      "added": 2,
       "boards": [
         {
           "offset": 0,
@@ -5911,54 +6167,54 @@
           "count": 8
         }
       ],
-      "eligible": 23,
+      "eligible": 7,
       "standingsMissing": 0
     },
     "settlement": {
-      "checked": 3,
-      "updated": 1,
+      "checked": 18,
+      "updated": 25,
       "failed": 0
     },
     "network": {
-      "calls": 108,
+      "calls": 123,
       "failed": 0
     },
     "failures": [],
     "cohorts": {
       "github-actions": {
-        "snapshots": 104,
-        "resolved": 66,
+        "snapshots": 106,
+        "resolved": 91,
         "markets": {
           "Over 1.5": {
             "baseline": {
-              "n": 66,
-              "brier": 0.14892130636917478,
-              "logloss": 0.4779859359596257,
-              "observed": 0.8333333333333334,
-              "mean_pred": 0.7832182836887911
+              "n": 91,
+              "brier": 0.14534336051959573,
+              "logloss": 0.4668960152435547,
+              "observed": 0.8351648351648352,
+              "mean_pred": 0.7829761479666097
             },
             "candidate": {
-              "n": 66,
-              "brier": 0.14746315235232188,
-              "logloss": 0.4738532940742678,
-              "observed": 0.8333333333333334,
-              "mean_pred": 0.7850478714559604
+              "n": 91,
+              "brier": 0.14398228069241933,
+              "logloss": 0.46326458345307203,
+              "observed": 0.8351648351648352,
+              "mean_pred": 0.7834106177532479
             }
           },
           "Under 3.5": {
             "baseline": {
-              "n": 66,
-              "brier": 0.21830313757838954,
-              "logloss": 0.6298726171231837,
-              "observed": 0.6818181818181818,
-              "mean_pred": 0.6695941918072742
+              "n": 91,
+              "brier": 0.22587968822368973,
+              "logloss": 0.645359223953835,
+              "observed": 0.6373626373626373,
+              "mean_pred": 0.6697617968792873
             },
             "candidate": {
-              "n": 66,
-              "brier": 0.21564185457538232,
-              "logloss": 0.625188946413823,
-              "observed": 0.6818181818181818,
-              "mean_pred": 0.6723880557797198
+              "n": 91,
+              "brier": 0.22637070756673303,
+              "logloss": 0.647511106723914,
+              "observed": 0.6373626373626373,
+              "mean_pred": 0.6750761057286803
             }
           }
         }
@@ -6002,6 +6258,6 @@
         }
       }
     },
-    "lastRun": "2026-12-06T13:15:47.005Z"
+    "lastRun": "2026-12-06T19:08:02.303Z"
   }
 }
