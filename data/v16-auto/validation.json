@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-06T07:27:42.440Z",
+  "exportedAt": "2026-12-06T13:15:47.005Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -1288,7 +1288,7 @@
       "historyThrough": 1796169600000,
       "historyRefreshAt": 1796242107654,
       "captureRunId": "46959913754",
-      "lastCheckAt": 1796455690355,
+      "lastCheckAt": 1796562888458,
       "result": {
         "h": 1,
         "a": 1,
@@ -2745,7 +2745,7 @@
       "historyThrough": 1796342400000,
       "historyRefreshAt": 1796412129036,
       "captureRunId": "47407525360",
-      "lastCheckAt": 1796542016193
+      "lastCheckAt": 1796562888458
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -4383,7 +4383,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1796429700000,
       "historyRefreshAt": 1796476748748,
-      "captureRunId": "47524313513"
+      "captureRunId": "47524313513",
+      "lastCheckAt": 1796562888458,
+      "result": {
+        "h": 2,
+        "a": 2,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1796562888458
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -5872,7 +5879,7 @@
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
     "historyThrough": 1796531400000,
-    "lastHistoryRefresh": 1796542016193,
+    "lastHistoryRefresh": 1796562888458,
     "historyMatches": 62274,
     "refresh": {
       "ok": true,
@@ -5880,8 +5887,8 @@
       "errors": 0,
       "conflicts": 0,
       "missingKnown": 0,
-      "found": 203,
-      "added": 1,
+      "found": 202,
+      "added": 0,
       "corrected": 0
     },
     "replay": {
@@ -5904,54 +5911,54 @@
           "count": 8
         }
       ],
-      "eligible": 38,
+      "eligible": 23,
       "standingsMissing": 0
     },
     "settlement": {
-      "checked": 11,
+      "checked": 3,
       "updated": 1,
       "failed": 0
     },
     "network": {
-      "calls": 116,
+      "calls": 108,
       "failed": 0
     },
     "failures": [],
     "cohorts": {
       "github-actions": {
         "snapshots": 104,
-        "resolved": 65,
+        "resolved": 66,
         "markets": {
           "Over 1.5": {
             "baseline": {
-              "n": 65,
-              "brier": 0.14998346429953263,
-              "logloss": 0.48022930732030833,
-              "observed": 0.8307692307692308,
-              "mean_pred": 0.784231370241973
+              "n": 66,
+              "brier": 0.14892130636917478,
+              "logloss": 0.4779859359596257,
+              "observed": 0.8333333333333334,
+              "mean_pred": 0.7832182836887911
             },
             "candidate": {
-              "n": 65,
-              "brier": 0.1483309179036271,
-              "logloss": 0.47561733367203834,
-              "observed": 0.8307692307692308,
-              "mean_pred": 0.7863833591715474
+              "n": 66,
+              "brier": 0.14746315235232188,
+              "logloss": 0.4738532940742678,
+              "observed": 0.8333333333333334,
+              "mean_pred": 0.7850478714559604
             }
           },
           "Under 3.5": {
             "baseline": {
-              "n": 65,
-              "brier": 0.21267949383879833,
-              "logloss": 0.6173426142945104,
-              "observed": 0.6923076923076923,
-              "mean_pred": 0.6681403451833068
+              "n": 66,
+              "brier": 0.21830313757838954,
+              "logloss": 0.6298726171231837,
+              "observed": 0.6818181818181818,
+              "mean_pred": 0.6695941918072742
             },
             "candidate": {
-              "n": 65,
-              "brier": 0.2094584503374471,
-              "logloss": 0.6110982038441279,
-              "observed": 0.6923076923076923,
-              "mean_pred": 0.6706424589466116
+              "n": 66,
+              "brier": 0.21564185457538232,
+              "logloss": 0.625188946413823,
+              "observed": 0.6818181818181818,
+              "mean_pred": 0.6723880557797198
             }
           }
         }
@@ -5995,6 +6002,6 @@
         }
       }
     },
-    "lastRun": "2026-12-06T07:27:42.440Z"
+    "lastRun": "2026-12-06T13:15:47.005Z"
   }
 }
