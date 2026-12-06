@@ -1,5 +1,5 @@
 {
-  "lastRefresh": 1796520445248,
+  "lastRefresh": 1796542016193,
   "events": [
     {
       "id": "401841329",
@@ -4605,6 +4605,21 @@
       "aId": "15784",
       "aName": "Arouca",
       "aScore": 2
+    },
+    {
+      "id": "401937601",
+      "ts": 1796517000000,
+      "date": "2026-12-06T00:30Z",
+      "slug": "usa.1",
+      "compName": "MLS",
+      "kind": "Campionato",
+      "flag": "🇺🇸",
+      "hId": "189",
+      "hName": "New England Revolution",
+      "hScore": 2,
+      "aId": "183",
+      "aName": "Columbus Crew",
+      "aScore": 1
     }
   ]
 }
