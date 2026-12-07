@@ -1,5 +1,5 @@
 {
-  "lastRefresh": 1796607025328,
+  "lastRefresh": 1796629847667,
   "events": [
     {
       "id": "401841329",
@@ -5160,6 +5160,51 @@
       "aId": "21812",
       "aName": "St. Louis CITY SC",
       "aScore": 2
+    },
+    {
+      "id": "401937453",
+      "ts": 1796594400000,
+      "date": "2026-12-06T22:00Z",
+      "slug": "arg.1",
+      "compName": "Liga Profesional",
+      "kind": "Campionato",
+      "flag": "🇦🇷",
+      "hId": "16",
+      "hName": "River Plate",
+      "hScore": 6,
+      "aId": "11",
+      "aName": "Independiente",
+      "aScore": 1
+    },
+    {
+      "id": "401937447",
+      "ts": 1796599800000,
+      "date": "2026-12-06T23:30Z",
+      "slug": "usa.1",
+      "compName": "MLS",
+      "kind": "Campionato",
+      "flag": "🇺🇸",
+      "hId": "9727",
+      "hName": "Vancouver Whitecaps",
+      "hScore": 4,
+      "aId": "191",
+      "aName": "San Jose Earthquakes",
+      "aScore": 2
+    },
+    {
+      "id": "401937487",
+      "ts": 1796605200000,
+      "date": "2026-12-07T01:00Z",
+      "slug": "arg.1",
+      "compName": "Liga Profesional",
+      "kind": "Campionato",
+      "flag": "🇦🇷",
+      "hId": "17",
+      "hName": "Rosario Central",
+      "hScore": 2,
+      "aId": "5",
+      "aName": "Boca Juniors",
+      "aScore": 0
     }
   ]
 }
