@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-07T07:51:44.316Z",
+  "exportedAt": "2026-12-07T13:37:21.234Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -1288,7 +1288,7 @@
       "historyThrough": 1796169600000,
       "historyRefreshAt": 1796242107654,
       "captureRunId": "46959913754",
-      "lastCheckAt": 1796562888458,
+      "lastCheckAt": 1796650606195,
       "result": {
         "h": 1,
         "a": 1,
@@ -2745,7 +2745,7 @@
       "historyThrough": 1796342400000,
       "historyRefreshAt": 1796412129036,
       "captureRunId": "47407525360",
-      "lastCheckAt": 1796629847667
+      "lastCheckAt": 1796650606195
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -4384,7 +4384,7 @@
       "historyThrough": 1796429700000,
       "historyRefreshAt": 1796476748748,
       "captureRunId": "47524313513",
-      "lastCheckAt": 1796562888458,
+      "lastCheckAt": 1796650606195,
       "result": {
         "h": 2,
         "a": 2,
@@ -5277,7 +5277,7 @@
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
       "captureRunId": "47557777680",
-      "lastCheckAt": 1796629847667
+      "lastCheckAt": 1796650606195
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -6364,6 +6364,46 @@
       "historyThrough": 1796603400000,
       "historyRefreshAt": 1796607025328,
       "captureRunId": "47729437410"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401899507",
+      "startTs": 1796729400000,
+      "capturedAt": 1796650641194,
+      "league": "Serie B",
+      "slug": "ita.2",
+      "dp": "20261208",
+      "home": "Benevento",
+      "away": "Padova",
+      "homeId": "4059",
+      "awayId": "3952",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7311075490621891,
+          "lightgbm": 0.7480205290482274,
+          "catboost": 0.7578411038092128,
+          "candidate": 0.7370270920573025
+        },
+        "Under 3.5": {
+          "baseline": 0.7705592597321078,
+          "lightgbm": 0.783266529484131,
+          "catboost": 0.7351384639405673,
+          "candidate": 0.7493067822571835
+        }
+      },
+      "quality": {
+        "homeHistory": 15,
+        "awayHistory": 20,
+        "homeRest": 2.7083333333333335,
+        "awayRest": 2.8020833333333335
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1796619600000,
+      "historyRefreshAt": 1796650606195,
+      "captureRunId": "47832439703"
     }
   ],
   "meta": {
@@ -6372,7 +6412,7 @@
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
     "historyThrough": 1796619600000,
-    "lastHistoryRefresh": 1796629847667,
+    "lastHistoryRefresh": 1796650606195,
     "historyMatches": 62313,
     "refresh": {
       "ok": true,
@@ -6381,7 +6421,7 @@
       "conflicts": 0,
       "missingKnown": 0,
       "found": 186,
-      "added": 3,
+      "added": 0,
       "corrected": 0
     },
     "replay": {
@@ -6391,7 +6431,7 @@
       "retained": 59382
     },
     "capture": {
-      "added": 0,
+      "added": 1,
       "boards": [
         {
           "offset": 0,
@@ -6404,22 +6444,22 @@
           "count": 13
         }
       ],
-      "eligible": 6,
+      "eligible": 7,
       "standingsMissing": 0
     },
     "settlement": {
-      "checked": 14,
-      "updated": 2,
+      "checked": 4,
+      "updated": 0,
       "failed": 0
     },
     "network": {
-      "calls": 115,
+      "calls": 105,
       "failed": 0
     },
     "failures": [],
     "cohorts": {
       "github-actions": {
-        "snapshots": 110,
+        "snapshots": 111,
         "resolved": 102,
         "markets": {
           "Over 1.5": {
@@ -6495,6 +6535,6 @@
         }
       }
     },
-    "lastRun": "2026-12-07T07:51:44.316Z"
+    "lastRun": "2026-12-07T13:37:21.234Z"
   }
 }
