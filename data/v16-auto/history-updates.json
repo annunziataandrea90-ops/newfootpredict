@@ -1,5 +1,5 @@
 {
-  "lastRefresh": 1796736764783,
+  "lastRefresh": 1796757360484,
   "events": [
     {
       "id": "401841329",
@@ -5310,6 +5310,51 @@
       "aId": "3696",
       "aName": "Moreirense",
       "aScore": 2
+    },
+    {
+      "id": "401899507",
+      "ts": 1796729400000,
+      "date": "2026-12-08T11:30Z",
+      "slug": "ita.2",
+      "compName": "Serie B",
+      "kind": "Campionato",
+      "flag": "🇮🇹",
+      "hId": "4059",
+      "hName": "Benevento",
+      "hScore": 3,
+      "aId": "3952",
+      "aName": "Padova",
+      "aScore": 1
+    },
+    {
+      "id": "401899502",
+      "ts": 1796738400000,
+      "date": "2026-12-08T14:00Z",
+      "slug": "ita.2",
+      "compName": "Serie B",
+      "kind": "Campionato",
+      "flag": "🇮🇹",
+      "hId": "120",
+      "hName": "Vicenza",
+      "hScore": 1,
+      "aId": "3991",
+      "aName": "Mantova",
+      "aScore": 4
+    },
+    {
+      "id": "401899506",
+      "ts": 1796738400000,
+      "date": "2026-12-08T14:00Z",
+      "slug": "ita.2",
+      "compName": "Serie B",
+      "kind": "Campionato",
+      "flag": "🇮🇹",
+      "hId": "3988",
+      "hName": "Carrarese",
+      "hScore": 2,
+      "aId": "3956",
+      "aName": "Pisa",
+      "aScore": 0
     }
   ]
 }
