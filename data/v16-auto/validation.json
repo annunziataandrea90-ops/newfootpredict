@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-08T01:32:19.587Z",
+  "exportedAt": "2026-12-08T07:36:45.779Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -2745,7 +2745,7 @@
       "historyThrough": 1796342400000,
       "historyRefreshAt": 1796412129036,
       "captureRunId": "47407525360",
-      "lastCheckAt": 1796693505281
+      "lastCheckAt": 1796715359130
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -5277,7 +5277,7 @@
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
       "captureRunId": "47557777680",
-      "lastCheckAt": 1796693505281
+      "lastCheckAt": 1796715359130
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -6934,16 +6934,16 @@
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
     "historyThrough": 1796688900000,
-    "lastHistoryRefresh": 1796693505281,
+    "lastHistoryRefresh": 1796715359130,
     "historyMatches": 62320,
     "refresh": {
       "ok": true,
-      "groups": 56,
+      "groups": 28,
       "errors": 0,
       "conflicts": 0,
       "missingKnown": 0,
-      "found": 189,
-      "added": 7,
+      "found": 185,
+      "added": 0,
       "corrected": 0
     },
     "replay": {
@@ -6953,7 +6953,7 @@
       "retained": 59388
     },
     "capture": {
-      "added": 8,
+      "added": 0,
       "boards": [
         {
           "offset": 0,
@@ -6970,12 +6970,12 @@
       "standingsMissing": 0
     },
     "settlement": {
-      "checked": 25,
-      "updated": 4,
+      "checked": 2,
+      "updated": 0,
       "failed": 0
     },
     "network": {
-      "calls": 120,
+      "calls": 69,
       "failed": 0
     },
     "failures": [],
@@ -7057,6 +7057,6 @@
         }
       }
     },
-    "lastRun": "2026-12-08T01:32:19.587Z"
+    "lastRun": "2026-12-08T07:36:45.779Z"
   }
 }
