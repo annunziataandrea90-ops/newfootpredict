@@ -1,5 +1,5 @@
 {
-  "lastRefresh": 1796672335755,
+  "lastRefresh": 1796693505281,
   "events": [
     {
       "id": "401841329",
@@ -5205,6 +5205,111 @@
       "aId": "5",
       "aName": "Boca Juniors",
       "aScore": 0
+    },
+    {
+      "id": "401888235",
+      "ts": 1796662800000,
+      "date": "2026-12-07T17:00Z",
+      "slug": "tur.1",
+      "compName": "Süper Lig",
+      "kind": "Campionato",
+      "flag": "🇹🇷",
+      "hId": "6870",
+      "hName": "Kasimpasa",
+      "hScore": 1,
+      "aId": "789",
+      "aName": "Goztepe",
+      "aScore": 1
+    },
+    {
+      "id": "401875011",
+      "ts": 1796664600000,
+      "date": "2026-12-07T17:30Z",
+      "slug": "ita.1",
+      "compName": "Serie A",
+      "kind": "Campionato",
+      "flag": "🇮🇹",
+      "hId": "17530",
+      "hName": "Venezia",
+      "hScore": 2,
+      "aId": "3997",
+      "aName": "Sassuolo",
+      "aScore": 1
+    },
+    {
+      "id": "401933801",
+      "ts": 1796671800000,
+      "date": "2026-12-07T19:30Z",
+      "slug": "eng.fa",
+      "compName": "FA Cup",
+      "kind": "Coppa",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "hId": "2588",
+      "hName": "Guiseley",
+      "hScore": 2,
+      "aId": "340",
+      "aName": "Notts County",
+      "aScore": 4
+    },
+    {
+      "id": "401875107",
+      "ts": 1796672700000,
+      "date": "2026-12-07T19:45Z",
+      "slug": "ita.1",
+      "compName": "Serie A",
+      "kind": "Campionato",
+      "flag": "🇮🇹",
+      "hId": "109",
+      "hName": "Fiorentina",
+      "hScore": 3,
+      "aId": "2925",
+      "aName": "Cagliari",
+      "aScore": 1
+    },
+    {
+      "id": "401878317",
+      "ts": 1796673600000,
+      "date": "2026-12-07T20:00Z",
+      "slug": "sco.1",
+      "compName": "Premiership",
+      "kind": "Campionato",
+      "flag": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+      "hId": "258",
+      "hName": "Hibernian",
+      "hScore": 1,
+      "aId": "257",
+      "aName": "Rangers",
+      "aScore": 2
+    },
+    {
+      "id": "401882778",
+      "ts": 1796673600000,
+      "date": "2026-12-07T20:00Z",
+      "slug": "esp.1",
+      "compName": "La Liga",
+      "kind": "Campionato",
+      "flag": "🇪🇸",
+      "hId": "243",
+      "hName": "Sevilla",
+      "hScore": 6,
+      "aId": "99",
+      "aName": "Málaga",
+      "aScore": 1
+    },
+    {
+      "id": "401885384",
+      "ts": 1796674500000,
+      "date": "2026-12-07T20:15Z",
+      "slug": "por.1",
+      "compName": "Liga Portugal",
+      "kind": "Campionato",
+      "flag": "🇵🇹",
+      "hId": "21613",
+      "hName": "Alverca",
+      "hScore": 4,
+      "aId": "3696",
+      "aName": "Moreirense",
+      "aScore": 2
     }
   ]
 }
