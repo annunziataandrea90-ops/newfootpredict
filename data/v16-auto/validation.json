@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-10T08:13:35.602Z",
+  "exportedAt": "2026-12-10T14:03:39.190Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -1382,7 +1382,7 @@
       "historyThrough": 1796281200000,
       "historyRefreshAt": 1796328644505,
       "captureRunId": "47193087686",
-      "lastCheckAt": 1796824527996,
+      "lastCheckAt": 1796911373747,
       "result": {
         "h": 1,
         "a": 1,
@@ -1429,7 +1429,7 @@
       "historyThrough": 1796281200000,
       "historyRefreshAt": 1796328644505,
       "captureRunId": "47193087686",
-      "lastCheckAt": 1796824527996,
+      "lastCheckAt": 1796911373747,
       "result": {
         "h": 1,
         "a": 0,
@@ -1476,7 +1476,7 @@
       "historyThrough": 1796281200000,
       "historyRefreshAt": 1796328644505,
       "captureRunId": "47193087686",
-      "lastCheckAt": 1796824527996,
+      "lastCheckAt": 1796911373747,
       "result": {
         "h": 2,
         "a": 0,
@@ -1523,7 +1523,7 @@
       "historyThrough": 1796281200000,
       "historyRefreshAt": 1796328644505,
       "captureRunId": "47193087686",
-      "lastCheckAt": 1796824527996,
+      "lastCheckAt": 1796911373747,
       "result": {
         "h": 1,
         "a": 0,
@@ -1570,7 +1570,7 @@
       "historyThrough": 1796281200000,
       "historyRefreshAt": 1796328644505,
       "captureRunId": "47193087686",
-      "lastCheckAt": 1796824527996,
+      "lastCheckAt": 1796911373747,
       "result": {
         "h": 0,
         "a": 2,
@@ -1617,7 +1617,7 @@
       "historyThrough": 1796281200000,
       "historyRefreshAt": 1796328644505,
       "captureRunId": "47193087686",
-      "lastCheckAt": 1796824527996,
+      "lastCheckAt": 1796911373747,
       "result": {
         "h": 1,
         "a": 1,
@@ -1664,7 +1664,7 @@
       "historyThrough": 1796281200000,
       "historyRefreshAt": 1796328644505,
       "captureRunId": "47193087686",
-      "lastCheckAt": 1796824527996,
+      "lastCheckAt": 1796911373747,
       "result": {
         "h": 2,
         "a": 2,
@@ -1711,7 +1711,7 @@
       "historyThrough": 1796342400000,
       "historyRefreshAt": 1796351557682,
       "captureRunId": "47252356571",
-      "lastCheckAt": 1796824527996,
+      "lastCheckAt": 1796911373747,
       "result": {
         "h": 3,
         "a": 2,
@@ -2745,7 +2745,7 @@
       "historyThrough": 1796342400000,
       "historyRefreshAt": 1796412129036,
       "captureRunId": "47407525360",
-      "lastCheckAt": 1796890371151
+      "lastCheckAt": 1796911373747
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -4337,7 +4337,7 @@
       "historyThrough": 1796429700000,
       "historyRefreshAt": 1796434885483,
       "captureRunId": "47462937636",
-      "lastCheckAt": 1796824527996,
+      "lastCheckAt": 1796911373747,
       "result": {
         "h": 2,
         "a": 1,
@@ -5277,7 +5277,7 @@
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
       "captureRunId": "47557777680",
-      "lastCheckAt": 1796890371151
+      "lastCheckAt": 1796911373747
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -6070,7 +6070,7 @@
       "historyThrough": 1796517000000,
       "historyRefreshAt": 1796520445248,
       "captureRunId": "47593159894",
-      "lastCheckAt": 1796824527996,
+      "lastCheckAt": 1796911373747,
       "result": {
         "h": 4,
         "a": 2,
@@ -6117,7 +6117,7 @@
       "historyThrough": 1796517000000,
       "historyRefreshAt": 1796520445248,
       "captureRunId": "47593159894",
-      "lastCheckAt": 1796824527996,
+      "lastCheckAt": 1796911373747,
       "result": {
         "h": 2,
         "a": 0,
@@ -6446,7 +6446,7 @@
       "historyThrough": 1796619600000,
       "historyRefreshAt": 1796650606195,
       "captureRunId": "47832439703",
-      "lastCheckAt": 1796824527996,
+      "lastCheckAt": 1796911373747,
       "result": {
         "h": 3,
         "a": 1,
@@ -7495,7 +7495,7 @@
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
     "historyThrough": 1796860800000,
-    "lastHistoryRefresh": 1796890371151,
+    "lastHistoryRefresh": 1796911373747,
     "historyMatches": 62362,
     "refresh": {
       "ok": true,
@@ -7503,8 +7503,8 @@
       "errors": 0,
       "conflicts": 0,
       "missingKnown": 0,
-      "found": 174,
-      "added": 1,
+      "found": 173,
+      "added": 0,
       "corrected": 0
     },
     "replay": {
@@ -7531,12 +7531,12 @@
       "standingsMissing": 0
     },
     "settlement": {
-      "checked": 2,
+      "checked": 14,
       "updated": 0,
       "failed": 0
     },
     "network": {
-      "calls": 74,
+      "calls": 86,
       "failed": 0
     },
     "failures": [],
@@ -7618,6 +7618,6 @@
         }
       }
     },
-    "lastRun": "2026-12-10T08:13:35.602Z"
+    "lastRun": "2026-12-10T14:03:39.190Z"
   }
 }
