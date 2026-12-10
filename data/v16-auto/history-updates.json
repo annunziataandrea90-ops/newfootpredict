@@ -1,5 +1,5 @@
 {
-  "lastRefresh": 1796867743611,
+  "lastRefresh": 1796890371151,
   "events": [
     {
       "id": "401841329",
@@ -5924,6 +5924,21 @@
       "hScore": 4,
       "aId": "2980",
       "aName": "Bodo/Glimt",
+      "aScore": 0
+    },
+    {
+      "id": "401936213",
+      "ts": 1796857200000,
+      "date": "2026-12-09T23:00Z",
+      "slug": "fifa.friendly",
+      "compName": "Amichevoli Int.",
+      "kind": "Nazionali",
+      "flag": "🌍",
+      "hId": "211",
+      "hName": "Peru",
+      "hScore": 4,
+      "aId": "2659",
+      "aName": "Panama",
       "aScore": 0
     }
   ]
