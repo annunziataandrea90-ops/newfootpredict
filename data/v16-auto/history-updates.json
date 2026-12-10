@@ -1,5 +1,5 @@
 {
-  "lastRefresh": 1796911373747,
+  "lastRefresh": 1796931852791,
   "events": [
     {
       "id": "401841329",
@@ -5940,6 +5940,21 @@
       "aId": "2659",
       "aName": "Panama",
       "aScore": 0
+    },
+    {
+      "id": "401915737",
+      "ts": 1796916600000,
+      "date": "2026-12-10T15:30Z",
+      "slug": "uefa.europa.conf",
+      "compName": "Conference League",
+      "kind": "Coppa",
+      "flag": "🏆",
+      "hId": "2528",
+      "hName": "Kairat Almaty",
+      "hScore": 0,
+      "aId": "8089",
+      "aName": "Universitatea Craiova",
+      "aScore": 3
     }
   ]
 }
