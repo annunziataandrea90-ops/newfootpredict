@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-13T08:14:12.357Z",
+  "exportedAt": "2026-12-13T13:40:52.143Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -2745,7 +2745,7 @@
       "historyThrough": 1796342400000,
       "historyRefreshAt": 1796412129036,
       "captureRunId": "47407525360",
-      "lastCheckAt": 1797149605834
+      "lastCheckAt": 1797169210500
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -5277,7 +5277,7 @@
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
       "captureRunId": "47557777680",
-      "lastCheckAt": 1797149605834
+      "lastCheckAt": 1797169210500
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -7903,7 +7903,7 @@
       "historyThrough": 1796947200000,
       "historyRefreshAt": 1796997314564,
       "captureRunId": "48796822935",
-      "lastCheckAt": 1797082439375,
+      "lastCheckAt": 1797169210500,
       "result": {
         "h": 0,
         "a": 1,
@@ -10347,7 +10347,7 @@
       "historyThrough": 1797034500000,
       "historyRefreshAt": 1797040432913,
       "captureRunId": "48915762325",
-      "lastCheckAt": 1797149605834
+      "lastCheckAt": 1797169210500
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -10481,7 +10481,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797034500000,
       "historyRefreshAt": 1797082439375,
-      "captureRunId": "48980380057"
+      "captureRunId": "48980380057",
+      "lastCheckAt": 1797169210500,
+      "result": {
+        "h": 2,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1797169210500
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -10521,7 +10528,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797034500000,
       "historyRefreshAt": 1797082439375,
-      "captureRunId": "48980380057"
+      "captureRunId": "48980380057",
+      "lastCheckAt": 1797169210500,
+      "result": {
+        "h": 4,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1797169210500
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -10561,7 +10575,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797034500000,
       "historyRefreshAt": 1797082439375,
-      "captureRunId": "48980380057"
+      "captureRunId": "48980380057",
+      "lastCheckAt": 1797169210500,
+      "result": {
+        "h": 2,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1797169210500
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -12170,7 +12191,7 @@
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
     "historyThrough": 1797141600000,
-    "lastHistoryRefresh": 1797149605834,
+    "lastHistoryRefresh": 1797169210500,
     "historyMatches": 62460,
     "refresh": {
       "ok": true,
@@ -12179,7 +12200,7 @@
       "conflicts": 0,
       "missingKnown": 0,
       "found": 186,
-      "added": 2,
+      "added": 0,
       "corrected": 0
     },
     "replay": {
@@ -12202,54 +12223,54 @@
           "count": 6
         }
       ],
-      "eligible": 43,
+      "eligible": 24,
       "standingsMissing": 0
     },
     "settlement": {
-      "checked": 25,
-      "updated": 1,
+      "checked": 7,
+      "updated": 3,
       "failed": 0
     },
     "network": {
-      "calls": 102,
+      "calls": 84,
       "failed": 0
     },
     "failures": [],
     "cohorts": {
       "github-actions": {
         "snapshots": 239,
-        "resolved": 193,
+        "resolved": 196,
         "markets": {
           "Over 1.5": {
             "baseline": {
-              "n": 193,
-              "brier": 0.15434245361988896,
-              "logloss": 0.48633179887451233,
-              "observed": 0.8134715025906736,
-              "mean_pred": 0.7775815434554586
+              "n": 196,
+              "brier": 0.1525558505378602,
+              "logloss": 0.48202619375794153,
+              "observed": 0.8163265306122449,
+              "mean_pred": 0.7781873353544153
             },
             "candidate": {
-              "n": 193,
-              "brier": 0.15378239031787594,
-              "logloss": 0.4851655883231145,
-              "observed": 0.8134715025906736,
-              "mean_pred": 0.7776426027066748
+              "n": 196,
+              "brier": 0.15204448997003578,
+              "logloss": 0.4809830357404713,
+              "observed": 0.8163265306122449,
+              "mean_pred": 0.7781699902110019
             }
           },
           "Under 3.5": {
             "baseline": {
-              "n": 193,
-              "brier": 0.22120961973165898,
-              "logloss": 0.6352961556162078,
-              "observed": 0.6528497409326425,
-              "mean_pred": 0.6814753482340131
+              "n": 196,
+              "brier": 0.21970923639642095,
+              "logloss": 0.6321100614803533,
+              "observed": 0.6530612244897959,
+              "mean_pred": 0.6804243376849888
             },
             "candidate": {
-              "n": 193,
-              "brier": 0.2219388180153856,
-              "logloss": 0.6371378031635955,
-              "observed": 0.6528497409326425,
-              "mean_pred": 0.6881578398835084
+              "n": 196,
+              "brier": 0.22063276519151853,
+              "logloss": 0.6343265996195503,
+              "observed": 0.6530612244897959,
+              "mean_pred": 0.6870447265714172
             }
           }
         }
@@ -12293,6 +12314,6 @@
         }
       }
     },
-    "lastRun": "2026-12-13T08:14:12.357Z"
+    "lastRun": "2026-12-13T13:40:52.143Z"
   }
 }
