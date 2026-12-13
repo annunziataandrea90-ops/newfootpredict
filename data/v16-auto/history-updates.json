@@ -1,5 +1,5 @@
 {
-  "lastRefresh": 1797127008748,
+  "lastRefresh": 1797149605834,
   "events": [
     {
       "id": "401841329",
@@ -7380,6 +7380,36 @@
       "aId": "2250",
       "aName": "Sporting CP",
       "aScore": 4
+    },
+    {
+      "id": "401938766",
+      "ts": 1797118200000,
+      "date": "2026-12-12T23:30Z",
+      "slug": "usa.1",
+      "compName": "MLS",
+      "kind": "Campionato",
+      "flag": "🇺🇸",
+      "hId": "189",
+      "hName": "New England Revolution",
+      "hScore": 2,
+      "aId": "21300",
+      "aName": "Charlotte FC",
+      "aScore": 0
+    },
+    {
+      "id": "401938810",
+      "ts": 1797127200000,
+      "date": "2026-12-13T02:00Z",
+      "slug": "usa.1",
+      "compName": "MLS",
+      "kind": "Campionato",
+      "flag": "🇺🇸",
+      "hId": "9727",
+      "hName": "Vancouver Whitecaps",
+      "hScore": 2,
+      "aId": "21812",
+      "aName": "St. Louis CITY SC",
+      "aScore": 0
     }
   ]
 }
