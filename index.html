@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FootPredict V16 — Validation Center</title>
+  <title>FootPredict V17 — Laboratorio</title>
   <link rel="icon" href="data:," />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -17,23 +17,24 @@
     <div class="max-w-3xl mx-auto px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
       <div>
         <h1 class="text-base font-bold text-white flex items-center gap-1.5">
-          ⚽ FootPredict V16
+          ⚽ FootPredict V17 · LAB
           <span id="modeBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">CARICO...</span>
         </h1>
-        <p id="subStatus" class="text-[11px] text-slate-400">V15 operativo · V16 in validazione prospettica</p>
+        <p id="subStatus" class="text-[11px] text-slate-400">Versione di prova separata · nessuna promozione automatica</p>
       </div>
       <div class="flex flex-wrap bg-slate-900 p-1 rounded-xl border border-slate-800 gap-0.5">
         <button data-tab="ieri" class="tab-btn px-2 py-1 text-xs font-semibold rounded-lg text-slate-300">Ieri</button>
         <button data-tab="oggi" class="tab-btn px-2 py-1 text-xs font-semibold rounded-lg bg-emerald-500 text-slate-950">Oggi</button>
         <button data-tab="domani" class="tab-btn px-2 py-1 text-xs font-semibold rounded-lg text-slate-300">Domani</button>
         <button data-tab="storico" class="tab-btn px-2 py-1 text-xs font-semibold rounded-lg text-cyan-300">📊 10A</button>
-        <button data-tab="validazione" class="tab-btn px-2 py-1 text-xs font-semibold rounded-lg text-sky-300">Validazione V16</button>
+        <button data-tab="validazione" class="tab-btn px-2 py-1 text-xs font-semibold rounded-lg text-sky-300">Validazione / V17 LAB</button>
         <button data-tab="diario" class="tab-btn px-2 py-1 text-xs font-semibold rounded-lg text-amber-300">💼 Diario</button>
       </div>
     </div>
   </header>
 
   <main class="max-w-3xl mx-auto px-3 mt-3 space-y-3">
+<section class="glass rounded-xl p-3 text-xs space-y-2 border border-amber-500/50"><strong>Laboratorio V17 — dati isolati dalla produzione</strong><p id="v17Status" role="status">Caricamento IndexedDB…</p><button id="v17CopyBtn" class="p-2 rounded bg-slate-800 border border-slate-600">Copia storico V16 (sola lettura)</button><p class="text-slate-400">Funziona sullo stesso dominio della V16. In alternativa importa il backup storico dalla scheda 10A. Le chiavi API non sono copiate.</p></section>
     <div id="viewPalinsesto" class="space-y-3">
       <section id="topHighlights" class="hidden rounded-2xl p-3 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-cyan-950/60 border border-emerald-500/40 space-y-2.5 shadow-lg shadow-emerald-950/30"></section>
 
@@ -189,7 +190,14 @@
         <div class="text-xs text-slate-400" id="v16CentralStatus" role="status">Caricamento archivio GitHub…</div>
         <div class="flex flex-wrap gap-2 text-xs"><button id="v16CentralBtn" class="p-2 bg-emerald-900 rounded-lg border border-emerald-700">Aggiorna archivio GitHub</button><button id="v16FetchBtn" class="p-2 bg-slate-800 rounded-lg border border-slate-700">Recupera esiti mancanti</button><button id="v16HistoryBtn" class="p-2 bg-slate-800 rounded-lg border border-slate-700">Riconcilia storico</button><button id="v16ExportBtn" class="p-2 bg-slate-800 rounded-lg border border-slate-700">Esporta snapshot</button></div>
         <div id="v16FetchStatus" class="text-xs text-slate-400" role="status"></div>
-        <div id="v16Panel" class="space-y-3" aria-live="polite">Caricamento…</div>
+        <section class="glass rounded-xl p-3 space-y-3 text-xs border border-cyan-700">
+<h2 class="font-bold text-base text-cyan-300">Laboratorio V17 — confronto prospettico</h2>
+<p>Componenti sperimentali, non modelli promossi. Ogni combinazione ha il proprio protocollo; T24 e T60 rimangono separati.</p>
+<div class="grid grid-cols-2 gap-2"><label><input id="v17-sos" type="checkbox"> SoS</label><label><input id="v17-xg" type="checkbox"> xG storici</label><label><input id="v17-injuries" type="checkbox"> Assenze ponderate</label><label><input id="v17-rho" type="checkbox"> Rho per lega (sperimentale)</label><label><input id="v17-ml" type="checkbox"> Ensemble ML sperimentale</label></div>
+<p id="v17Coverage"></p><div class="flex flex-wrap gap-2"><button id="v17SettleBtn" class="p-2 rounded bg-slate-800">Recupera esiti V17/V15 riferimento</button><button id="v17ExportBtn" class="p-2 rounded bg-slate-800">Esporta archivio V17</button></div><p id="v17Settlement" role="status"></p>
+<div id="v17Results" class="space-y-2"></div>
+<div class="border-t border-slate-600 pt-3 space-y-2"><strong>Acquisizione xG storici (sei leghe)</strong><p>Carica prima Oggi/Domani; seleziona un incontro. Massimo 20 richieste API-Football per operazione. Nessun valore corrente o mancante viene usato come xG storico.</p><select id="v17XgMatch" class="w-full bg-slate-900 p-2 rounded"></select><button id="v17XgBtn" class="p-2 rounded bg-slate-800">Acquisisci xG precedenti</button><button id="v17PlayersBtn" class="p-2 rounded bg-slate-800">Acquisisci minutaggio assenti (se coperto)</button><label class="block">Importa profili giocatori verificati (JSON)<input id="v17PlayerInput" type="file" accept="application/json,.json" class="block w-full mt-1"></label><p class="text-slate-400">Campi: playerId, teamId (API-Football), minutesShare (0–1), role (G/D/M/F), asOf (timestamp ms). Coefficienti ipotetici, non addestrati.</p><p id="v17DataStatus" role="status"></p></div>
+</section><p class="text-xs text-slate-400">Archivio V16 di produzione — sola lettura</p><div id="v16Panel" class="space-y-3" aria-live="polite">Caricamento…</div>
       </section>
     </div>
   </main>
@@ -220,6 +228,8 @@
     </div>
   </div>
 
+<script src="v17-core.js?v=17-lab1"></script>
+<script src="v17-rho.js?v=17-lab1"></script>
 <script src="v14-model.js?v=16.0"></script>
 <script src="v14.js?v=16.0"></script>
 <script src="app1.js?v=16.0"></script>
@@ -229,6 +239,7 @@
   <script src="v16-audit-data.js?v=16.0"></script>
   <script src="v16.js?v=16.0-auto1"></script>
   <script src="app2.js?v=16.0"></script>
-  <script src="app3.js?v=16.0"></script>
+  <script src="v17-lab.js?v=17-lab1"></script>
+  <script src="app3.js?v=17-lab1"></script>
 </body>
 </html>

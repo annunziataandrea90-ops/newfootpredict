@@ -30,20 +30,8 @@ function v15Assess(m) {
   if(!m.odds||!Number.isFinite(m.odds.fetchedAt)||now-m.odds.fetchedAt>15*60000||now<m.odds.fetchedAt) reasons.push('Quote assenti o non recenti');
   if(!m.af?.hasLineups||!Number.isFinite(m.af.ts)||now-m.af.ts>30*60000||now<m.af.ts) reasons.push('Formazioni non verificate di recente');
   const markets=V15_MARKETS.map(code=>({code,prob:map[code],odd:m.odds?.best?.[code]?.odd??null}));
-  p.audit={version:15,label:reasons.length?'Dati da verificare':'Dati completi · in osservazione',reasons,markets};
+  p.audit={version:17,label:reasons.length?'Dati da verificare':'Dati completi · in osservazione',reasons,markets};
   // TOP is not a validated recommendation. Prospective validation is still required.
   p.eligible=false;
 }
-function v15Render() {
-  const el=document.getElementById('v15Panel');if(!el)return;
-  const rows=V15_MARKETS.map(code=>{
-    let n=0,k=0,b=0,expected=0;
-    for(const s of Object.values(predictionSnapshots)) {
-      const last=s.latest; if(!s.result||!last||last.capturedAt>=s.startTs||last.prediction?.modelVersion!=='15.0')continue;
-      const q=buildPickMap(last.prediction)[code];if(!Number.isFinite(q))continue;
-      const y=Number(isHit(code,s.result.h,s.result.a)); n++;k+=y;b+=(q-y)**2;expected+=q;
-    }
-    return `<tr><td>${code}</td><td>${n}</td><td>${n?(100*k/n).toFixed(1)+'%':'—'}</td><td>${n?(100*v15Wilson(k,n)).toFixed(1)+'%':'—'}</td><td>${n?(100*expected/n).toFixed(1)+'%':'—'}</td><td>${n?(b/n).toFixed(4):'—'}</td></tr>`;
-  }).join('');
-  el.innerHTML=`<strong>V15 · Validazione prospettica (ultimi 180 giorni)</strong><div>Ultima previsione registrata prima del calcio d’inizio. Nessun TOP automatico: il modello aggiornato non è ancora validato.</div><div class="overflow-x-auto"><table class="w-full text-left"><thead><tr><th>Mercato</th><th>N</th><th>Esiti</th><th>Wilson inf.</th><th>Previsti</th><th>Brier</th></tr></thead><tbody>${rows}</tbody></table></div><div>Wilson descrive l’incertezza campionaria aggregata, non la probabilità della singola partita. Le metriche V14 sottostanti sono storiche e non misurano V15.</div>`;
-}
+function v15Render(){const el=document.getElementById('v15Panel');if(el)el.textContent='V17 laboratorio: i nuovi snapshot sono separati. Apri Validazione / Laboratorio V17 per Brier e Log Loss; nessun TOP automatico.';}

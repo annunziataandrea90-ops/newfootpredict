@@ -5,52 +5,33 @@ let currentLoadToken = 0;
 let currentModalToken = 0;
 const dayOffset = () => st.tab === "ieri" ? -1 : st.tab === "oggi" ? 0 : 1;
 
-const SNAP_KEY = "fp_prematch_snapshots_v13";
+const SNAP_KEY = "fp17_prematch_snapshots_v13";
 function loadSnapshots() { try { return JSON.parse(localStorage.getItem(SNAP_KEY) || "{}") || {}; } catch { return {}; } }
 let predictionSnapshots = loadSnapshots(), v13SnapshotReady = false;
 async function v13LoadSnapshots() { try { const saved = await idbGet(SNAP_KEY); if (saved && typeof saved === 'object') predictionSnapshots = { ...predictionSnapshots, ...saved }; } catch (e) { console.warn('Snapshot load', e); } v13SnapshotReady = true; }
 function v13LiveStatus() { const el = document.getElementById('v13LiveStatus'); if (!el) return; let n = 0, b = 0, hits = 0, latestB = 0, latestHits = 0; for (const s of Object.values(predictionSnapshots)) { if (!s.result || !s.prediction || !s.latest?.prediction) continue; const { h, a } = s.result; const calc = p => { const map = buildPickMap(p), keys = ['1', 'X', '2', 'Over 1.5', 'Over 2.5', 'Under 3.5', 'Gol']; return [keys.reduce((sum, k) => sum + (map[k] - Number(isHit(k, h, a))) ** 2, 0) / keys.length, Number(isHit(p.bestPick.code, h, a))]; }; const x = calc(s.prediction), y = calc(s.latest.prediction); if (!Number.isFinite(x[0]) || !Number.isFinite(y[0])) continue; n++; b += x[0]; hits += x[1]; latestB += y[0]; latestHits += y[1]; } el.textContent = n ? `Verifica live (ultimi 180 giorni): ${n} match | prima previsione: ${(100 * hits / n).toFixed(1)}% / Brier ${(b / n).toFixed(4)} | ultima: ${(100 * latestHits / n).toFixed(1)}% / Brier ${(latestB / n).toFixed(4)}` : 'Verifica live: nessun risultato associato a snapshot pre-partita V13.'; }
 
 function recalcAllPredictions() {
-  const now = Date.now(); let changed = false, betChanged = false;
-  LEAGUES.forEach(l => l.matches.forEach(m => {
-    const key = String(m.id) + ":" + String(m.startTs);
-    const snap = predictionSnapshots[key];
-    if (m.stateType === "pre" && Number.isFinite(m.startTs) && now < m.startTs) {
-      m.prediction = calcPred(m); v15Assess(m); m.predictionVerified = v13SnapshotReady;
-      if (!v13SnapshotReady) return;
-      if (!snap) { predictionSnapshots[key] = { capturedAt: now, startTs: m.startTs, prediction: m.prediction }; changed = true; }
-      predictionSnapshots[key].latest = { capturedAt: now, prediction: m.prediction };
-      if (m.odds?.mktP1 && (m.startTs - now) <= 30 * 60 * 1000) {
-        const closingMap = {
-          "1": m.odds.mktP1, "X": m.odds.mktPX, "2": m.odds.mktP2,
-          ...(Number.isFinite(m.odds.mktPO) ? { "Over 2.5": m.odds.mktPO, "Under 2.5": m.odds.mktPU } : {})
-        };
-        predictionSnapshots[key].closingSharp = closingMap;
-        BET_LOG.forEach(b => {
-          if (b.status === "pending" && b.matchId === m.id && Number.isFinite(closingMap[b.code]) && b.closingSharpProb !== closingMap[b.code]) {
-            b.closingSharpProb = closingMap[b.code];
-            betChanged = true;
-          }
-        });
-      }
-      if (typeof v14Capture === "function") { try { v14Capture(m); } catch (e) { console.warn("V14 shadow capture", e); } }
-      changed = true;
-    } else {
-      m.predictionVerified = Boolean(snap && snap.capturedAt < m.startTs);
-      m.prediction = m.predictionVerified ? snap.prediction : calcPred(m);
-      if (m.predictionVerified && m.stateType === 'post' && m.statusTxt === 'FIN' && m.hasScore && !m.isExtra && Number.isInteger(m.hScore) && Number.isInteger(m.aScore) && m.hScore >= 0 && m.aScore >= 0) {
-        if (snap.result?.h !== m.hScore || snap.result?.a !== m.aScore) { snap.result = { h: m.hScore, a: m.aScore }; changed = true; }
+  if(!v17CanPredict()){v17StorageStatus();return;}
+  const now=Date.now();let changed=false,dirty=false;
+  LEAGUES.forEach(l=>l.matches.forEach(m=>{
+    const key=String(m.id)+":"+String(m.startTs),snap=predictionSnapshots[key];
+    if(m.stateType==='pre'&&Number.isFinite(m.startTs)&&now<m.startTs){
+      m.prediction=calcPred(m);v15Assess(m);m.predictionVerified=v13SnapshotReady;
+      if(v13SnapshotReady){if(!snap)predictionSnapshots[key]={capturedAt:now,startTs:m.startTs,prediction:m.prediction};predictionSnapshots[key].latest={capturedAt:now,prediction:m.prediction};changed=true;}
+      v17Capture(m,now);v17Closing(m,now);
+    }else{
+      m.predictionVerified=Boolean(snap&&snap.capturedAt<m.startTs&&!snap.conflict);
+      m.prediction=m.predictionVerified?snap.prediction:calcPred(m);
+      if(m.officialFinal90===true&&m.statusTxt==='FIN'&&m.hasScore&&!m.isExtra&&v17GoodGoal(m.hScore)&&v17GoodGoal(m.aScore)){
+        if(snap&&m.predictionVerified){if(!snap.result){snap.result={h:m.hScore,a:m.aScore};changed=true;}else if(snap.result.h!==m.hScore||snap.result.a!==m.aScore){snap.conflict=true;changed=true;}}
+        for(const row of Object.values(v17Rows))if(row.id===String(m.id)&&row.startTs===m.startTs&&row.homeId===String(m.homeId)&&row.awayId===String(m.awayId)&&row.slug===m.slug)dirty=v17SetResult(row,m.hScore,m.aScore,now)||dirty;
       }
     }
   }));
-  if (betChanged) saveBetLog();
-  if (changed && v13SnapshotReady) {
-    for (const [k, v] of Object.entries(predictionSnapshots)) if (v.startTs < now - 180 * 86400000) delete predictionSnapshots[k];
-    idbSet(SNAP_KEY, predictionSnapshots).catch(e => { console.warn('Snapshot non salvato', e); const el = document.getElementById('v13LiveStatus'); if (el) el.textContent = 'Errore persistenza snapshot: controllare spazio e IndexedDB.'; });
-  }
-  try { v16Update(LEAGUES, now); v16Render(); } catch (e) { console.warn("V16 shadow", e); }
-  v15Render(); v13LiveStatus(); if (typeof v14Render === "function") { try { v14Render(); } catch (e) { console.warn("V14 shadow render", e); } }
+  if(changed&&v13SnapshotReady)idbSet(SNAP_KEY,predictionSnapshots).catch(e=>console.warn('Snapshot locale non salvato',e));
+  if(dirty)v17Persist();
+  v17Render();v16Render();v15Render();v13LiveStatus();
 }
 
 function updateApiStatusBars(customOdds = null, customAf = null) {
@@ -249,6 +230,7 @@ async function fetchScoreboardDay(slug, dp, diag) {
 }
 
 async function loadDay(offset, force = false) {
+  if(!v17CanPredict()){v17StorageStatus();document.getElementById("subStatus").textContent="Importa lo storico nella scheda V17 prima di generare previsioni.";return;}
   const token = ++currentLoadToken;
   const badge = document.getElementById("modeBadge"), sub = document.getElementById("subStatus");
   const dp = dateParam(offset), dpPrev = dateParam(offset - 1), tKey = targetDateKey(offset);

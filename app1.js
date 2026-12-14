@@ -1,18 +1,18 @@
-const HIST_KEY = "fp_team_hist_10y";
-const LEGACY_HIST_KEY = "fp_team_hist_9m";
-const STANDINGS_KEY = "fp_standings_cache_v2";
-const BET_KEY = "fp_bet_log_v1";
-const SLIP_KEY = "fp_slip_v1";
-const ODDS_KEY_STORAGE = "fp_odds_api_key_v1";
-const ODDS_CACHE_KEY = "fp_odds_cache_v1";
-const ODDS_SPORTS_KEY = "fp_odds_sports_v1";
-const ODDS_QUOTA_KEY = "fp_odds_quota_v1";
+const HIST_KEY = "fp17_team_hist_10y";
+const LEGACY_HIST_KEY = "fp17_team_hist_9m";
+const STANDINGS_KEY = "fp17_standings_cache_v2";
+const BET_KEY = "fp17_bet_log_v1";
+const SLIP_KEY = "fp17_slip_v1";
+const ODDS_KEY_STORAGE = "fp17_odds_api_key_v1";
+const ODDS_CACHE_KEY = "fp17_odds_cache_v1";
+const ODDS_SPORTS_KEY = "fp17_odds_sports_v1";
+const ODDS_QUOTA_KEY = "fp17_odds_quota_v1";
 const ODDS_TTL = 45 * 60 * 1000;
 
-const AF_KEY_STORAGE = "fp_af_api_key_v1";
-const AF_DATE_CACHE_KEY = "fp_af_dates_v1";
-const AF_MATCH_CACHE_KEY = "fp_af_matches_v1";
-const AF_QUOTA_KEY = "fp_af_quota_v1";
+const AF_KEY_STORAGE = "fp17_af_api_key_v1";
+const AF_DATE_CACHE_KEY = "fp17_af_dates_v1";
+const AF_MATCH_CACHE_KEY = "fp17_af_matches_v1";
+const AF_QUOTA_KEY = "fp17_af_quota_v1";
 const AF_DATE_TTL = 12 * 3600 * 1000;
 const AF_MATCH_TTL = 20 * 60 * 1000;
 
@@ -62,8 +62,8 @@ const ODDS_SPORT_MAP = {
 };
 
 const AM_LEAGUES = new Set(["bra.1", "arg.1", "usa.1"]);
-const Q_PREFIX = "fp_q4_" + COMPS.length + "_";
-const MONTH_PREFIX = "fp_m4_" + COMPS.length + "_";
+const Q_PREFIX = "fp17_q4_" + COMPS.length + "_";
+const MONTH_PREFIX = "fp17_m4_" + COMPS.length + "_";
 
 let TEAM_HIST_CACHE = {};
 let standingsCache = {};
@@ -90,7 +90,7 @@ function openDB() {
   if (dbPromise) return dbPromise;
   dbPromise = new Promise((resolve, reject) => {
     if (!window.indexedDB) { dbPromise = null; return reject(new Error("No IDB")); }
-    const req = indexedDB.open("FootPredictDB", 1);
+    const req = indexedDB.open("FootPredictDB-V17Lab", 1);
     req.onupgradeneeded = () => {
       const db = req.result;
       if (!db.objectStoreNames.contains("kv")) db.createObjectStore("kv");
@@ -229,7 +229,8 @@ async function initStorage() {
       indexGlobalStandings();
     }
     if (Array.isArray(betIdb)) BET_LOG = betIdb;
-  } catch {
+  } catch (error) {
+    console.warn("Storico IndexedDB non disponibile",error);
     try {
       const legacy = localStorage.getItem(HIST_KEY) || localStorage.getItem(LEGACY_HIST_KEY);
       if (legacy) TEAM_HIST_CACHE = sanitizeTeamHist(JSON.parse(legacy));
@@ -256,8 +257,8 @@ async function clearTeamHist() {
   try {
     await idbDel(HIST_KEY);
     await idbDel(LEGACY_HIST_KEY);
-    await idbDelByPrefix("fp_m");
-    await idbDelByPrefix("fp_q");
+    await idbDelByPrefix("fp17_m");
+    await idbDelByPrefix("fp17_q");
   } catch {}
   try {
     localStorage.removeItem(HIST_KEY);
@@ -442,7 +443,7 @@ const OddsProvider = {
   }
 };
 
-function extractOddsData(ev) {
+function v17LegacyOddsData(ev) {
   const books = ev.bookmakers || [];
   if (!books.length) return null;
   const best = {};
@@ -521,6 +522,13 @@ function extractOddsData(ev) {
   return { best, mktP1, mktPX, mktP2, mktPO, mktPU, sharpSrc, booksCount: books.length };
 }
 
+function extractOddsData(ev) {
+  const r=V17Core.quoteData(ev,teamSimScore);if(!Object.keys(r.best).length)return null;
+  const p=k=>r.refs[k]?.p??null;
+  const source=r.refs['1'];
+  return {...r,mktP1:p('1'),mktPX:p('X'),mktP2:p('2'),mktPO:p('Over 2.5'),mktPU:p('Under 2.5'),sharpSrc:source?source.type+' ('+source.bookKeys.join(', ')+')':null};
+}
+
 function attachOddsToLeagues(leagues) {
   const cache = OddsProvider.loadCache();
   let matched = 0;
@@ -528,22 +536,23 @@ function attachOddsToLeagues(leagues) {
     const sportKey = ODDS_SPORT_MAP[l.id];
     const cached = sportKey ? cache[sportKey] : null;
     if (!cached || (Date.now() - cached.ts) > ODDS_TTL || !Array.isArray(cached.events)) {
-      l.matches.forEach(m => { delete m.odds; });
+      l.matches.forEach(m => { delete m.odds; delete m.v17LegacyOdds; });
       return;
     }
     l.matches.forEach(m => {
-      delete m.odds;
-      let bestEv = null, bestScore = 0;
+      delete m.odds; delete m.v17LegacyOdds;
+      let bestEv = null, bestScore = 0, secondScore=0;
       cached.events.forEach(ev => {
         const evTs = Date.parse(ev.commence_time);
-        if (Number.isFinite(evTs) && m.startTs && Math.abs(evTs - m.startTs) > 90 * 60 * 1000) return;
+        if (!Number.isFinite(evTs) || !Number.isFinite(m.startTs) || Math.abs(evTs-m.startTs)>15*60000) return;
         const sh = teamSimScore(m.home, ev.home_team), sa = teamSimScore(m.away, ev.away_team);
         if (sh >= 0.75 && sa >= 0.75) {
           const sc = sh + sa;
-          if (sc > bestScore) { bestScore = sc; bestEv = ev; }
+          if (sc > bestScore) { secondScore=bestScore; bestScore = sc; bestEv = ev; } else secondScore=Math.max(secondScore,sc);
         }
       });
-      if (bestEv) {
+      if (bestEv && bestScore-secondScore>=.10) {
+        const legacy=v17LegacyOddsData(bestEv);if(legacy)m.v17LegacyOdds={...legacy,fetchedAt:cached.ts};
         const parsed = extractOddsData(bestEv);
         if (parsed) { m.odds = {...parsed, fetchedAt: cached.ts}; matched++; }
       }
@@ -663,7 +672,7 @@ const AFProvider = {
       };
     };
 
-    const parseChunk = (fixturesResp, injuriesResp) => {
+    const parseChunk = (fixturesResp, injuriesResp, injuryDataComplete=false) => {
       const chunk = {};
       fixturesResp.forEach(fx => {
         const fid = fx.fixture?.id;
@@ -674,6 +683,7 @@ const AFProvider = {
           isHome: lu.team?.id === hId,
           formation: lu.formation || "",
           coach: lu.coach?.name || "",
+          starterIds: (lu.startXI || []).map(s=>s.player?.id).filter(x=>x!=null),
           startXI: (lu.startXI || []).map(s => `${s.player?.name || ""}${s.player?.pos ? ` (${s.player.pos})` : ""}`)
         }));
         const parseStats = teamId => {
@@ -690,9 +700,9 @@ const AFProvider = {
           };
         };
         chunk[fid] = {
-          ts: Date.now(), fid, hId, aId, lineups,
+          ts: Date.now(), fid, hId, aId, leagueId:fx.league?.id, season:fx.league?.season, lineups,
           statsH: parseStats(hId), statsA: parseStats(aId),
-          injH: [], injA: []
+          injH: [], injA: [], injuryDataComplete
         };
       });
 
@@ -701,6 +711,7 @@ const AFProvider = {
         const entry = chunk[fid];
         if (!entry) return;
         const rec = {
+          playerId: inj.player?.id ?? null,
           name: inj.player?.name || "Giocatore",
           type: inj.player?.type || "Missing Fixture",
           reason: inj.player?.reason || ""
@@ -726,18 +737,18 @@ const AFProvider = {
     if (fixtureIds.length > 1 && this.isPaidPlan()) {
       const idsParam = fixtureIds.slice(0, 20).join("-");
       const fixturesResp = await this.apiGet(`fixtures?ids=${idsParam}`, apiKey);
-      let injuriesResp = [];
-      try { injuriesResp = await this.apiGet(`injuries?ids=${idsParam}`, apiKey); } catch {}
-      parseChunk(fixturesResp, injuriesResp);
+      let injuriesResp = [], injuryOk=false;
+      try { injuriesResp = await this.apiGet(`injuries?ids=${idsParam}`, apiKey); injuryOk=true; } catch {}
+      parseChunk(fixturesResp, injuriesResp, injuryOk);
       return byFix;
     }
 
     for (let i = 0; i < fixtureIds.length; i++) {
       const fid = fixtureIds[i];
       const fixturesResp = await this.apiGet(`fixtures?id=${fid}`, apiKey);
-      let injuriesResp = [];
-      try { injuriesResp = await this.apiGet(`injuries?fixture=${fid}`, apiKey); } catch {}
-      parseChunk(fixturesResp, injuriesResp);
+      let injuriesResp = [], injuryOk=false;
+      try { injuriesResp = await this.apiGet(`injuries?fixture=${fid}`, apiKey); injuryOk=true; } catch {}
+      parseChunk(fixturesResp, injuriesResp, injuryOk);
       if (i < fixtureIds.length - 1) await sleep(250);
     }
     return byFix;
@@ -849,7 +860,7 @@ function getTeamAdj(teamId) {
   return { attFactor: 1.0, defFactor: 1.0, elo };
 }
 
-function calcPred(m, ov = {}, useCal = true, learningModel = null) {
+function v17ReferenceCalc(m, ov = {}, useCal = true, learningModel = null) {
   const afH = m.af?.impactH || { att: safeNum(m.af?.autoHL, safeNum(m.stats.hL, 1.0)), defBoost: 1.0 };
   const afA = m.af?.impactA || { att: safeNum(m.af?.autoAL, safeNum(m.stats.aL, 1.0)), defBoost: 1.0 };
   const hL = safeNum(ov.hL ?? afH.att, 1.0), aL = safeNum(ov.aL ?? afA.att, 1.0);
@@ -1040,6 +1051,188 @@ function calcPred(m, ov = {}, useCal = true, learningModel = null) {
     rawProbs, v13Base, v14Applied, marketDiv, bestValue,
     bestPick, best1X2, ouPick, topScores, combos, confidence: conf, rankScore, eligible,
     modelVersion: learningModel ? "13.0" : "15.0", calibrated: Boolean(ml?.active || v14Applied), ml: learningModel ? ml : undefined, mlActive: Boolean(ml?.active)
+  };
+}
+
+
+function calcPred(m, ov = {}, useCal = true, learningModel = null) {
+  if (learningModel) return v17ReferenceCalc(m, ov, useCal, learningModel);
+  const legacyH = m.af?.impactH || { att: safeNum(m.af?.autoHL, safeNum(m.stats.hL, 1.0)), defBoost: 1.0 };
+  const legacyA = m.af?.impactA || { att: safeNum(m.af?.autoAL, safeNum(m.stats.aL, 1.0)), defBoost: 1.0 };
+  const afH=v17Injuries(m,true,legacyH), afA=v17Injuries(m,false,legacyA);
+  const hL = safeNum(ov.hL ?? afH.att, 1.0), aL = safeNum(ov.aL ?? afA.att, 1.0);
+  const hDefBoost = (ov.hL !== undefined && Math.abs(ov.hL - afH.att) > 0.005) ? 1.0 : afH.defBoost;
+  const aDefBoost = (ov.aL !== undefined && Math.abs(ov.aL - afA.att) > 0.005) ? 1.0 : afA.defBoost;
+
+  const neutralAdj = { attFactor: 1.0, defFactor: 1.0, elo: null };
+  const adjH = (useCal && (learningModel || st.autoCal)) ? (m.stats.adjH ?? (m.homeId ? getTeamAdj(m.homeId) : neutralAdj)) : neutralAdj;
+  const adjA = (useCal && (learningModel || st.autoCal)) ? (m.stats.adjA ?? (m.awayId ? getTeamAdj(m.awayId) : neutralAdj)) : neutralAdj;
+  const avgH = clamp(safeNum(m.stats.avgH, 1.48), 0.5, 3), avgA = clamp(safeNum(m.stats.avgA, 1.18), 0.5, 3);
+  const hGF = safeNum(m.stats.hGF, avgH), hGA = safeNum(m.stats.hGA, avgA);
+  const aGF = safeNum(m.stats.aGF, avgA), aGA = safeNum(m.stats.aGA, avgH);
+  const hFF = safeNum(m.stats.hFF, 1.0), aFF = safeNum(m.stats.aFF, 1.0);
+  const formH0 = m.stats.formSplitH || { att: Math.sqrt(clamp(hFF, 0.90, 1.10)), def: 1 / Math.sqrt(clamp(hFF, 0.90, 1.10)) };
+  const formA0 = m.stats.formSplitA || { att: Math.sqrt(clamp(aFF, 0.90, 1.10)), def: 1 / Math.sqrt(clamp(aFF, 0.90, 1.10)) };
+
+  const fH=v17Form(m,m.homeId,formH0,avgH,avgA), fA=v17Form(m,m.awayId,formA0,avgA,avgH);
+  const rhoRequested=v17Config.rho&&m.kind==='Campionato'? (V17_RHO.leagues[m.leagueName]??V17_RHO.global):-.08;
+  let eloMult = 1.0;
+  if (useCal && (learningModel || st.autoCal)) {
+    const eloH = safeNum(m.stats.eloH, adjH.elo);
+    const eloA = safeNum(m.stats.eloA, adjA.elo);
+    if (Number.isFinite(eloH) || Number.isFinite(eloA)) {
+      const defEloH = LEAGUE_TIER[m.stats.domSlugH || m.slug]?.elo ?? 1470;
+      const defEloA = LEAGUE_TIER[m.stats.domSlugA || m.slug]?.elo ?? 1470;
+      const effEloH = Number.isFinite(eloH) ? eloH : defEloH;
+      const effEloA = Number.isFinite(eloA) ? eloA : defEloA;
+      const wt = m.stats.isCrossLeague ? 0.18 : 0.06;
+      eloMult = clamp(Math.pow(10, ((effEloH - effEloA) / 400) * wt), 0.78, 1.28);
+    } else if (m.stats.isCrossLeague && m.stats.tierH && m.stats.tierA) {
+      eloMult = clamp(Math.pow(m.stats.tierH / m.stats.tierA, 1.2), 0.84, 1.19);
+    }
+  }
+
+  const lamH = clamp((hGF / avgH) * (aGA / avgH) * avgH * damp(fH.att, 0.45) * damp(fA.def, 0.45) * hL * aDefBoost * damp(adjH.attFactor, 0.5) * damp(adjA.defFactor, 0.5) * eloMult, 0.15, 6);
+  const lamA = clamp((aGF / avgA) * (hGA / avgA) * avgA * damp(fA.att, 0.45) * damp(fH.def, 0.45) * aL * hDefBoost * damp(adjA.attFactor, 0.5) * damp(adjH.defFactor, 0.5) / eloMult, 0.15, 6);
+
+  const sample = Math.min(safeNum(m.stats.sampleH, 0), safeNum(m.stats.sampleA, 0));
+  const spread = sample >= 15 ? 0.10 : sample >= 5 ? 0.18 : 0.28;
+  const scenarios = [[1 - spread, 0.25], [1, 0.50], [1 + spread, 0.25]].map(([scale, weight]) => {
+    const lh = lamH * scale, la = lamA * scale;
+    return { lh, la, weight, rho: V17Core.rhoBound(rhoRequested,lh,la), ph: Array.from({ length: 25 }, (_, i) => pois(i, lh)), pa: Array.from({ length: 25 }, (_, i) => pois(i, la)) };
+  });
+  const scores = [];
+  let totalP = 0;
+  for (let i = 0; i <= 24; i++) {
+    for (let j = 0; j <= 24; j++) {
+      let p = 0;
+      for (const { lh, la, weight, rho, ph, pa } of scenarios) {
+        let q = ph[i] * pa[j];
+        if (i === 0 && j === 0) q *= 1 - lh * la * rho;
+        else if (i === 1 && j === 0) q *= 1 + la * rho;
+        else if (i === 0 && j === 1) q *= 1 + lh * rho;
+        else if (i === 1 && j === 1) q *= 1 - rho;
+        p += weight * q;
+      }
+      scores.push({ i, j, p });
+      totalP += p;
+    }
+  }
+
+  scores.forEach(x => x.p /= totalP);
+  const sumWhere = fn => scores.reduce((sum, x) => sum + (fn(x) ? x.p : 0), 0);
+  const home = x => x.i > x.j, draw = x => x.i === x.j, away = x => x.i < x.j;
+  const over = x => x.i + x.j > 2, golFn = x => x.i > 0 && x.j > 0;
+  const rawProbs = { p1: sumWhere(home), px: sumWhere(draw), p2: sumWhere(away), pO: sumWhere(over) };
+  const ml = useCal && (learningModel || st.autoCal) ? v13Distribution(scores, m, lamH, lamA, learningModel || v13Model, m.startTs) : null;
+
+  const v13Probs = {
+    p1: sumWhere(home), px: sumWhere(draw), p2: sumWhere(away),
+    pO: sumWhere(over), pU: 1 - sumWhere(over), pG: sumWhere(golFn), pNG: 1 - sumWhere(golFn)
+  };
+  const v13Base = { probs: v13Probs, combos: [{code: "Over 1.5", prob: sumWhere(x => x.i+x.j>=2)}, {code: "Under 3.5", prob: sumWhere(x => x.i+x.j<=3)}] };
+
+  let v14Applied = false, projection=null;
+  if (useCal && !learningModel && st.autoCal && typeof v14Candidate === "function" && typeof V14_DATA !== "undefined") {
+    const cal = v14Candidate(v13Base, m.leagueName || "");
+    if (Number.isFinite(cal["1"]) && Number.isFinite(cal["X"]) && Number.isFinite(cal["2"])) {
+      const z1x2 = cal["1"] + cal["X"] + cal["2"];
+      const t1x2 = [cal["1"] / z1x2, cal["X"] / z1x2, cal["2"] / z1x2];
+      const tO = Number.isFinite(cal["Over 2.5"]) ? clamp(cal["Over 2.5"], 0.05, 0.95) : null;
+      const tG = Number.isFinite(cal["Gol"]) ? clamp(cal["Gol"], 0.05, 0.95) : null;
+      const targets={home:t1x2[0],draw:t1x2[1],away:t1x2[2],o25:tO,btts:tG,o15:cal["Over 1.5"],u35:cal["Under 3.5"]};
+      projection=V17Core.project(scores,targets);
+      v14Applied=projection.ok;
+
+    }
+  }
+
+  // Frozen ML components reused as an experimental joint-distribution constraint.
+  const mlProjection=useCal&&st.autoCal&&m.stateType==='pre'?v17ML(m,scores):null;
+  const pureMap={"1":sumWhere(home),"X":sumWhere(draw),"2":sumWhere(away),"Over 2.5":sumWhere(over),"Under 2.5":1-sumWhere(over),"Over 1.5":sumWhere(V17Core.FLAGS.o15),"Under 3.5":sumWhere(V17Core.FLAGS.u35)};
+  let marketDiv=null, marketProjection=null;
+  const odds=m.odds, refs=odds?.refs||{}, now=Date.now();
+  const freshRef=k=>{const r=refs[k];return r&&V17Core.fresh(r.ts,now,15*60000)&&Number.isFinite(r.p)?r:null;};
+  const mapping={home:'1',draw:'X',away:'2',o15:'Over 1.5',o25:'Over 2.5',u35:'Under 3.5'};
+  const differences=[], targets={};
+  if(useCal){
+    const w=m.lowData ? .65 : (m.af?.hasLineups ? .24 : .38);
+    for(const [flag,k] of Object.entries(mapping)){
+      const ref=freshRef(k);if(!ref)continue;
+      differences.push(Math.abs(pureMap[k]-ref.p));
+      // A single bookmaker without a verified reference is not blended.
+      if(st.useMarketBlend&&ref.type!=='SINGLE_SOURCE')targets[flag]=(1-w)*pureMap[k]+w*ref.p;
+    }
+    if(differences.length)marketDiv=Math.max(...differences);
+    if(Object.keys(targets).length){
+      // Preserve current coherent main markets where no fresh market line is available.
+      if(!('o15' in targets))targets.o15=pureMap['Over 1.5'];
+      if(!('u35' in targets))targets.u35=pureMap['Under 3.5'];
+      marketProjection=V17Core.project(scores,targets);
+    }
+  }
+  const norm = sumWhere(() => true); scores.forEach(x => x.p /= norm);
+  const p1 = sumWhere(home), px = sumWhere(draw), p2 = sumWhere(away), pO = sumWhere(over), pG = sumWhere(golFn);
+  const pO15 = sumWhere(x => x.i + x.j >= 2), pU35 = sumWhere(x => x.i + x.j <= 3);
+  const p1X_O15 = sumWhere(x => x.i >= x.j && x.i + x.j >= 2), pX2_O15 = sumWhere(x => x.j >= x.i && x.i + x.j >= 2);
+  const p1X_U35 = sumWhere(x => x.i >= x.j && x.i + x.j <= 3), pX2_U35 = sumWhere(x => x.j >= x.i && x.i + x.j <= 3);
+  const pMG13 = sumWhere(x => x.i + x.j >= 1 && x.i + x.j <= 3), pMG24 = sumWhere(x => x.i + x.j >= 2 && x.i + x.j <= 4);
+  const pHomeG = sumWhere(x => x.i >= 1), pAwayG = sumWhere(x => x.j >= 1);
+
+  const topScores = scores.sort((a, b) => b.p - a.p).slice(0, 3).map(s => ({ score: `${s.i}-${s.j}`, prob: s.p }));
+  const best1X2 = [
+    { code: "1", cat: "1X2", label: "Vittoria " + m.home, prob: p1 },
+    { code: "2", cat: "1X2", label: "Vittoria " + m.away, prob: p2 },
+    { code: "X", cat: "1X2", label: "Pareggio", prob: px }
+  ].reduce((b, c) => c.prob > b.prob ? c : b);
+
+  const bestDC = p1 >= p2
+    ? { code: "1X", cat: "DC", label: m.home + " o X", prob: p1 + px }
+    : { code: "X2", cat: "DC", label: m.away + " o X", prob: px + p2 };
+
+  const bestGoals = [
+    { code: "Over 1.5", cat: "GOALS", label: "2+ Gol", prob: pO15 },
+    { code: "Under 3.5", cat: "GOALS", label: "0-3 Gol", prob: pU35 },
+    { code: "Over 2.5", cat: "GOALS", label: "3+ Gol", prob: pO },
+    { code: "Under 2.5", cat: "GOALS", label: "0-2 Gol", prob: 1 - pO },
+    { code: "Gol", cat: "GOALS", label: "Entrambe a segno", prob: pG },
+    { code: "No Gol", cat: "GOALS", label: "Almeno una a zero", prob: 1 - pG }
+  ].reduce((b, c) => c.prob > b.prob ? c : b);
+
+  const bestPick = [best1X2, bestDC, bestGoals].reduce((b, c) => c.prob > b.prob ? c : b);
+  const ouPick = pO >= 0.5 ? { code: "Over 2.5", prob: pO, isOver: true } : { code: "Under 2.5", prob: 1 - pO, isOver: false };
+  const effVol = clamp(safeNum(m.stats.vol, 0.5) - (m.af?.hasLineups ? 0.04 : 0), 0, 1);
+  const quality = clamp(0.70 * safeNum(m.stats.comp, 0.35) + 0.30 * (1 - effVol), 0, 1);
+  const conf = Math.round(100 * clamp(quality - (m.lowData ? 0.20 : 0) - (Number.isFinite(marketDiv)?Math.min(0.20, marketDiv * 0.7):0), 0, 1));
+  const rankScore = bestPick.prob * conf;
+
+  // Value is a diagnostic only, evaluated on the unblended model and a real recent price.
+  const eligible=false;
+  let bestValue=null;
+  for(const code of ['Over 1.5','Under 3.5']){
+    const quote=m.odds?.best?.[code],p=pureMap[code];
+    if(!quote||!V17Core.fresh(quote.ts,now,15*60000)||!Number.isFinite(p)||m.lowData)continue;
+    const ev=p*quote.odd-1;
+    if(ev>0&&(!bestValue||ev>bestValue.ev))bestValue={code,prob:p,odd:quote.odd,book:quote.book,ev,sharp:false,source:refs[code]?.type||'MODEL_ONLY',experimental:true};
+  }
+  const combos = [
+    { code: p1 >= p2 ? "1X + Over 1.5" : "X2 + Over 1.5", prob: p1 >= p2 ? p1X_O15 : pX2_O15 },
+    { code: p1 >= p2 ? "1X + Under 3.5" : "X2 + Under 3.5", prob: p1 >= p2 ? p1X_U35 : pX2_U35 },
+    { code: "Over 1.5", prob: pO15 },
+    { code: "Under 3.5", prob: pU35 },
+    { code: "Multigol 1-3", prob: pMG13 },
+    { code: "Multigol 2-4", prob: pMG24 },
+    { code: "Gol Casa", prob: pHomeG },
+    { code: "Gol Ospite", prob: pAwayG }
+  ];
+
+  return {
+    lamH: lamH.toFixed(2), lamA: lamA.toFixed(2),
+    probs: { p1, px, p2, pO, pU: 1 - pO, pG, pNG: 1 - pG },
+    rawProbs, v13Base, v14Applied, marketDiv, bestValue,
+    bestPick, best1X2, ouPick, topScores, combos, confidence: conf, rankScore, eligible,
+    v17Diagnostics:{projection,mlProjection,marketProjection,unblended:pureMap,rho:rhoRequested,sosH:fH.sosN,sosA:fA.sosN,xgH:fH.xgN,xgA:fA.xgN,injH:afH.mode,injA:afA.mode,protocol:v17Protocol(),marketAvailable:Number.isFinite(marketDiv)},
+    modelVersion: V17_VERSION, calibrated: Boolean(ml?.active || v14Applied), ml: learningModel ? ml : undefined, mlActive: Boolean(ml?.active)
   };
 }
 
