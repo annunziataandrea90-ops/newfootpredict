@@ -395,9 +395,9 @@ function renderMatchRow(m, showLeague = false) {
   const customSlipBadge = (slipItem && slipItem.custom && slipItem.code !== p.bestPick.code)
     ? `<span class="text-[9px] text-emerald-300 font-bold">🎟️ ${esc(slipItem.code)}</span>` : "";
   const valBadge = p.bestValue
-    ? `<span class="px-1.5 py-0.5 rounded ${p.bestValue.sharp ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50' : 'bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-400/40'} border text-[9px] font-extrabold">${p.bestValue.experimental ? 'EV teorico' : 'Valore non validato'} +${Math.round(p.bestValue.ev * 100)}% (${esc(p.bestValue.code)} @${p.bestValue.odd.toFixed(2)})</span>` : "";
+    ? `<span class="px-1.5 py-0.5 rounded ${p.bestValue.sharp ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50' : 'bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-400/40'} border text-[9px] font-extrabold">${p.bestValue.sharp ? '⚡ SHARP' : '💎'} +${Math.round(p.bestValue.ev * 100)}% (${esc(p.bestValue.code)} @${p.bestValue.odd.toFixed(2)})</span>` : "";
   const divBadge = p.marketDiv >= 0.14
-    ? `<span class="text-[9px] text-amber-300 font-bold" title="Forte divergenza rispetto alle quote di mercato">⚠️ Mkt</span>` : "";
+    ? `<span class="text-[9px] text-amber-300 font-bold" title="Forte divergenza rispetto alle quote sharp di mercato">⚠️ Mkt</span>` : "";
   const xiBadge = m.af?.lineups?.length
     ? `<span class="text-[9px] text-emerald-300 font-bold" title="Formazioni ufficiali caricate">📋 XI</span>` : "";
   const injBadge = (m.af && (m.af.injH.length >= 2 || m.af.injA.length >= 2))
@@ -738,7 +738,10 @@ function renderModalStructure(m) {
     if (m.stateType === "post" && m.hasScore && !m.isExtra && m.predictionVerified) {
       status = isHit(activePick.code, m.hScore, m.aScore) ? "won" : "lost";
     }
-    const sharpProbMap = {};
+    const sharpProbMap = m.odds?.mktP1 ? {
+      "1": m.odds.mktP1, "X": m.odds.mktPX, "2": m.odds.mktP2,
+      ...(Number.isFinite(m.odds.mktPO) ? { "Over 2.5": m.odds.mktPO, "Under 2.5": m.odds.mktPU } : {})
+    } : {};
     BET_LOG.push({
       id: `${m.id}_${Date.now()}`, matchId: m.id, slug: m.slug,
       dp: m.dp || dateParam(dayOffset()),
@@ -779,10 +782,8 @@ function updateModalDynamic(m, ov = {}, selectedCode = null) {
 
   const pillBtn = (k, v) => {
     const active = sel === k;
-    const candidateQuote=m.odds?.best?.[k];
-    const realObj=candidateQuote&&V17Core.fresh(candidateQuote.ts,Date.now(),15*60000)?candidateQuote:null;
-    const unblended=p.v17Diagnostics?.unblended?.[k];
-    const ev = realObj && Number.isFinite(unblended) ? (unblended * realObj.odd - 1) : null;
+    const realObj = m.odds?.best?.[k];
+    const ev = realObj ? (v * realObj.odd - 1) : null;
     const evTag = (ev !== null && ev >= 0.02) ? ` <span class="text-fuchsia-300">+${Math.round(ev * 100)}%</span>` : "";
     return `<button data-pick-code="${esc(k)}" data-pick-prob="${v}" class="p-2 rounded-lg border text-center transition-colors ${active ? 'bg-cyan-500/20 border-cyan-400' : 'bg-slate-950 border-slate-800 hover:border-slate-600'}">
       <div class="text-[10px] ${active ? 'text-cyan-300 font-bold' : 'text-slate-400'}">${esc(k)}${evTag}</div>
@@ -794,9 +795,9 @@ function updateModalDynamic(m, ov = {}, selectedCode = null) {
   let oddsCard = "";
   if (m.odds) {
     const b = m.odds.best;
-    const fmtB = code => b[code] && V17Core.fresh(b[code].ts,Date.now(),15*60000) ? `<strong class="text-white">@${b[code].odd.toFixed(2)}</strong> <span class="text-slate-500">(${esc(b[code].book)})</span>` : "-";
+    const fmtB = code => b[code] ? `<strong class="text-white">@${b[code].odd.toFixed(2)}</strong> <span class="text-slate-500">(${esc(b[code].book)})</span>` : "-";
     const sharpInfo = m.odds.mktP1
-      ? `Mercato (${esc(m.odds.sharpSrc)}): 1 ${Math.round(m.odds.mktP1 * 100)}% • X ${Math.round(m.odds.mktPX * 100)}% • 2 ${Math.round(m.odds.mktP2 * 100)}%`
+      ? `Sharp (${esc(m.odds.sharpSrc)}): 1 ${Math.round(m.odds.mktP1 * 100)}% • X ${Math.round(m.odds.mktPX * 100)}% • 2 ${Math.round(m.odds.mktP2 * 100)}%`
       : "";
     const divAlert = p.marketDiv >= 0.14
       ? `<div class="p-1.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px]">⚠️ Divergenza forte (${Math.round(p.marketDiv * 100)}%) tra modello puro e mercato: possibili assenze o motivazioni non visibili in classifica.</div>` : "";
@@ -806,8 +807,6 @@ function updateModalDynamic(m, ov = {}, selectedCode = null) {
         <div>1: ${fmtB("1")}</div><div>X: ${fmtB("X")}</div><div>2: ${fmtB("2")}</div>
       </div>
       ${(b["Over 2.5"] || b["Under 2.5"]) ? `<div class="grid grid-cols-2 gap-1.5 text-center bg-slate-900/70 rounded-lg p-1.5"><div>Over 2.5: ${fmtB("Over 2.5")}</div><div>Under 2.5: ${fmtB("Under 2.5")}</div></div>` : ""}
-      <div class="grid grid-cols-2 gap-1.5 text-center bg-slate-900/70 rounded-lg p-1.5"><div>Over 1.5: ${fmtB("Over 1.5")}</div><div>Under 3.5: ${fmtB("Under 3.5")}</div></div>
-      <div>${["Over 1.5","Under 3.5","Over 2.5"].map(code=>{const r=m.odds.refs?.[code];return r&&V17Core.fresh(r.ts,Date.now(),15*60000)?`${esc(code)}: ${esc(r.type)} · ${esc(r.bookKeys.join(', '))}`:'';}).filter(Boolean).join(' • ')}</div>
       ${divAlert}
     </div>`;
   }
@@ -819,7 +818,7 @@ function updateModalDynamic(m, ov = {}, selectedCode = null) {
     </div>` : ""}
     <div class="grid grid-cols-2 gap-2.5">
       <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
-        <div class="text-[11px] text-slate-400">Esito più probabile · non validato</div>
+        <div class="text-[11px] text-slate-400">Pronostico Top · ${p.mlActive ? "ML ibrido" : "Statistico"}${p.v14Applied ? " + V15" : ""}</div>
         <div class="text-xl font-extrabold text-cyan-400">${esc(p.bestPick.code)} <span class="text-sm text-cyan-200">@${fairOdd(p.bestPick.prob)}</span></div>
         <div class="text-[11px] text-slate-300">${esc(p.bestPick.label)} (${(p.bestPick.prob * 100).toFixed(0)}%)</div>
       </div>
@@ -1031,7 +1030,7 @@ document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => {
   document.getElementById("viewStorico").classList.toggle("hidden", st.tab !== "storico");
   document.getElementById("viewDiario").classList.toggle("hidden", st.tab !== "diario");
   document.getElementById("viewValidazione").classList.toggle("hidden", st.tab !== "validazione");
-  if (st.tab === "validazione") { v16Render(); v17Render(); void v17Settle(); }
+  if (st.tab === "validazione") { v16ReconcileHistory(); v16Render(); }
   else if (st.tab === "storico") renderTeamLeaderboard();
   else if (st.tab === "diario") renderDiario();
   else loadDay(dayOffset());
@@ -1044,7 +1043,6 @@ document.getElementById("importHistInput").onchange = async e => {
     const clean = sanitizeTeamHist(JSON.parse(await file.text()));
     if (!Object.keys(clean).length) throw new Error("Empty or invalid");
     await saveTeamHist(clean);
-    v17StorageStatus();await loadDay(dayOffset(),true);
     recalcAllPredictions(); renderTeamLeaderboard(); renderSchedule();
     document.getElementById("histScanWrap").classList.remove("hidden");
     document.getElementById("histScanStatus").textContent = `✅ Importate ${Object.keys(clean).length} squadre valide dal backup!`;
@@ -1091,18 +1089,14 @@ function shouldAutoRefreshToday() {
 }
 
 v16InitUI();
-v17InitUI();
 (async () => {
-  try {
-    await initStorage();
-    await v17Load();
-    updateApiStatusBars();
-    if(v17CanPredict())await loadDay(0);
-    else document.getElementById('subStatus').textContent='Storico non disponibile. Usa Copia storico V16 o Importa JSON.';
-    void v17Settle();
-  }catch(e){v17StorageError='Inizializzazione fallita: '+String(e.message||e);v17StorageStatus();}
-  setInterval(()=>{if(v17CanPredict()&&!document.hidden&&LEAGUES.length&&!isScanning)recalcAllPredictions();},60000);
-  setInterval(()=>{if(v17CanPredict()&&!document.hidden)void v17Settle();},30*60000);
+  const storagePromise = initStorage().then(() => {
+    v16ReconcileHistory(); v16Render();
+    if (LEAGUES.length) { recalcAllPredictions(); syncSlipFromLeagues(); renderSchedule(); }
+  });
+  await Promise.race([storagePromise, new Promise(res => setTimeout(res, 1500))]);
+  updateApiStatusBars();
+  await loadDay(0);
   setInterval(() => {
     const modalOpen = !document.getElementById("detailModal").classList.contains("hidden");
     if (st.tab === "oggi" && !modalOpen && !document.hidden && shouldAutoRefreshToday()) loadDay(0, true);

@@ -1,6 +1,6 @@
 /* V13 experimental: regularized conditional exponential model on joint scores.
    Training uses only historical final scores available before forecast day. */
-const V13_KEY = 'fp17_adaptive_v13_1';
+const V13_KEY = 'fp_adaptive_v13_1';
 const V13_FLAGS = (h,a) => [+(h>a), +(h===a), +(h+a>=2), +(h+a>=3), +(h+a<=3), +(h>0&&a>0)];
 const V13_DIM = 6, V13_F = 6;
 const v13Zero = () => Array.from({length:V13_DIM},()=>Array(V13_F).fill(0));

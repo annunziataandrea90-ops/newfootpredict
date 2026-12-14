@@ -1,8 +1,8 @@
 /* V16: browser-compatible, frozen shadow models. No operational probabilities or TOP altered. */
 const V16_DAY = 86400000;
 const V16_MARKETS = ['Over 1.5','Under 3.5'];
-const V16_KEY = 'fp17_v16_paired_snapshots_v1';
-const V16_CENTRAL_KEY = 'fp17_v16_central_cache_v1';
+const V16_KEY = 'fp_v16_paired_snapshots_v1';
+const V16_CENTRAL_KEY = 'fp_v16_central_cache_v1';
 const V16_CENTRAL_URL = 'https://raw.githubusercontent.com/annunziataandrea90-ops/newfootpredict/main/data/v16-auto/validation.json';
 let v16CentralRows=[], v16CentralMeta=null, v16CentralError='', v16CentralBusy=false;
 const V16_MIN_LEAD = 60*60000, V16_MAX_LEAD = V16_DAY;
