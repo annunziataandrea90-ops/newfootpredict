@@ -1,5 +1,5 @@
 {
-  "lastRefresh": 1797277113517,
+  "lastRefresh": 1797363208770,
   "events": [
     {
       "id": "401841329",
@@ -8070,6 +8070,96 @@
       "aId": "1038",
       "aName": "Jamaica",
       "aScore": 0
+    },
+    {
+      "id": "401888228",
+      "ts": 1797267600000,
+      "date": "2026-12-14T17:00Z",
+      "slug": "tur.1",
+      "compName": "Süper Lig",
+      "kind": "Campionato",
+      "flag": "🇹🇷",
+      "hId": "20070",
+      "hName": "Gaziantep FK",
+      "hScore": 1,
+      "aId": "1895",
+      "aName": "Besiktas",
+      "aScore": 3
+    },
+    {
+      "id": "401875032",
+      "ts": 1797269400000,
+      "date": "2026-12-14T17:30Z",
+      "slug": "ita.1",
+      "compName": "Serie A",
+      "kind": "Campionato",
+      "flag": "🇮🇹",
+      "hId": "105",
+      "hName": "Atalanta",
+      "hScore": 3,
+      "aId": "3263",
+      "aName": "Genoa",
+      "aScore": 0
+    },
+    {
+      "id": "401874783",
+      "ts": 1797277500000,
+      "date": "2026-12-14T19:45Z",
+      "slug": "ita.1",
+      "compName": "Serie A",
+      "kind": "Campionato",
+      "flag": "🇮🇹",
+      "hId": "111",
+      "hName": "Juventus",
+      "hScore": 1,
+      "aId": "4007",
+      "aName": "Monza",
+      "aScore": 2
+    },
+    {
+      "id": "401879205",
+      "ts": 1797278400000,
+      "date": "2026-12-14T20:00Z",
+      "slug": "eng.1",
+      "compName": "Premier League",
+      "kind": "Campionato",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "hId": "306",
+      "hName": "Hull City",
+      "hScore": 2,
+      "aId": "367",
+      "aName": "Tottenham Hotspur",
+      "aScore": 0
+    },
+    {
+      "id": "401882772",
+      "ts": 1797278400000,
+      "date": "2026-12-14T20:00Z",
+      "slug": "esp.1",
+      "compName": "La Liga",
+      "kind": "Campionato",
+      "flag": "🇪🇸",
+      "hId": "88",
+      "hName": "Espanyol",
+      "hScore": 1,
+      "aId": "85",
+      "aName": "Celta Vigo",
+      "aScore": 1
+    },
+    {
+      "id": "401885368",
+      "ts": 1797279300000,
+      "date": "2026-12-14T20:15Z",
+      "slug": "por.1",
+      "compName": "Liga Portugal",
+      "kind": "Campionato",
+      "flag": "🇵🇹",
+      "hId": "1929",
+      "hName": "Benfica",
+      "hScore": 3,
+      "aId": "2994",
+      "aName": "Braga",
+      "aScore": 2
     }
   ]
 }
