@@ -1,5 +1,5 @@
 {
-  "lastRefresh": 1797363208770,
+  "lastRefresh": 1797421489446,
   "events": [
     {
       "id": "401841329",
@@ -8160,6 +8160,66 @@
       "aId": "2994",
       "aName": "Braga",
       "aScore": 2
+    },
+    {
+      "id": "401938071",
+      "ts": 1797357600000,
+      "date": "2026-12-15T18:00Z",
+      "slug": "esp.copa_del_rey",
+      "compName": "Copa del Rey",
+      "kind": "Coppa",
+      "flag": "🇪🇸",
+      "hId": "17565",
+      "hName": "Zamora CF",
+      "hScore": 0,
+      "aId": "244",
+      "aName": "Real Betis",
+      "aScore": 3
+    },
+    {
+      "id": "401938086",
+      "ts": 1797357600000,
+      "date": "2026-12-15T18:00Z",
+      "slug": "esp.copa_del_rey",
+      "compName": "Copa del Rey",
+      "kind": "Coppa",
+      "flag": "🇪🇸",
+      "hId": "21290",
+      "hName": "CE Europa",
+      "hScore": 1,
+      "aId": "99",
+      "aName": "Málaga",
+      "aScore": 0
+    },
+    {
+      "id": "401932185",
+      "ts": 1797364800000,
+      "date": "2026-12-15T20:00Z",
+      "slug": "eng.league_cup",
+      "compName": "EFL Cup",
+      "kind": "Coppa",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "hId": "382",
+      "hName": "Manchester City",
+      "hScore": 5,
+      "aId": "387",
+      "aName": "Bradford City",
+      "aScore": 0
+    },
+    {
+      "id": "401938080",
+      "ts": 1797364800000,
+      "date": "2026-12-15T20:00Z",
+      "slug": "esp.copa_del_rey",
+      "compName": "Copa del Rey",
+      "kind": "Coppa",
+      "flag": "🇪🇸",
+      "hId": "91",
+      "hName": "Real Zaragoza",
+      "hScore": 0,
+      "aId": "83",
+      "aName": "Barcelona",
+      "aScore": 3
     }
   ]
 }
