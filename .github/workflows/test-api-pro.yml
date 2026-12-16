@@ -1,0 +1,323 @@
+name: Test API-Football PRO
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-api-pro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      AF_KEY: ${{ secrets.API_FOOTBALL_PRO_KEY }}
+
+    steps:
+      - name: Verifica copertura e dati
+        run: |
+          python3 -u - <<'PY'
+          import json, os, re, time
+          from urllib.request import Request, urlopen
+          from urllib.parse import urlencode
+          from urllib.error import HTTPError
+
+          KEY = os.environ.get("AF_KEY", "").strip()
+          if not KEY:
+              raise SystemExit("Secret API_FOOTBALL_PRO_KEY mancante.")
+
+          LEAGUES = {
+              135: "Serie A",
+              39: "Premier League",
+              78: "Bundesliga",
+              140: "Liga",
+              61: "Ligue 1",
+              88: "Eredivisie"
+          }
+
+          SEASONS = (2024, 2025, 2026)
+
+          calls, errors = 0, 0
+          limit = 190
+          remaining = None
+
+          def api(path, **params):
+              global calls, errors, remaining
+
+              if calls >= limit or (remaining is not None and remaining <= 50):
+                  raise SystemExit("Stop di sicurezza: limite richieste.")
+
+              calls += 1
+              time.sleep(0.8)
+
+              url = "https://v3.football.api-sports.io/" + path
+
+              if params:
+                  url += "?" + urlencode(params)
+
+              try:
+                  req = Request(
+                      url,
+                      headers={"x-apisports-key": KEY}
+                  )
+
+                  with urlopen(req, timeout=20) as r:
+                      left = r.headers.get("x-ratelimit-requests-remaining")
+
+                      if left and left.isdigit():
+                          remaining = int(left)
+
+                      data = json.load(r)
+
+                  if data.get("errors"):
+                      raise ValueError(str(data["errors"]))
+
+                  return data.get("response")
+
+              except HTTPError as e:
+                  msg = "HTTP " + str(e.code)
+
+              except Exception as e:
+                  msg = str(e).replace(KEY, "[MASKED]")
+
+              errors += 1
+              print("ERRORE", path, params, msg[:300])
+              return None
+
+          def rows(data):
+              return data if isinstance(data, list) else []
+
+          def numeric(value):
+              try:
+                  return value is not None and float(value) >= 0
+              except (TypeError, ValueError):
+                  return False
+
+          def has_xg(team):
+              return any(
+                  re.sub(
+                      r"[^a-z0-9]",
+                      "",
+                      str(x.get("type", "")).lower()
+                  ) in ("expectedgoals", "xg")
+                  and numeric(x.get("value"))
+                  for x in team.get("statistics", [])
+              )
+
+          def minutes_players(team):
+              return [
+                  p for p in team.get("players", [])
+                  if any(
+                      numeric(s.get("games", {}).get("minutes"))
+                      for s in p.get("statistics", [])
+                  )
+              ]
+
+          status = api("status")
+
+          if not isinstance(status, dict):
+              raise SystemExit("Impossibile verificare il piano API.")
+
+          plan = status.get("subscription", {})
+          quota = status.get("requests", {})
+
+          print("=== ABBONAMENTO ===")
+          print("Piano:", plan.get("plan"))
+          print("Attivo:", plan.get("active"))
+          print("Quota:", quota.get("limit_day"))
+          print("Usate:", quota.get("current"))
+
+          if not plan.get("active") or int(quota.get("limit_day") or 0) < 7500:
+              raise SystemExit("PRO non confermato: test interrotto.")
+
+          totals = dict.fromkeys(
+              ("sample", "batch", "stats", "xg", "lineups", "minutes"),
+              0
+          )
+
+          for league, name in LEAGUES.items():
+
+              print("\n===", name, "===")
+
+              meta = rows(api("leagues", id=league))
+
+              coverage = {
+                  s["year"]: s.get("coverage", {})
+                  for m in meta
+                  for s in m.get("seasons", [])
+              }
+
+              for season in SEASONS:
+
+                  c = coverage.get(season, {})
+
+                  print(
+                      "Coverage",
+                      season,
+                      json.dumps(c, ensure_ascii=False)
+                  )
+
+                  fixtures = sorted(
+                      rows(
+                          api(
+                              "fixtures",
+                              league=league,
+                              season=season,
+                              status="FT"
+                          )
+                      ),
+                      key=lambda f: f["fixture"]["timestamp"]
+                  )
+
+                  sample = [
+                      fixtures[i]
+                      for i in sorted({
+                          len(fixtures) // 3,
+                          len(fixtures) - 1
+                      })
+                  ] if fixtures else []
+
+                  ids = [
+                      str(f["fixture"]["id"])
+                      for f in sample
+                  ]
+
+                  t = dict.fromkeys(totals, 0)
+                  t["sample"] = len(ids)
+
+                  if ids:
+                      batch = rows(
+                          api("fixtures", ids="-".join(ids))
+                      )
+
+                      t["batch"] = len(
+                          set(ids) &
+                          {
+                              str(f["fixture"]["id"])
+                              for f in batch
+                          }
+                      )
+
+                  player_id = None
+                  team_id = None
+
+                  for f in sample:
+
+                      fid = f["fixture"]["id"]
+
+                      stats = rows(
+                          api("fixtures/statistics", fixture=fid)
+                      )
+
+                      lineups = rows(
+                          api("fixtures/lineups", fixture=fid)
+                      )
+
+                      players = rows(
+                          api("fixtures/players", fixture=fid)
+                      )
+
+                      t["stats"] += int(
+                          sum(
+                              bool(x.get("statistics"))
+                              for x in stats
+                          ) >= 2
+                      )
+
+                      t["xg"] += int(
+                          sum(has_xg(x) for x in stats) >= 2
+                      )
+
+                      t["lineups"] += int(
+                          sum(
+                              bool(x.get("startXI"))
+                              for x in lineups
+                          ) >= 2
+                      )
+
+                      t["minutes"] += int(
+                          sum(
+                              bool(minutes_players(x))
+                              for x in players
+                          ) >= 2
+                      )
+
+                      for team in players:
+                          valid = minutes_players(team)
+
+                          if valid and team.get("team", {}).get("id"):
+                              team_id = team["team"]["id"]
+                              player_id = valid[0].get("player", {}).get("id")
+                              break
+
+                  for k in totals:
+                      totals[k] += t[k]
+
+                  print(
+                      "RISULTATO",
+                      season,
+                      "| FT:", len(fixtures),
+                      "|", json.dumps(t)
+                  )
+
+                  if season == 2026:
+
+                      if team_id and player_id:
+
+                          ts = api(
+                              "teams/statistics",
+                              league=league,
+                              season=season,
+                              team=team_id
+                          )
+
+                          ps = rows(
+                              api(
+                                  "players",
+                                  id=player_id,
+                                  league=league,
+                                  season=season,
+                                  team=team_id
+                              )
+                          )
+
+                          print(
+                              "Stats squadra:", bool(ts),
+                              "| Profilo giocatore:", bool(ps)
+                          )
+
+                      upcoming = rows(
+                          api(
+                              "fixtures",
+                              league=league,
+                              season=season,
+                              next=1
+                          )
+                      )
+
+                      if upcoming:
+
+                          fid = upcoming[0]["fixture"]["id"]
+
+                          injuries = api("injuries", fixture=fid)
+                          odds = api("odds", fixture=fid)
+
+                          print(
+                              "Prossimo fixture", fid,
+                              "| Assenze:",
+                              len(rows(injuries)) if injuries is not None else "ERRORE",
+                              "| Quote:",
+                              len(rows(odds)) if odds is not None else "ERRORE"
+                          )
+
+                      else:
+                          print("Nessuna prossima partita disponibile.")
+
+          print("\n=== RIEPILOGO FINALE ===")
+          print(json.dumps(totals, indent=2))
+          print("Chiamate:", calls)
+          print("Errori:", errors)
+          print("Rimanenti:", remaining)
+          print("Il campione e diagnostico, non una misura completa della copertura.")
+          PY
