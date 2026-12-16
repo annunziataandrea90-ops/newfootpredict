@@ -1,0 +1,514 @@
+name: Scan API coverage mondiale
+
+on:
+  workflow_dispatch:
+    inputs:
+      world_offset:
+        description: "Posizione iniziale nel campionamento mondiale"
+        default: "0"
+        required: true
+      world_limit:
+        description: "Competizioni aggiuntive (da 0 a 80)"
+        default: "40"
+        required: true
+      run_core:
+        description: "Verifica le sei leghe principali su tre stagioni"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      AF_KEY: ${{ secrets.API_FOOTBALL_PRO_KEY }}
+      WORLD_OFFSET: ${{ inputs.world_offset }}
+      WORLD_LIMIT: ${{ inputs.world_limit }}
+      RUN_CORE: ${{ inputs.run_core }}
+
+    steps:
+      - name: Censimento e test batch
+        run: |
+          python3 -u - <<'PY'
+          import os, json, csv, re, time, math
+          from collections import defaultdict
+          from urllib.request import Request, urlopen
+          from urllib.parse import urlencode
+
+          key = os.environ.get("AF_KEY", "").strip()
+          offset = int(os.environ["WORLD_OFFSET"])
+          size = int(os.environ["WORLD_LIMIT"])
+          core = os.environ["RUN_CORE"].lower() == "true"
+
+          if not key or offset < 0 or not 0 <= size <= 80:
+              raise SystemExit("Secret mancante o input non validi.")
+
+          years = range(2016, 2027)
+          core_ids = [135, 39, 78, 140, 61, 88]
+
+          calls = errors = 0
+          remaining = None
+
+          def api(path, **params):
+              global calls, errors, remaining
+
+              if calls >= 210 or (remaining is not None and remaining <= 100):
+                  raise SystemExit("Stop di sicurezza: quota disponibile.")
+
+              calls += 1
+              time.sleep(0.8)
+
+              url = "https://v3.football.api-sports.io/" + path
+
+              if params:
+                  url += "?" + urlencode(params)
+
+              try:
+                  request = Request(
+                      url,
+                      headers={"x-apisports-key": key}
+                  )
+
+                  with urlopen(request, timeout=25) as response:
+                      left = response.headers.get(
+                          "x-ratelimit-requests-remaining"
+                      )
+
+                      if left and left.isdigit():
+                          remaining = int(left)
+
+                      data = json.load(response)
+
+                  if data.get("errors"):
+                      raise ValueError(str(data["errors"]))
+
+                  if int(data.get("paging", {}).get("total") or 1) > 1:
+                      raise ValueError("Risposta paginata: censimento non completo.")
+
+                  return data.get("response")
+
+              except Exception as exc:
+                  errors += 1
+
+                  print(
+                      "ERRORE",
+                      path,
+                      params,
+                      str(exc).replace(key, "[MASKED]")[:250]
+                  )
+
+                  return None
+
+          def csv_save(name, fields, records):
+              with open(
+                  name,
+                  "w",
+                  encoding="utf-8-sig",
+                  newline=""
+              ) as out:
+
+                  writer = csv.DictWriter(out, fieldnames=fields)
+
+                  writer.writeheader()
+                  writer.writerows(records)
+
+          status = api("status")
+
+          if not isinstance(status, dict):
+              raise SystemExit("Verifica abbonamento fallita.")
+
+          if not status.get("subscription", {}).get("active") or int(status.get("requests", {}).get("limit_day") or 0) < 7500:
+              raise SystemExit("Piano PRO non confermato.")
+
+          catalog = []
+
+          for year in years:
+
+              response = api("leagues", season=year)
+
+              if not isinstance(response, list) or not response:
+                  raise SystemExit(
+                      "Catalogo non disponibile: " + str(year)
+                  )
+
+              for item in response:
+
+                  l = item["league"]
+                  country = item.get("country", {}).get("name", "")
+
+                  for s in item.get("seasons", []):
+
+                      if s.get("year") != year:
+                          continue
+
+                      c = s.get("coverage") or {}
+                      f = c.get("fixtures") or {}
+
+                      catalog.append(dict(
+                          league_id=l["id"],
+                          country=country,
+                          league=l["name"],
+                          type=l.get("type"),
+                          season=year,
+                          events=f.get("events"),
+                          lineups=f.get("lineups"),
+                          statistics=f.get("statistics_fixtures"),
+                          player_stats=f.get("statistics_players"),
+                          players=c.get("players"),
+                          injuries=c.get("injuries"),
+                          odds=c.get("odds"),
+                          standings=c.get("standings")
+                      ))
+
+              print(
+                  "Catalogo",
+                  year,
+                  "competizioni:",
+                  len(response)
+              )
+
+          by_pair = {
+              (r["league_id"], r["season"]): r
+              for r in catalog
+          }
+
+          catalog = sorted(
+              by_pair.values(),
+              key=lambda r: (r["league_id"], r["season"])
+          )
+
+          csv_save("coverage.csv", list(catalog[0]), catalog)
+
+          def valid_number(v):
+              try:
+                  return math.isfinite(float(v)) and float(v) >= 0
+              except (ValueError, TypeError):
+                  return False
+
+          def xg(team):
+              return any(
+                  re.sub(
+                      r"[^a-z0-9]",
+                      "",
+                      str(s.get("type", "")).lower()
+                  ) in ("expectedgoals", "xg")
+                  and valid_number(s.get("value"))
+                  for s in (team.get("statistics") or [])
+              )
+
+          def mins(team):
+              return any(
+                  valid_number(
+                      (s.get("games") or {}).get("minutes")
+                  )
+                  for p in (team.get("players") or [])
+                  for s in (p.get("statistics") or [])
+              )
+
+          def both(f, field, check):
+
+              ids = {
+                  f.get("teams", {}).get(side, {}).get("id")
+                  for side in ("home", "away")
+              }
+
+              found = {
+                  t.get("team", {}).get("id")
+                  for t in (f.get(field) or [])
+                  if check(t)
+              }
+
+              return (
+                  len(ids) == 2
+                  and None not in ids
+                  and ids <= found
+              )
+
+          metrics = [
+              "requested",
+              "received",
+              "statistics",
+              "xg",
+              "lineups",
+              "minutes"
+          ]
+
+          probes = []
+
+          def test(r, group, n):
+
+              lid = r["league_id"]
+              season = r["season"]
+
+              a = {k: 0 for k in metrics}
+
+              result = dict(
+                  group=group,
+                  league_id=lid,
+                  country=r["country"],
+                  league=r["league"],
+                  season=season,
+                  finished=None,
+                  **a,
+                  status="ok"
+              )
+
+              matches = api(
+                  "fixtures",
+                  league=lid,
+                  season=season,
+                  status="FT"
+              )
+
+              if not isinstance(matches, list):
+
+                  result["status"] = "list_error"
+
+              else:
+
+                  matches = sorted(
+                      matches,
+                      key=lambda x: x["fixture"]["timestamp"]
+                  )
+
+                  result["finished"] = len(matches)
+
+                  count = min(n, len(matches))
+
+                  if not count:
+
+                      result["status"] = "no_finished"
+
+                  else:
+
+                      positions = [
+                          round(
+                              i * (len(matches) - 1)
+                              / max(1, count - 1)
+                          )
+                          for i in range(count)
+                      ]
+
+                      ids = [
+                          str(matches[i]["fixture"]["id"])
+                          for i in positions
+                      ]
+
+                      wanted = set(ids)
+
+                      result["requested"] = len(wanted)
+
+                      batch = api(
+                          "fixtures",
+                          ids="-".join(ids)
+                      )
+
+                      if not isinstance(batch, list):
+
+                          result["status"] = "batch_error"
+
+                      else:
+
+                          seen = {}
+
+                          for f in batch:
+
+                              fid = str(f["fixture"]["id"])
+
+                              if fid in wanted:
+                                  seen[fid] = f
+
+                          result["received"] = len(seen)
+
+                          if len(seen) != len(wanted):
+                              result["status"] = "partial_batch"
+
+                          for f in seen.values():
+
+                              result["statistics"] += int(
+                                  both(
+                                      f,
+                                      "statistics",
+                                      lambda t: bool(t.get("statistics"))
+                                  )
+                              )
+
+                              result["xg"] += int(
+                                  both(f, "statistics", xg)
+                              )
+
+                              result["lineups"] += int(
+                                  both(
+                                      f,
+                                      "lineups",
+                                      lambda t: len(t.get("startXI") or []) >= 11
+                                  )
+                              )
+
+                              result["minutes"] += int(
+                                  both(f, "players", mins)
+                              )
+
+              probes.append(result)
+
+              print(
+                  "TEST",
+                  group,
+                  r["country"],
+                  r["league"],
+                  season,
+                  {k: result[k] for k in metrics},
+                  result["status"]
+              )
+
+          if core:
+
+              for lid in core_ids:
+
+                  for year in (2024, 2025, 2026):
+
+                      r = by_pair.get((lid, year))
+
+                      if r:
+                          test(r, "core", 10)
+
+          latest = {}
+
+          for r in catalog:
+
+              lid = r["league_id"]
+
+              if lid not in core_ids and r["statistics"] is True:
+
+                  if lid not in latest or r["season"] > latest[lid]["season"]:
+                      latest[lid] = r
+
+          countries = defaultdict(list)
+
+          for r in sorted(
+              latest.values(),
+              key=lambda r: r["league_id"]
+          ):
+              countries[r["country"]].append(r)
+
+          world = []
+
+          for i in range(
+              max(map(len, countries.values()), default=0)
+          ):
+
+              for country in sorted(countries):
+
+                  if i < len(countries[country]):
+                      world.append(countries[country][i])
+
+          selected = world[offset:offset+size]
+
+          for r in selected:
+              test(r, "world", 5)
+
+          fields = [
+              "group",
+              "league_id",
+              "country",
+              "league",
+              "season",
+              "finished"
+          ] + metrics + ["status"]
+
+          csv_save(
+              "batch-probes.csv",
+              fields,
+              probes
+          )
+
+          summary = {
+
+              "competition_count": len({
+                  r["league_id"] for r in catalog
+              }),
+
+              "country_count": len({
+                  r["country"] for r in catalog
+              }),
+
+              "competition_seasons": len(catalog),
+
+              "declared_match_stats": sum(
+                  r["statistics"] is True
+                  for r in catalog
+              ),
+
+              "declared_player_stats": sum(
+                  r["player_stats"] is True
+                  for r in catalog
+              ),
+
+              "world_candidates": len(world),
+              "world_offset": offset,
+              "world_tested": len(selected),
+
+              "next_offset": min(
+                  offset + len(selected),
+                  len(world)
+              ),
+
+              "calls": calls,
+              "errors": errors,
+              "remaining": remaining,
+
+              "core": {
+                  k: sum(
+                      r[k] for r in probes
+                      if r["group"] == "core"
+                  )
+                  for k in metrics
+              },
+
+              "world": {
+                  k: sum(
+                      r[k] for r in probes
+                      if r["group"] == "world"
+                  )
+                  for k in metrics
+              }
+          }
+
+          with open(
+              "coverage-summary.json",
+              "w",
+              encoding="utf-8"
+          ) as out:
+
+              json.dump(
+                  summary,
+                  out,
+                  ensure_ascii=False,
+                  indent=2
+              )
+
+          print("\n=== RIEPILOGO FINALE ===")
+
+          print(
+              json.dumps(
+                  summary,
+                  ensure_ascii=False,
+                  indent=2
+              )
+          )
+          PY
+
+      - name: Salva report
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-coverage-report
+          path: |
+            coverage.csv
+            batch-probes.csv
+            coverage-summary.json
+          retention-days: 7
+          if-no-files-found: error
