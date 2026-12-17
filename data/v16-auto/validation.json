@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-16T21:05:33.542Z",
+  "exportedAt": "2026-12-17T05:54:30.235Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -2745,7 +2745,7 @@
       "historyThrough": 1796342400000,
       "historyRefreshAt": 1796412129036,
       "captureRunId": "47407525360",
-      "lastCheckAt": 1797455100605
+      "lastCheckAt": 1797486828503
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -5277,7 +5277,7 @@
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
       "captureRunId": "47557777680",
-      "lastCheckAt": 1797455100605
+      "lastCheckAt": 1797486828503
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -10347,7 +10347,7 @@
       "historyThrough": 1797034500000,
       "historyRefreshAt": 1797040432913,
       "captureRunId": "48915762325",
-      "lastCheckAt": 1797455100605
+      "lastCheckAt": 1797486828503
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -12752,24 +12752,24 @@
     "message": "Acquisizione automatica completata",
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
-    "historyThrough": 1797293700000,
-    "lastHistoryRefresh": 1797455100605,
-    "historyMatches": 62514,
+    "historyThrough": 1797465600000,
+    "lastHistoryRefresh": 1797486828503,
+    "historyMatches": 62523,
     "refresh": {
       "ok": true,
       "groups": 28,
       "errors": 0,
       "conflicts": 0,
       "missingKnown": 0,
-      "found": 172,
-      "added": 0,
+      "found": 162,
+      "added": 9,
       "corrected": 0
     },
     "replay": {
       "teams": 783,
-      "trained": 59576,
-      "through": 1797293700000,
-      "retained": 59576
+      "trained": 59579,
+      "through": 1797465600000,
+      "retained": 59579
     },
     "capture": {
       "added": 0,
@@ -12782,19 +12782,19 @@
         {
           "offset": 1,
           "status": "LIVE REALE",
-          "count": 0
+          "count": 9
         }
       ],
       "eligible": 0,
       "standingsMissing": 0
     },
     "settlement": {
-      "checked": 38,
+      "checked": 3,
       "updated": 0,
       "failed": 0
     },
     "network": {
-      "calls": 102,
+      "calls": 74,
       "failed": 0
     },
     "failures": [],
@@ -12876,6 +12876,6 @@
         }
       }
     },
-    "lastRun": "2026-12-16T21:05:33.542Z"
+    "lastRun": "2026-12-17T05:54:30.235Z"
   }
 }
