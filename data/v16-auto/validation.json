@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-17T22:07:27.280Z",
+  "exportedAt": "2026-12-18T05:25:36.984Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -2745,7 +2745,7 @@
       "historyThrough": 1796342400000,
       "historyRefreshAt": 1796412129036,
       "captureRunId": "47407525360",
-      "lastCheckAt": 1797545189187
+      "lastCheckAt": 1797571489307
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -5277,7 +5277,7 @@
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
       "captureRunId": "47557777680",
-      "lastCheckAt": 1797545189187
+      "lastCheckAt": 1797571489307
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -10347,7 +10347,7 @@
       "historyThrough": 1797034500000,
       "historyRefreshAt": 1797040432913,
       "captureRunId": "48915762325",
-      "lastCheckAt": 1797545189187
+      "lastCheckAt": 1797571489307
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -13105,6 +13105,46 @@
       "historyThrough": 1797465600000,
       "historyRefreshAt": 1797545189187,
       "captureRunId": "50169033846"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401938809",
+      "startTs": 1797645600000,
+      "capturedAt": 1797571536837,
+      "league": "MLS",
+      "slug": "usa.1",
+      "dp": "20261218",
+      "home": "Vancouver Whitecaps",
+      "away": "New England Revolution",
+      "homeId": "9727",
+      "awayId": "189",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.8060996791771181,
+          "lightgbm": 0.8065414104709537,
+          "catboost": 0.8044579080558697,
+          "candidate": 0.8062542851299606
+        },
+        "Under 3.5": {
+          "baseline": 0.641887453277328,
+          "lightgbm": 0.6130079815239745,
+          "catboost": 0.621184107448187,
+          "candidate": 0.6294654457798434
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 6,
+        "awayRest": 6.104166666666667
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1797552000000,
+      "historyRefreshAt": 1797571489307,
+      "captureRunId": "50232011588"
     }
   ],
   "meta": {
@@ -13112,55 +13152,55 @@
     "message": "Acquisizione automatica completata",
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
-    "historyThrough": 1797465600000,
-    "lastHistoryRefresh": 1797545189187,
-    "historyMatches": 62523,
+    "historyThrough": 1797552000000,
+    "lastHistoryRefresh": 1797571489307,
+    "historyMatches": 62544,
     "refresh": {
       "ok": true,
       "groups": 28,
       "errors": 0,
       "conflicts": 0,
       "missingKnown": 0,
-      "found": 161,
-      "added": 0,
+      "found": 146,
+      "added": 21,
       "corrected": 0
     },
     "replay": {
       "teams": 783,
-      "trained": 59579,
-      "through": 1797465600000,
-      "retained": 59579
+      "trained": 59598,
+      "through": 1797552000000,
+      "retained": 59598
     },
     "capture": {
-      "added": 9,
+      "added": 1,
       "boards": [
         {
           "offset": 0,
           "status": "LIVE REALE",
-          "count": 0
+          "count": 9
         },
         {
           "offset": 1,
           "status": "LIVE REALE",
-          "count": 9
+          "count": 52
         }
       ],
-      "eligible": 9,
+      "eligible": 10,
       "standingsMissing": 0
     },
     "settlement": {
-      "checked": 38,
+      "checked": 3,
       "updated": 0,
       "failed": 0
     },
     "network": {
-      "calls": 109,
+      "calls": 79,
       "failed": 0
     },
     "failures": [],
     "cohorts": {
       "github-actions": {
-        "snapshots": 254,
+        "snapshots": 255,
         "resolved": 242,
         "markets": {
           "Over 1.5": {
@@ -13236,6 +13276,6 @@
         }
       }
     },
-    "lastRun": "2026-12-17T22:07:27.280Z"
+    "lastRun": "2026-12-18T05:25:36.984Z"
   }
 }
