@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-18T05:25:36.984Z",
+  "exportedAt": "2026-12-18T12:48:02.266Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -2745,7 +2745,7 @@
       "historyThrough": 1796342400000,
       "historyRefreshAt": 1796412129036,
       "captureRunId": "47407525360",
-      "lastCheckAt": 1797571489307
+      "lastCheckAt": 1797598022686
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -5277,7 +5277,7 @@
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
       "captureRunId": "47557777680",
-      "lastCheckAt": 1797571489307
+      "lastCheckAt": 1797598022686
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -10347,7 +10347,7 @@
       "historyThrough": 1797034500000,
       "historyRefreshAt": 1797040432913,
       "captureRunId": "48915762325",
-      "lastCheckAt": 1797571489307
+      "lastCheckAt": 1797598022686
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -13145,6 +13145,286 @@
       "historyThrough": 1797552000000,
       "historyRefreshAt": 1797571489307,
       "captureRunId": "50232011588"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401888217",
+      "startTs": 1797676200000,
+      "capturedAt": 1797598082057,
+      "league": "Süper Lig",
+      "slug": "tur.1",
+      "dp": "20261219",
+      "home": "Konyaspor",
+      "away": "Eyupspor",
+      "homeId": "7648",
+      "awayId": "20729",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7736246891603681,
+          "lightgbm": 0.6963706848953839,
+          "catboost": 0.7276075958746221,
+          "candidate": 0.7465857876676236
+        },
+        "Under 3.5": {
+          "baseline": 0.7036092492856743,
+          "lightgbm": 0.7096002734735949,
+          "catboost": 0.7163429348872378,
+          "candidate": 0.7112494606466123
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 5.895833333333333,
+        "awayRest": 6.770833333333333
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1797552000000,
+      "historyRefreshAt": 1797598022686,
+      "captureRunId": "50298268808"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401879203",
+      "startTs": 1797683400000,
+      "capturedAt": 1797598082057,
+      "league": "Premier League",
+      "slug": "eng.1",
+      "dp": "20261219",
+      "home": "Brentford",
+      "away": "Newcastle United",
+      "homeId": "337",
+      "awayId": "361",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7700762569744134,
+          "lightgbm": 0.8055569796720441,
+          "catboost": 0.8008194682366652,
+          "candidate": 0.7824945099185842
+        },
+        "Under 3.5": {
+          "baseline": 0.6986759163189527,
+          "lightgbm": 0.6510451330429134,
+          "catboost": 0.6554309057584597,
+          "candidate": 0.6727289099826569
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 6.895833333333333,
+        "awayRest": 6.895833333333333
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1797552000000,
+      "historyRefreshAt": 1797598022686,
+      "captureRunId": "50298268808"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401880079",
+      "startTs": 1797683400000,
+      "capturedAt": 1797598082057,
+      "league": "Championship",
+      "slug": "eng.2",
+      "dp": "20261219",
+      "home": "Watford",
+      "away": "Bolton Wanderers",
+      "homeId": "395",
+      "awayId": "358",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7651630397596589,
+          "lightgbm": 0.7609503749918088,
+          "catboost": 0.7582094691424598,
+          "candidate": 0.7636886070909115
+        },
+        "Under 3.5": {
+          "baseline": 0.7027228083475311,
+          "lightgbm": 0.7426867237614766,
+          "catboost": 0.7431114298827987,
+          "candidate": 0.7269559812686917
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 7,
+        "awayRest": 7.6875
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1797552000000,
+      "historyRefreshAt": 1797598022686,
+      "captureRunId": "50298268808"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401880080",
+      "startTs": 1797683400000,
+      "capturedAt": 1797598082057,
+      "league": "Championship",
+      "slug": "eng.2",
+      "dp": "20261219",
+      "home": "Swansea City",
+      "away": "Preston North End",
+      "homeId": "318",
+      "awayId": "394",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7764218452725,
+          "lightgbm": 0.7920744892668103,
+          "catboost": 0.7899404158658597,
+          "candidate": 0.7819002706705086
+        },
+        "Under 3.5": {
+          "baseline": 0.6996100781880159,
+          "lightgbm": 0.6970357447964176,
+          "catboost": 0.6880181108454413,
+          "candidate": 0.6926548977824711
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 6.895833333333333,
+        "awayRest": 7
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1797552000000,
+      "historyRefreshAt": 1797598022686,
+      "captureRunId": "50298268808"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401880083",
+      "startTs": 1797683400000,
+      "capturedAt": 1797598082057,
+      "league": "Championship",
+      "slug": "eng.2",
+      "dp": "20261219",
+      "home": "Millwall",
+      "away": "Charlton Athletic",
+      "homeId": "391",
+      "awayId": "372",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7309322031904488,
+          "lightgbm": 0.7723273339731289,
+          "catboost": 0.7735070882779097,
+          "candidate": 0.7454204989643869
+        },
+        "Under 3.5": {
+          "baseline": 0.7515136900471593,
+          "lightgbm": 0.7196816936374111,
+          "catboost": 0.7160600124107679,
+          "candidate": 0.7302414834653245
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 6.895833333333333,
+        "awayRest": 6.895833333333333
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1797552000000,
+      "historyRefreshAt": 1797598022686,
+      "captureRunId": "50298268808"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401880087",
+      "startTs": 1797683400000,
+      "capturedAt": 1797598082057,
+      "league": "Championship",
+      "slug": "eng.2",
+      "dp": "20261219",
+      "home": "Bristol City",
+      "away": "Cardiff City",
+      "homeId": "333",
+      "awayId": "347",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7925879742916505,
+          "lightgbm": 0.7191866884202338,
+          "catboost": 0.7500869088610709,
+          "candidate": 0.7668975242366547
+        },
+        "Under 3.5": {
+          "baseline": 0.6661353473693498,
+          "lightgbm": 0.7119610439500101,
+          "catboost": 0.7289466475246689,
+          "candidate": 0.7038221274625411
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 6.895833333333333,
+        "awayRest": 6.895833333333333
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1797552000000,
+      "historyRefreshAt": 1797598022686,
+      "captureRunId": "50298268808"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401880088",
+      "startTs": 1797683400000,
+      "capturedAt": 1797598082057,
+      "league": "Championship",
+      "slug": "eng.2",
+      "dp": "20261219",
+      "home": "Birmingham City",
+      "away": "West Ham United",
+      "homeId": "392",
+      "awayId": "371",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7715389365407879,
+          "lightgbm": 0.8242832456850487,
+          "catboost": 0.8161104258241498,
+          "candidate": 0.7899994447412791
+        },
+        "Under 3.5": {
+          "baseline": 0.7021642448488511,
+          "lightgbm": 0.650498466925105,
+          "catboost": 0.6489868271975818,
+          "candidate": 0.6702577942580896
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 6.895833333333333,
+        "awayRest": 6.895833333333333
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1797552000000,
+      "historyRefreshAt": 1797598022686,
+      "captureRunId": "50298268808"
     }
   ],
   "meta": {
@@ -13153,7 +13433,7 @@
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
     "historyThrough": 1797552000000,
-    "lastHistoryRefresh": 1797571489307,
+    "lastHistoryRefresh": 1797598022686,
     "historyMatches": 62544,
     "refresh": {
       "ok": true,
@@ -13162,7 +13442,7 @@
       "conflicts": 0,
       "missingKnown": 0,
       "found": 146,
-      "added": 21,
+      "added": 0,
       "corrected": 0
     },
     "replay": {
@@ -13172,7 +13452,7 @@
       "retained": 59598
     },
     "capture": {
-      "added": 1,
+      "added": 7,
       "boards": [
         {
           "offset": 0,
@@ -13185,7 +13465,7 @@
           "count": 52
         }
       ],
-      "eligible": 10,
+      "eligible": 17,
       "standingsMissing": 0
     },
     "settlement": {
@@ -13200,7 +13480,7 @@
     "failures": [],
     "cohorts": {
       "github-actions": {
-        "snapshots": 255,
+        "snapshots": 262,
         "resolved": 242,
         "markets": {
           "Over 1.5": {
@@ -13276,6 +13556,6 @@
         }
       }
     },
-    "lastRun": "2026-12-18T05:25:36.984Z"
+    "lastRun": "2026-12-18T12:48:02.266Z"
   }
 }
