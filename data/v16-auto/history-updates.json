@@ -1,5 +1,5 @@
 {
-  "lastRefresh": 1797598022686,
+  "lastRefresh": 1797631193493,
   "events": [
     {
       "id": "401841329",
@@ -8670,6 +8670,66 @@
       "aId": "86",
       "aName": "Real Madrid",
       "aScore": 3
+    },
+    {
+      "id": "401888219",
+      "ts": 1797613200000,
+      "date": "2026-12-18T17:00Z",
+      "slug": "tur.1",
+      "compName": "Süper Lig",
+      "kind": "Campionato",
+      "flag": "🇹🇷",
+      "hId": "6870",
+      "hName": "Kasimpasa",
+      "hScore": 0,
+      "aId": "436",
+      "aName": "Fenerbahce",
+      "aScore": 0
+    },
+    {
+      "id": "401888363",
+      "ts": 1797613200000,
+      "date": "2026-12-18T17:00Z",
+      "slug": "tur.1",
+      "compName": "Süper Lig",
+      "kind": "Campionato",
+      "flag": "🇹🇷",
+      "hId": "132335",
+      "hName": "Amed SFK",
+      "hScore": 3,
+      "aId": "789",
+      "aName": "Goztepe",
+      "aScore": 0
+    },
+    {
+      "id": "401937565",
+      "ts": 1797613200000,
+      "date": "2026-12-18T17:00Z",
+      "slug": "fra.coupe_de_france",
+      "compName": "Coupe de France",
+      "kind": "Coppa",
+      "flag": "🇫🇷",
+      "hId": "2502",
+      "hName": "Nice",
+      "hScore": 3,
+      "aId": "179",
+      "aName": "Toulouse",
+      "aScore": 1
+    },
+    {
+      "id": "401875016",
+      "ts": 1797615000000,
+      "date": "2026-12-18T17:30Z",
+      "slug": "ita.1",
+      "compName": "Serie A",
+      "kind": "Campionato",
+      "flag": "🇮🇹",
+      "hId": "4057",
+      "hName": "Frosinone",
+      "hScore": 2,
+      "aId": "112",
+      "aName": "Lazio",
+      "aScore": 6
     }
   ]
 }
