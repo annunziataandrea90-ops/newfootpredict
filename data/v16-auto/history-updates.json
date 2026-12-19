@@ -1,5 +1,5 @@
 {
-  "lastRefresh": 1797657238874,
+  "lastRefresh": 1797682188563,
   "events": [
     {
       "id": "401841329",
@@ -8910,6 +8910,21 @@
       "aId": "178",
       "aName": "Saint-Étienne",
       "aScore": 2
+    },
+    {
+      "id": "401938809",
+      "ts": 1797645600000,
+      "date": "2026-12-19T02:00Z",
+      "slug": "usa.1",
+      "compName": "MLS",
+      "kind": "Campionato",
+      "flag": "🇺🇸",
+      "hId": "9727",
+      "hName": "Vancouver Whitecaps",
+      "hScore": 1,
+      "aId": "189",
+      "aName": "New England Revolution",
+      "aScore": 0
     }
   ]
 }
