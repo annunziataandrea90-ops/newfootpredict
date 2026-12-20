@@ -8,20 +8,78 @@
 <title>FootPredict · V18 Preview</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1420;--panel:#132131;--line:#283c50;--text:#eef4fa;--muted:#a3b6c8;--accent:#65dec2;--warning:#f7d28b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:28px 22px 50px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:22px}h1{font-size:clamp(23px,4vw,36px);letter-spacing:-.04em;margin:4px 0}h2{font-size:18px;margin:0 0 14px}small,.muted{color:var(--muted)}.logo{font-size:13px;font-weight:800;letter-spacing:.13em;color:var(--accent)}.tag{display:inline-block;border:1px solid #6f5939;color:var(--warning);border-radius:6px;padding:5px 10px;font-size:12px;font-weight:700;white-space:nowrap}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:18px}.import{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.import h2{margin-bottom:5px}.actions{display:flex;gap:10px;flex-wrap:wrap}button,select,input{font:inherit}button{background:var(--accent);color:#08241f;font-weight:750;border:0;border-radius:8px;padding:11px 16px;cursor:pointer}button.secondary{color:var(--text);background:transparent;border:1px solid var(--line)}button:hover{filter:brightness(.93)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{opacity:.5;cursor:default}.error{color:#ffb4b4}.status{margin-top:13px;overflow-wrap:anywhere}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.kpi{padding:17px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}.kpi b{display:block;font-size:28px;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.kpi small{display:block}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.toolbar label{flex:1;min-width:125px;font-size:12px;color:var(--muted)}.toolbar label:first-child{flex:2}input,select{display:block;width:100%;margin-top:5px;background:#0d1926;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:9px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}th{color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap}td,th{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{min-width:190px}td{font-size:14px}td strong{font-size:16px}.pct{color:var(--accent);font-weight:750}.sub{color:var(--muted);font-size:11px;display:block}.note{font-size:13px;color:var(--muted);margin:10px 0 0}.empty{padding:38px 12px;text-align:center;color:var(--muted)}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two .panel{min-width:0}.pages{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:13px}.sp{padding:12px 0}.hidden,[hidden]{display:none!important}@media(max-width:740px){main{padding:18px 12px 32px}.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.panel{padding:14px}.toolbar label{min-width:140px}header{align-items:flex-start}} 
+
+/* Responsive match cards: no horizontal scrolling in the fixture list. */
+.report-link{display:inline-block;color:var(--accent);font-weight:650;font-size:13px;text-decoration:underline;text-underline-offset:3px;margin-top:12px}
+.report-link:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.fixture-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fixture-card{min-width:0;background:#0d1926;border:1px solid var(--line);border-radius:11px;padding:14px;overflow-wrap:anywhere}
+.fixture-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.fixture-heading{min-width:0;flex:1}
+.fixture-heading h3{margin:0 0 3px;font-size:17px;font-weight:720;line-height:1.35}
+.fixture-meta{display:block;color:var(--muted);font-size:12px}
+.score-box{flex:none;text-align:right;max-width:38%;font-variant-numeric:tabular-nums}
+.score-box strong{font-size:19px;display:block;line-height:1.3}
+.score-box small{font-size:11px;display:block}
+.score-box.warning strong{font-size:12px;color:var(--warning)}
+.slot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.slot-grid.single{grid-template-columns:minmax(0,1fr)}
+.slot-card{min-width:0;padding:10px;background:#142638;border:1px solid #2b4157;border-radius:8px}
+.slot-name{font-size:14px;font-weight:800;letter-spacing:.03em;color:var(--text);margin-bottom:3px}
+.slot-caption{font-size:11px;color:var(--muted);display:block;margin-bottom:7px}
+.slot-empty{font-size:12px;color:var(--muted);padding:9px 0}
+.prob-group+.prob-group{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.prob-line{display:flex;justify-content:space-between;align-items:baseline;gap:5px;padding:3px 0}
+.prob-line span{font-size:11px;color:var(--muted)}
+.prob-line strong{font-size:clamp(16px,4vw,21px);line-height:1.25;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.result-label{font-size:11px;color:var(--muted);display:block;margin-top:5px}
+.result-label.scored{color:var(--accent)}
+.result-label.excluded{color:var(--warning)}
+.market-mini{border-top:1px solid var(--line);margin-top:8px;padding-top:7px;color:var(--muted);font-size:11px}
+.market-mini p{margin:2px 0}
+details.pred-details{margin-top:8px;font-size:12px;color:var(--muted)}
+details.pred-details summary{cursor:pointer;color:var(--text);padding:3px 0}
+details.pred-details span{display:block;margin-top:3px}
+.comparison{margin-top:9px;font-size:12px;color:var(--muted);padding:8px 10px;border-radius:7px;background:#102234}
+.comparison b{color:var(--text);font-variant-numeric:tabular-nums}
+.two table{table-layout:fixed}
+.two td:first-child{min-width:0;width:44%}
+.two th{white-space:normal;overflow-wrap:anywhere}
+.two td{overflow-wrap:anywhere}
+.two th:not(:first-child),.two td:not(:first-child){text-align:right}
+.two .sub{overflow-wrap:anywhere}
+@media(max-width:900px){.fixture-list{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:740px){
+ header{gap:8px} main{padding:16px 10px 24px} .panel{padding:13px;margin-top:14px}
+ .kpis{gap:8px;margin:14px 0}.kpi{padding:12px;min-width:0}
+ .kpi b{font-size:26px}.kpi small{font-size:12px}
+ .toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .toolbar label{min-width:0}.toolbar label:first-child{grid-column:1/-1}
+ .toolbar input,.toolbar select{min-width:0;font-size:16px}
+ .actions{gap:8px}.actions button{min-height:44px}
+ .fixture-card{padding:11px}.fixture-heading h3{font-size:16px}
+ .slot-card{padding:9px}.slot-grid{gap:7px}
+ .pages{gap:6px}.pages button{padding:10px 8px;font-size:12px}.pages span{font-size:12px;text-align:center}
+ .two td,.two th{padding:9px 4px;font-size:11px}
+ .two td:first-child,.two th:first-child{width:37%}
+ .two .sub{font-size:10px}
+}
+@media(max-width:350px){.slot-grid{grid-template-columns:minmax(0,1fr)}.score-box{max-width:30%}.fixture-top{gap:6px}.kpi{padding:10px}}
 </style>
 </head>
 <body><main>
 <header><div><div class="logo">FOOTPREDICT</div><h1>V18 Preview</h1><div class="muted">Validazione prospettica del modello · T24 / T60</div></div><span class="tag">SHADOW</span></header>
 <section class="panel" aria-labelledby="import-title">
 <div class="import"><div><h2 id="import-title">Importa il report privato</h2><div class="muted">Seleziona lo ZIP generato da Dashboard FootPredict V18, senza estrarlo.</div></div><div class="actions"><button id="open">Carica report</button><button id="clear" class="secondary" disabled>Rimuovi dati</button></div></div>
+<a class="report-link" href="https://github.com/annunziataandrea90-ops/footpredict-data/actions" target="_blank" rel="noopener noreferrer">Apri GitHub Actions per scaricare il report</a>
 <input type="file" id="file" accept=".zip,.jsonl" hidden>
 <div id="status" role="status" aria-live="polite" class="status muted">Nessun report caricato. I dati restano nella memoria di questa pagina; non vengono inviati o salvati.</div>
 </section>
 <div id="content" hidden>
 <div class="kpis"><div class="kpi"><small>Partite distinte</small><b id="fixtures">—</b><small>Identità esatte</small></div><div class="kpi"><small>Previsioni T24</small><b id="t24">—</b><small id="t24s"></small></div><div class="kpi"><small>Previsioni T60</small><b id="t60">—</b><small id="t60s"></small></div><div class="kpi"><small>Riferimenti mercato</small><b id="refs">—</b><small>Previsioni con almeno 1 riferimento</small></div></div>
 <section class="panel"><div><h2>Partite e probabilità archiviate</h2><p class="note">Orari italiani. Nessuna previsione live: i valori provengono dal report importato.</p></div>
-<div class="toolbar sp"><label>Cerca squadra o ID<input id="search" type="search" placeholder="Es. Genoa"></label><label>Finestra<select id="slot"><option value="all">T24 e T60</option><option>T24</option><option>T60</option><option value="both">Entrambe presenti</option></select></label><label>Esito del report<select id="state"><option value="all">Tutti</option><option value="scored">Verificato</option><option value="pending">In attesa</option><option value="excluded">Escluso</option></select></label><label>Data<select id="day"><option value="all">Tutte</option></select></label></div>
-<div class="scroll"><table id="matches"><thead><tr><th>Partita / calcio d'inizio</th><th>T24 · Over 1.5 / Under 3.5</th><th>T60 · Over 1.5 / Under 3.5</th><th>Risultato FT</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<div class="toolbar sp"><label>Cerca squadra o ID<input id="search" type="search" placeholder="Es. Genoa"></label><label>Finestra<select id="slot"><option value="all">T24 e T60</option><option>T24</option><option>T60</option><option value="both">Entrambe presenti</option></select></label><label>Esito in almeno uno slot<select id="state"><option value="all">Tutti</option><option value="scored">Verificato</option><option value="pending">In attesa</option><option value="excluded">Escluso</option></select></label><label>Data<select id="day"><option value="all">Tutte</option></select></label></div>
+<div id="tbody" class="fixture-list" aria-label="Partite e previsioni"></div>
 <div id="empty" class="empty" hidden>Nessuna partita corrispondente ai filtri.</div><div class="pages"><button class="secondary" id="prev">Precedente</button><span id="count" class="muted"></span><button class="secondary" id="next">Successiva</button></div>
 <p class="note">Il riferimento mercato (se presente) è la probabilità senza margine del report, non una quota attuale. Le due soglie di gol non sono eventi complementari.</p>
 </section>
@@ -115,13 +173,37 @@ function render(){
  let rs=model.fixtures.filter(f=>{let slots=slot==='T24'||slot==='T60'?f[slot]:[...f.T24,...f.T60];return (slot!=='both'||f.T24.length&&f.T60.length)&&slots.length&&(st==='all'||slots.some(q=>state(q)===st))&&(day==='all'||dayfmt.format(f.k)===day)&&(!term||[f.home,f.away,f.fixture,f.league].join(' ').toLowerCase().includes(term))});
  page=Math.max(0,Math.min(page,Math.ceil(rs.length/SIZE)-1));$('tbody').replaceChildren();
  for(let f of rs.slice(page*SIZE,(page+1)*SIZE)){
-  let tr=txt($('tbody'),'tr',''),c=txt(tr,'td','');txt(c,'strong',f.home+' – '+f.away);txt(c,'span',timefmt.format(f.k)+' · ID '+f.fixture,'sub');
-  for(let s of ['T24','T60']){let td=txt(tr,'td','');if(!f[s].length||(['T24','T60'].includes(slot)&&slot!==s)){txt(td,'span','—','muted');continue}for(let q of f[s]){
-   txt(td,'span',pct(q.rows.over15.p)+' / '+pct(q.rows.under35.p),'pct');txt(td,'span',timefmt.format(q.g)+' · '+q.version,'sub');
-   let refs=markets.map(m=>q.rows[m].ref);if(refs.some(Boolean)){for(let i=0;i<2;i++)if(refs[i])txt(td,'span','Mercato '+labels[markets[i]]+': '+pct(refs[i].p)+' ('+refs[i].provider+' · '+refs[i].method+')','sub')}else txt(td,'span','Mercato non disponibile','sub');
-   txt(td,'span',q.score?'Verificato':state(q)==='excluded'?'Escluso · '+q.state:'In attesa · '+q.state,'sub');
-  }}
-  let scores=[...new Set([...f.T24,...f.T60].filter(q=>q.score).map(q=>q.score.join(' – ')))];txt(tr,'td',scores.length===1?scores[0]:scores.length>1?'Risultati discordanti':'—');
+  let card=txt($('tbody'),'article','','fixture-card'), top=txt(card,'div','','fixture-top'), heading=txt(top,'div','','fixture-heading');
+  txt(heading,'h3',f.home+' – '+f.away);txt(heading,'span',timefmt.format(f.k)+' · ID '+f.fixture,'fixture-meta');
+  let scoreBox=txt(top,'div','','score-box'),scores=[...new Set([...f.T24,...f.T60].filter(q=>q.score).map(q=>q.score.join(' – ')))];
+  txt(scoreBox,'small','Risultato FT');
+  if(scores.length===1)txt(scoreBox,'strong',scores[0]);
+  else if(scores.length>1){scoreBox.className+=' warning';txt(scoreBox,'strong','Discordante')}
+  else txt(scoreBox,'strong','—');
+  const visibleSlots=['T24','T60'].includes(slot)?[slot]:['T24','T60'];
+  let grid=txt(card,'div','','slot-grid'+(visibleSlots.length===1?' single':''));
+  for(let s of visibleSlots){
+   let box=txt(grid,'section','','slot-card');txt(box,'div',s,'slot-name');txt(box,'span',s==='T24'?'Circa 24 ore prima':'Circa 60 min prima','slot-caption');
+   if(!f[s].length){txt(box,'div','Non disponibile nel report','slot-empty');continue}
+   for(let q of f[s]){
+    let group=txt(box,'div','','prob-group');
+    for(let m of markets){let line=txt(group,'div','','prob-line');txt(line,'span',labels[m]);txt(line,'strong',pct(q.rows[m].p))}
+    let st=state(q);
+    txt(group,'span',st==='scored'?'Esito verificato':st==='excluded'?'Escluso':'In attesa di verifica','result-label '+st);
+    if(q.score)txt(group,'span',markets.map(m=>labels[m]+': '+(q.rows[m].y===1?'Sì':'No')).join(' · '),'result-label');
+    let market=txt(group,'div','','market-mini');
+    if(markets.some(m=>q.rows[m].ref)){txt(market,'span','Mercato senza margine');for(let m of markets){let r=q.rows[m].ref;txt(market,'p',labels[m]+': '+(r?pct(r.p):'—'))}}
+    else txt(market,'span','Mercato non disponibile');
+    let detail=txt(group,'details','','pred-details');txt(detail,'summary','Dettagli');
+    txt(detail,'span','Generato: '+timefmt.format(q.g));txt(detail,'span','Modello: '+q.version);txt(detail,'span','Stato: '+q.state);
+    for(let m of markets){let r=q.rows[m].ref;if(r)txt(detail,'span','Mercato '+labels[m]+': '+r.provider+' · '+r.method)}
+   }
+  }
+  if(visibleSlots.length===2&&f.T24.length===1&&f.T60.length===1){
+   let a=f.T24[0],b=f.T60[0],diff=txt(card,'div','','comparison');txt(diff,'span','Variazione T60 − T24: ');
+   const delta=m=>{let v=Math.round((b.rows[m].p-a.rows[m].p)*1000)/10;return (v>0?'+':'')+v.toFixed(1)+' pp'};
+   txt(diff,'b','O1.5 '+delta('over15')+' · U3.5 '+delta('under35'));
+  }
  }
  $('empty').hidden=rs.length>0;$('count').textContent=rs.length?((page*SIZE)+1)+'–'+Math.min(rs.length,(page+1)*SIZE)+' di '+rs.length:'0 partite';$('prev').disabled=page===0;$('next').disabled=(page+1)*SIZE>=rs.length;
 }
