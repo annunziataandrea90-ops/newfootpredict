@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>FootPredict · V18 Preview</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1420;--panel:#132131;--line:#283c50;--text:#eef4fa;--muted:#a3b6c8;--accent:#65dec2;--warning:#f7d28b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:28px 22px 50px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:22px}h1{font-size:clamp(23px,4vw,36px);letter-spacing:-.04em;margin:4px 0}h2{font-size:18px;margin:0 0 14px}small,.muted{color:var(--muted)}.logo{font-size:13px;font-weight:800;letter-spacing:.13em;color:var(--accent)}.tag{display:inline-block;border:1px solid #6f5939;color:var(--warning);border-radius:6px;padding:5px 10px;font-size:12px;font-weight:700;white-space:nowrap}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:18px}.import{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.import h2{margin-bottom:5px}.actions{display:flex;gap:10px;flex-wrap:wrap}button,select,input{font:inherit}button{background:var(--accent);color:#08241f;font-weight:750;border:0;border-radius:8px;padding:11px 16px;cursor:pointer}button.secondary{color:var(--text);background:transparent;border:1px solid var(--line)}button:hover{filter:brightness(.93)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{opacity:.5;cursor:default}.error{color:#ffb4b4}.status{margin-top:13px;overflow-wrap:anywhere}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.kpi{padding:17px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}.kpi b{display:block;font-size:28px;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.kpi small{display:block}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.toolbar label{flex:1;min-width:125px;font-size:12px;color:var(--muted)}.toolbar label:first-child{flex:2}input,select{display:block;width:100%;margin-top:5px;background:#0d1926;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:9px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}th{color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap}td,th{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{min-width:190px}td{font-size:14px}td strong{font-size:16px}.pct{color:var(--accent);font-weight:750}.sub{color:var(--muted);font-size:11px;display:block}.note{font-size:13px;color:var(--muted);margin:10px 0 0}.empty{padding:38px 12px;text-align:center;color:var(--muted)}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two .panel{min-width:0}.pages{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:13px}.sp{padding:12px 0}.hidden,[hidden]{display:none!important}@media(max-width:740px){main{padding:18px 12px 32px}.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.panel{padding:14px}.toolbar label{min-width:140px}header{align-items:flex-start}} 
+</style>
+</head>
+<body><main>
+<header><div><div class="logo">FOOTPREDICT</div><h1>V18 Preview</h1><div class="muted">Validazione prospettica del modello · T24 / T60</div></div><span class="tag">SHADOW</span></header>
+<section class="panel" aria-labelledby="import-title">
+<div class="import"><div><h2 id="import-title">Importa il report privato</h2><div class="muted">Seleziona lo ZIP generato da Dashboard FootPredict V18, senza estrarlo.</div></div><div class="actions"><button id="open">Carica report</button><button id="clear" class="secondary" disabled>Rimuovi dati</button></div></div>
+<input type="file" id="file" accept=".zip,.jsonl" hidden>
+<div id="status" role="status" aria-live="polite" class="status muted">Nessun report caricato. I dati restano nella memoria di questa pagina; non vengono inviati o salvati.</div>
+</section>
+<div id="content" hidden>
+<div class="kpis"><div class="kpi"><small>Partite distinte</small><b id="fixtures">—</b><small>Identità esatte</small></div><div class="kpi"><small>Previsioni T24</small><b id="t24">—</b><small id="t24s"></small></div><div class="kpi"><small>Previsioni T60</small><b id="t60">—</b><small id="t60s"></small></div><div class="kpi"><small>Riferimenti mercato</small><b id="refs">—</b><small>Previsioni con almeno 1 riferimento</small></div></div>
+<section class="panel"><div><h2>Partite e probabilità archiviate</h2><p class="note">Orari italiani. Nessuna previsione live: i valori provengono dal report importato.</p></div>
+<div class="toolbar sp"><label>Cerca squadra o ID<input id="search" type="search" placeholder="Es. Genoa"></label><label>Finestra<select id="slot"><option value="all">T24 e T60</option><option>T24</option><option>T60</option><option value="both">Entrambe presenti</option></select></label><label>Esito del report<select id="state"><option value="all">Tutti</option><option value="scored">Verificato</option><option value="pending">In attesa</option><option value="excluded">Escluso</option></select></label><label>Data<select id="day"><option value="all">Tutte</option></select></label></div>
+<div class="scroll"><table id="matches"><thead><tr><th>Partita / calcio d'inizio</th><th>T24 · Over 1.5 / Under 3.5</th><th>T60 · Over 1.5 / Under 3.5</th><th>Risultato FT</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<div id="empty" class="empty" hidden>Nessuna partita corrispondente ai filtri.</div><div class="pages"><button class="secondary" id="prev">Precedente</button><span id="count" class="muted"></span><button class="secondary" id="next">Successiva</button></div>
+<p class="note">Il riferimento mercato (se presente) è la probabilità senza margine del report, non una quota attuale. Le due soglie di gol non sono eventi complementari.</p>
+</section>
+<div class="two"><section class="panel"><h2>Qualità del modello</h2><div class="scroll"><table><thead><tr><th>Slot / mercato</th><th>N</th><th>Brier</th><th>Log loss</th></tr></thead><tbody id="metrics"></tbody></table></div><p class="note">Valori inferiori sono migliori. Campioni diversi non consentono di proclamare un vincitore.</p></section><section class="panel"><h2>Confronto sulle stesse partite</h2><div class="scroll"><table><thead><tr><th>Mercato</th><th>N</th><th>Brier T24 / T60</th><th>Log loss T24 / T60</th></tr></thead><tbody id="paired"></tbody></table></div><p class="note">Solo identità e risultato concordanti, entrambi verificati. Versioni multiple vengono escluse dal confronto diretto.</p></section></div>
+<section class="panel"><h2>Limiti della preview</h2><div id="summary" class="muted"></div><p class="note">T20 è ancora un'osservazione delle formazioni, non una terza previsione. Il modello attuale dell'app non è incluso nel report. Nessun pronostico viene promosso automaticamente. La pagina controlla il formato e la coerenza interna, ma non autentica la provenienza del file.</p></section>
+</div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), MAX=24*1024*1024, SIZE=20, markets=['over15','under35'];
+const labels={over15:'Over 1.5',under35:'Under 3.5'};
+const decoder=new TextDecoder('utf-8',{fatal:true});
+const validP=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=1;
+const id=x=>Number.isSafeInteger(x)&&x>0;
+const date=x=>typeof x==='string'&&/(Z|[+-]\d\d:\d\d)$/.test(x)?Date.parse(x):NaN;
+const dayfmt=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'});
+const timefmt=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',dateStyle:'short',timeStyle:'short'});
+const pct=x=>validP(x)?(100*x).toFixed(1)+'%':'—', num=x=>Number.isFinite(x)?x.toFixed(3):'—';
+const txt=(parent,tag,value,cls)=>{let n=document.createElement(tag);n.textContent=value;if(cls)n.className=cls;parent.append(n);return n};
+const requireOk=(b,m)=>{if(!b)throw Error(m)};
+let model=null,page=0,request=0;
+function crc32(bytes){let crc=-1;for(const b of bytes){crc^=b;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}return (crc^-1)>>>0}
+async function unzip(buffer){
+ const a=new Uint8Array(buffer),v=new DataView(buffer),u16=o=>v.getUint16(o,true),u32=o=>v.getUint32(o,true);
+ let end=-1;for(let p=a.length-22;p>=Math.max(0,a.length-65557);p--){if(u32(p)===0x06054b50&&p+22+u16(p+20)===a.length){end=p;break}}
+ requireOk(end>=0,'ZIP non valido');let n=u16(end+10),c=u32(end+16),cs=u32(end+12);
+ requireOk(u16(end+4)===0&&u16(end+6)===0&&u16(end+8)===n&&n<=2000&&c+cs===end,'Formato ZIP non supportato');
+ const out={};let p=c,total=0;
+ for(let i=0;i<n;i++){
+  requireOk(p+46<=end&&u32(p)===0x02014b50,'Directory ZIP non valida');
+  let flags=u16(p+8),method=u16(p+10),crc=u32(p+16),packed=u32(p+20),size=u32(p+24),nl=u16(p+28),xl=u16(p+30),cl=u16(p+32),off=u32(p+42),next=p+46+nl+xl+cl;
+  requireOk(next<=end,'Directory ZIP troncata');let path=decoder.decode(a.subarray(p+46,p+46+nl));p=next;
+  if(!['benchmark-observations.jsonl','dashboard.json'].includes(path))continue;
+  requireOk(!Object.hasOwn(out,path)&&!(flags&1)&&[0,8].includes(method)&&size<=MAX&&(total+=size)<=MAX,'Voce ZIP non supportata o troppo grande');
+  requireOk(off+30<=c&&u32(off)===0x04034b50&&u16(off+8)===method&&u16(off+6)===flags,'Intestazione ZIP non valida');
+  let start=off+30+u16(off+26)+u16(off+28);requireOk(start+packed<=c&&decoder.decode(a.subarray(off+30,off+30+u16(off+26)))===path,'Voce ZIP troncata');
+  let bytes=a.subarray(start,start+packed);
+  if(method===8){let reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),chunks=[],len=0;try{for(;;){let {done,value}=await reader.read();if(done)break;len+=value.length;requireOk(len<=size&&len<=MAX,'Dimensione decompressa eccessiva');chunks.push(value)}}finally{await reader.cancel()}bytes=new Uint8Array(len);let pos=0;for(let part of chunks){bytes.set(part,pos);pos+=part.length}}
+  requireOk(bytes.length===size&&crc32(bytes)===crc,'Verifica integrità ZIP fallita');out[path]=decoder.decode(bytes);
+ }
+ requireOk(p===end&&Object.hasOwn(out,'benchmark-observations.jsonl'),'Report non trovato: serve lo ZIP del dashboard');return out;
+}
+function marketRef(r){
+ let m=r.market_reference;if(!m||r.reference_status!=='matched'||!validP(m.p)||!['af','odds'].includes(m.provider)||!['pinnacle','median_3plus'].includes(m.method)||!Array.isArray(m.quotes)||!m.quotes.length)return null;
+ let g=date(r.generated_at_utc),k=date(r.kickoff_utc),lead=r.slot==='T24'?1440:60,ageMax=r.slot==='T24'?180:60;
+ if(!m.quotes.every(q=>{let o=date(q.observed_at),u=date(q.updated_at),gap=(g-o)/60000,age=(o-u)/60000;return q.provider===m.provider&&typeof q.book==='string'&&validP(q.p)&&gap>=0&&gap<=30&&age>=0&&age<=ageMax&&(q.source==='synced'?o>=k-lead*60000:q.source==='legacy'&&(k-o)/60000>=lead&&(k-o)/60000<=lead+90)}))return null;
+ let books=new Set(m.quotes.map(q=>q.book));if(books.size!==m.quotes.length||(m.method==='pinnacle'?books.size!==1||!books.has('pinnacle'):books.size<3))return null;
+ let ps=m.quotes.map(q=>q.p).sort((a,b)=>a-b),mid=(ps[(ps.length-1)>>1]+ps[ps.length>>1])/2;if(Math.abs(mid-m.p)>1e-8)return null;
+ return {p:m.p,provider:m.provider,method:m.method};
+}
+function loadReport(raw,summary){
+ let asof=summary?date(summary.asof_utc):NaN;if(summary)requireOk(summary.mode==='shadow_report'&&Number.isFinite(asof),'Dashboard non riconosciuto');
+ let f=new Map(),groups=new Map(),seen=new Set(),skipped=0;
+ for(let l of raw.split(/\r?\n/)){if(!l.trim())continue;let r=JSON.parse(l);if(r.cohort==='extended_120m')continue;requireOk(r.cohort==='strict_30m','Coorte non riconosciuta');
+  let k=date(r.kickoff_utc),g=date(r.generated_at_utc),lead=r.slot==='T24'?1440:60;
+  requireOk(['T24','T60'].includes(r.slot)&&markets.includes(r.market)&&[r.fixture_id,r.league_id,r.season,r.home_id,r.away_id].every(id)&&r.home_id!==r.away_id&&[r.home_name,r.away_name,r.version].every(x=>typeof x==='string'&&x.trim()&&x.length<180)&&/^v18-/.test(r.version)&&/^[a-f0-9]{64}$/.test(r.model_sha256)&&validP(r.model_probability)&&g>=k-lead*60000&&g<=k-(lead-30)*60000&&(!summary||g<=asof),'Previsione incompatibile o fuori finestra');
+  requireOk(r.result_status==='scored'||/^(pending|excluded)_/.test(r.result_status),'Stato risultato non valido');
+  if(r.result_status==='scored'){requireOk([r.home_goals,r.away_goals].every(x=>Number.isSafeInteger(x)&&x>=0)&&r.y===Number(r.market==='over15'?r.home_goals+r.away_goals>=2:r.home_goals+r.away_goals<=3)&&(!summary||k+4*3600000<=asof),'Risultato incoerente')}else requireOk(r.y===null,'Esito non verificato');
+  let fk=JSON.stringify([r.fixture_id,r.league_id,r.season,r.home_id,r.away_id,k]),pk=JSON.stringify([r.slot,r.version,r.fixture_id]),rk=pk+'|'+r.market;
+  requireOk(!seen.has(rk),'Previsione duplicata');seen.add(rk);
+  if(!groups.has(pk))groups.set(pk,{fk,slot:r.slot,version:r.version,sha:r.model_sha256,g,k,home:r.home_name,away:r.away_name,fixture:r.fixture_id,league:r.league_id,state:r.result_status,score:r.result_status==='scored'?[r.home_goals,r.away_goals]:null,rows:{}});
+  let q=groups.get(pk);requireOk(q.fk===fk&&q.sha===r.model_sha256&&q.g===g&&q.home===r.home_name&&q.away===r.away_name&&q.state===r.result_status&&JSON.stringify(q.score)===JSON.stringify(r.result_status==='scored'?[r.home_goals,r.away_goals]:null),'Mercati della stessa previsione incoerenti');
+  let ref=marketRef(r);if(r.market_reference&&!ref)skipped++;
+  q.rows[r.market]={p:r.model_probability,y:r.y,ref};
+ }
+ for(let q of groups.values()){
+  requireOk(markets.every(m=>q.rows[m])&&q.rows.over15.p+q.rows.under35.p>=1-1e-12,'Previsione incompleta o probabilità incoerenti');
+  if(!f.has(q.fk))f.set(q.fk,{home:q.home,away:q.away,k:q.k,fixture:q.fixture,league:q.league,T24:[],T60:[]});
+  f.get(q.fk)[q.slot].push(q);
+ }
+ if(summary)for(let s of ['T24','T60'])requireOk(summary.slots?.[s]?.predictions===[...groups.values()].filter(q=>q.slot===s).length,'Conteggi ZIP non coerenti');
+ return {fixtures:[...f.values()].sort((a,b)=>b.k-a.k||a.fixture-b.fixture),groups:[...groups.values()],summary,asof,skipped};
+}
+function losses(p,y){let v=Math.min(1-1e-15,Math.max(1e-15,p));return [(p-y)**2,-(y*Math.log(v)+(1-y)*Math.log(1-v))]}
+function mean(q){return q.length?[q.reduce((s,x)=>s+x[0],0)/q.length,q.reduce((s,x)=>s+x[1],0)/q.length]:[NaN,NaN]}
+function row(table,values){let tr=txt(table,'tr','');for(let v of values)txt(tr,'td',v);return tr}
+function aggregate(){
+ let g=model.groups, a=g.filter(q=>q.slot==='T24'),b=g.filter(q=>q.slot==='T60');
+ $('fixtures').textContent=model.fixtures.length;$('t24').textContent=a.length;$('t60').textContent=b.length;$('refs').textContent=g.filter(q=>markets.some(m=>q.rows[m].ref)).length;
+ $('t24s').textContent=a.filter(q=>q.score).length+' verificate';$('t60s').textContent=b.filter(q=>q.score).length+' verificate';
+ $('metrics').replaceChildren();for(let s of [a,b])for(let version of new Set(s.map(q=>q.version)))for(let m of markets){let rs=s.filter(q=>q.version===version&&q.score).map(q=>losses(q.rows[m].p,q.rows[m].y));let [br,ll]=mean(rs);let tr=row($('metrics'),[s[0].slot+' · '+labels[m],rs.length,num(br),num(ll)]);txt(tr.firstChild,'span',version,'sub')}
+ $('paired').replaceChildren();let pairs=model.fixtures.filter(f=>f.T24.length===1&&f.T60.length===1&&f.T24[0].score&&f.T60[0].score&&JSON.stringify(f.T24[0].score)===JSON.stringify(f.T60[0].score));
+ // Do not mix model version pairs.
+ let versions=new Map();for(let f of pairs){let k=JSON.stringify([f.T24[0].version,f.T60[0].version]);if(!versions.has(k))versions.set(k,[]);versions.get(k).push(f)}
+ if(!versions.size)row($('paired'),['Nessuna coppia verificata','0','—','—']);else for(let [k,fs] of versions)for(let m of markets){let [a,b]=['T24','T60'].map(s=>mean(fs.map(f=>losses(f[s][0].rows[m].p,f[s][0].rows[m].y))));let tr=row($('paired'),[labels[m],fs.length,num(a[0])+' / '+num(b[0]),num(a[1])+' / '+num(b[1])]);txt(tr.firstChild,'span',JSON.parse(k).join(' / '),'sub')}
+ let h=model.summary?.quality?.history; $('summary').textContent=(Number.isSafeInteger(h?.bootstrap_rows)&&Number.isSafeInteger(h?.incremental_rows)?'Storico del report: '+(h.bootstrap_rows+h.incremental_rows).toLocaleString('it-IT')+' righe. ':'')+(model.skipped?model.skipped+' riferimenti mercato scartati dai controlli locali. ':'')+'Campioni separati per versione. Gli stati riflettono il momento di generazione del report.';
+ $('day').replaceChildren(new Option('Tutte','all'));for(let d of [...new Set(model.fixtures.map(f=>dayfmt.format(f.k)))])$('day').append(new Option(d,d));page=0;render();
+}
+function state(q){return q.state==='scored'?'scored':q.state.startsWith('pending')?'pending':'excluded'}
+function render(){
+ if(!model)return;let term=$('search').value.toLowerCase().trim(),slot=$('slot').value,st=$('state').value,day=$('day').value;
+ let rs=model.fixtures.filter(f=>{let slots=slot==='T24'||slot==='T60'?f[slot]:[...f.T24,...f.T60];return (slot!=='both'||f.T24.length&&f.T60.length)&&slots.length&&(st==='all'||slots.some(q=>state(q)===st))&&(day==='all'||dayfmt.format(f.k)===day)&&(!term||[f.home,f.away,f.fixture,f.league].join(' ').toLowerCase().includes(term))});
+ page=Math.max(0,Math.min(page,Math.ceil(rs.length/SIZE)-1));$('tbody').replaceChildren();
+ for(let f of rs.slice(page*SIZE,(page+1)*SIZE)){
+  let tr=txt($('tbody'),'tr',''),c=txt(tr,'td','');txt(c,'strong',f.home+' – '+f.away);txt(c,'span',timefmt.format(f.k)+' · ID '+f.fixture,'sub');
+  for(let s of ['T24','T60']){let td=txt(tr,'td','');if(!f[s].length||(['T24','T60'].includes(slot)&&slot!==s)){txt(td,'span','—','muted');continue}for(let q of f[s]){
+   txt(td,'span',pct(q.rows.over15.p)+' / '+pct(q.rows.under35.p),'pct');txt(td,'span',timefmt.format(q.g)+' · '+q.version,'sub');
+   let refs=markets.map(m=>q.rows[m].ref);if(refs.some(Boolean)){for(let i=0;i<2;i++)if(refs[i])txt(td,'span','Mercato '+labels[markets[i]]+': '+pct(refs[i].p)+' ('+refs[i].provider+' · '+refs[i].method+')','sub')}else txt(td,'span','Mercato non disponibile','sub');
+   txt(td,'span',q.score?'Verificato':state(q)==='excluded'?'Escluso · '+q.state:'In attesa · '+q.state,'sub');
+  }}
+  let scores=[...new Set([...f.T24,...f.T60].filter(q=>q.score).map(q=>q.score.join(' – ')))];txt(tr,'td',scores.length===1?scores[0]:scores.length>1?'Risultati discordanti':'—');
+ }
+ $('empty').hidden=rs.length>0;$('count').textContent=rs.length?((page*SIZE)+1)+'–'+Math.min(rs.length,(page+1)*SIZE)+' di '+rs.length:'0 partite';$('prev').disabled=page===0;$('next').disabled=(page+1)*SIZE>=rs.length;
+}
+function reset(){request++;model=null;page=0;$('content').hidden=true;$('clear').disabled=true;$('file').value='';$('status').className='status muted';$('status').textContent='Nessun report caricato. I dati restano nella memoria di questa pagina; non vengono inviati o salvati.';for(let x of ['tbody','metrics','paired','summary','fixtures','t24','t60','refs','t24s','t60s','count'])$(x).replaceChildren();$('day').replaceChildren(new Option('Tutte','all'));$('search').value='';$('slot').value='all';$('state').value='all'}
+$('open').onclick=()=>$('file').click();$('clear').onclick=reset;
+$('file').onchange=async()=>{let file=$('file').files[0];if(!file)return;reset();let token=request;$('status').textContent='Verifica del report…';try{requireOk(file.size>0&&file.size<=MAX,'File vuoto o superiore a 24 MiB');let data=file.name.toLowerCase().endsWith('.zip')?await unzip(await file.arrayBuffer()):{'benchmark-observations.jsonl':await file.text()};let result=loadReport(data['benchmark-observations.jsonl'],data['dashboard.json']?JSON.parse(data['dashboard.json']):null);if(token!==request)return;model=result;$('search').value='';$('slot').value='all';$('state').value='all';aggregate();$('content').hidden=false;$('clear').disabled=false;$('status').textContent='Report: '+file.name+' · '+(Number.isFinite(model.asof)?'aggiornato al '+timefmt.format(model.asof):'data del report non disponibile')+' · Nessuna chiamata API.'}catch(e){if(token!==request)return;$('status').className='status error';$('status').textContent='Importazione non riuscita: '+e.message}};
+for(let x of ['search','slot','state','day'])$(x).addEventListener('input',()=>{page=0;render()});$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
+</script>
+</body></html>
