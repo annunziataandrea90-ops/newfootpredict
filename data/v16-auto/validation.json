@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-20T21:38:39.181Z",
+  "exportedAt": "2026-12-21T05:43:08.260Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -10347,7 +10347,7 @@
       "historyThrough": 1797034500000,
       "historyRefreshAt": 1797040432913,
       "captureRunId": "48915762325",
-      "lastCheckAt": 1797802665329
+      "lastCheckAt": 1797831742430
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -12503,7 +12503,7 @@
       "historyThrough": 1797189300000,
       "historyRefreshAt": 1797190051775,
       "captureRunId": "49153288413",
-      "lastCheckAt": 1797742931225,
+      "lastCheckAt": 1797831742430,
       "result": {
         "h": 1,
         "a": 3,
@@ -12550,7 +12550,7 @@
       "historyThrough": 1797189300000,
       "historyRefreshAt": 1797190051775,
       "captureRunId": "49153288413",
-      "lastCheckAt": 1797742931225,
+      "lastCheckAt": 1797831742430,
       "result": {
         "h": 3,
         "a": 0,
@@ -12785,7 +12785,7 @@
       "historyThrough": 1797465600000,
       "historyRefreshAt": 1797545189187,
       "captureRunId": "50169033846",
-      "lastCheckAt": 1797742931225,
+      "lastCheckAt": 1797831742430,
       "result": {
         "h": 0,
         "a": 0,
@@ -12832,7 +12832,7 @@
       "historyThrough": 1797465600000,
       "historyRefreshAt": 1797545189187,
       "captureRunId": "50169033846",
-      "lastCheckAt": 1797742931225,
+      "lastCheckAt": 1797831742430,
       "result": {
         "h": 3,
         "a": 0,
@@ -12879,7 +12879,7 @@
       "historyThrough": 1797465600000,
       "historyRefreshAt": 1797545189187,
       "captureRunId": "50169033846",
-      "lastCheckAt": 1797742931225,
+      "lastCheckAt": 1797831742430,
       "result": {
         "h": 2,
         "a": 6,
@@ -12926,7 +12926,7 @@
       "historyThrough": 1797465600000,
       "historyRefreshAt": 1797545189187,
       "captureRunId": "50169033846",
-      "lastCheckAt": 1797742931225,
+      "lastCheckAt": 1797831742430,
       "result": {
         "h": 2,
         "a": 0,
@@ -12973,7 +12973,7 @@
       "historyThrough": 1797465600000,
       "historyRefreshAt": 1797545189187,
       "captureRunId": "50169033846",
-      "lastCheckAt": 1797742931225,
+      "lastCheckAt": 1797831742430,
       "result": {
         "h": 2,
         "a": 0,
@@ -13020,7 +13020,7 @@
       "historyThrough": 1797465600000,
       "historyRefreshAt": 1797545189187,
       "captureRunId": "50169033846",
-      "lastCheckAt": 1797742931225,
+      "lastCheckAt": 1797831742430,
       "result": {
         "h": 2,
         "a": 2,
@@ -13067,7 +13067,7 @@
       "historyThrough": 1797465600000,
       "historyRefreshAt": 1797545189187,
       "captureRunId": "50169033846",
-      "lastCheckAt": 1797742931225,
+      "lastCheckAt": 1797831742430,
       "result": {
         "h": 1,
         "a": 5,
@@ -13114,7 +13114,7 @@
       "historyThrough": 1797465600000,
       "historyRefreshAt": 1797545189187,
       "captureRunId": "50169033846",
-      "lastCheckAt": 1797742931225,
+      "lastCheckAt": 1797831742430,
       "result": {
         "h": 1,
         "a": 0,
@@ -15370,7 +15370,7 @@
       "historyThrough": 1797629400000,
       "historyRefreshAt": 1797631193493,
       "captureRunId": "50397142454",
-      "lastCheckAt": 1797742931225,
+      "lastCheckAt": 1797831742430,
       "result": {
         "h": 0,
         "a": 3,
@@ -15417,7 +15417,7 @@
       "historyThrough": 1797629400000,
       "historyRefreshAt": 1797631193493,
       "captureRunId": "50397142454",
-      "lastCheckAt": 1797742931225,
+      "lastCheckAt": 1797831742430,
       "result": {
         "h": 3,
         "a": 3,
@@ -15464,7 +15464,7 @@
       "historyThrough": 1797629400000,
       "historyRefreshAt": 1797631193493,
       "captureRunId": "50397142454",
-      "lastCheckAt": 1797742931225,
+      "lastCheckAt": 1797831742430,
       "result": {
         "h": 2,
         "a": 3,
@@ -15511,7 +15511,7 @@
       "historyThrough": 1797629400000,
       "historyRefreshAt": 1797631193493,
       "captureRunId": "50397142454",
-      "lastCheckAt": 1797742931225,
+      "lastCheckAt": 1797831742430,
       "result": {
         "h": 0,
         "a": 0,
@@ -15558,7 +15558,7 @@
       "historyThrough": 1797629400000,
       "historyRefreshAt": 1797631193493,
       "captureRunId": "50397142454",
-      "lastCheckAt": 1797742931225,
+      "lastCheckAt": 1797831742430,
       "result": {
         "h": 3,
         "a": 0,
@@ -15605,7 +15605,7 @@
       "historyThrough": 1797629400000,
       "historyRefreshAt": 1797631193493,
       "captureRunId": "50397142454",
-      "lastCheckAt": 1797742931225,
+      "lastCheckAt": 1797831742430,
       "result": {
         "h": 1,
         "a": 1,
@@ -17202,7 +17202,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797714900000,
       "historyRefreshAt": 1797715184629,
-      "captureRunId": "50541051584"
+      "captureRunId": "50541051584",
+      "lastCheckAt": 1797831742430,
+      "result": {
+        "h": 2,
+        "a": 2,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1797831742430
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -17242,7 +17249,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797714900000,
       "historyRefreshAt": 1797715184629,
-      "captureRunId": "50541051584"
+      "captureRunId": "50541051584",
+      "lastCheckAt": 1797831742430,
+      "result": {
+        "h": 0,
+        "a": 3,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1797831742430
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -17282,7 +17296,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797714900000,
       "historyRefreshAt": 1797715184629,
-      "captureRunId": "50541051584"
+      "captureRunId": "50541051584",
+      "lastCheckAt": 1797831742430,
+      "result": {
+        "h": 1,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1797831742430
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -17490,87 +17511,87 @@
     "message": "Acquisizione automatica completata",
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
-    "historyThrough": 1797802200000,
-    "lastHistoryRefresh": 1797802665329,
-    "historyMatches": 62659,
+    "historyThrough": 1797813000000,
+    "lastHistoryRefresh": 1797831742430,
+    "historyMatches": 62667,
     "refresh": {
       "ok": true,
       "groups": 28,
       "errors": 0,
       "conflicts": 0,
       "missingKnown": 0,
-      "found": 196,
-      "added": 38,
+      "found": 163,
+      "added": 8,
       "corrected": 0
     },
     "replay": {
       "teams": 783,
-      "trained": 59689,
-      "through": 1797802200000,
-      "retained": 59689
+      "trained": 59696,
+      "through": 1797813000000,
+      "retained": 59696
     },
     "capture": {
-      "added": 5,
+      "added": 0,
       "boards": [
         {
           "offset": 0,
           "status": "LIVE REALE",
-          "count": 36
+          "count": 5
         },
         {
           "offset": 1,
           "status": "LIVE REALE",
-          "count": 5
+          "count": 2
         }
       ],
       "eligible": 5,
       "standingsMissing": 0
     },
     "settlement": {
-      "checked": 22,
-      "updated": 33,
+      "checked": 17,
+      "updated": 3,
       "failed": 0
     },
     "network": {
-      "calls": 96,
+      "calls": 85,
       "failed": 0
     },
     "failures": [],
     "cohorts": {
       "github-actions": {
         "snapshots": 347,
-        "resolved": 336,
+        "resolved": 339,
         "markets": {
           "Over 1.5": {
             "baseline": {
-              "n": 336,
-              "brier": 0.14254255456750112,
-              "logloss": 0.45934342174164916,
-              "observed": 0.8333333333333334,
-              "mean_pred": 0.7826270336698075
+              "n": 339,
+              "brier": 0.1419136588293184,
+              "logloss": 0.4580012928846585,
+              "observed": 0.8348082595870207,
+              "mean_pred": 0.7822199369915823
             },
             "candidate": {
-              "n": 336,
-              "brier": 0.141910546912453,
-              "logloss": 0.4579492849219529,
-              "observed": 0.8333333333333334,
-              "mean_pred": 0.7820419691236289
+              "n": 339,
+              "brier": 0.1412345822890644,
+              "logloss": 0.4564930977963876,
+              "observed": 0.8348082595870207,
+              "mean_pred": 0.7817286552694089
             }
           },
           "Under 3.5": {
             "baseline": {
-              "n": 336,
-              "brier": 0.22826407762711048,
-              "logloss": 0.6487857420194063,
-              "observed": 0.6339285714285714,
-              "mean_pred": 0.6724603522587573
+              "n": 339,
+              "brier": 0.22816509270690305,
+              "logloss": 0.6485445971417113,
+              "observed": 0.6342182890855457,
+              "mean_pred": 0.6729433254295552
             },
             "candidate": {
-              "n": 336,
-              "brier": 0.22798068592803794,
-              "logloss": 0.6484057100755141,
-              "observed": 0.6339285714285714,
-              "mean_pred": 0.6795506880037041
+              "n": 339,
+              "brier": 0.22795301980240834,
+              "logloss": 0.6483280776806488,
+              "observed": 0.6342182890855457,
+              "mean_pred": 0.6799542392834262
             }
           }
         }
@@ -17614,6 +17635,6 @@
         }
       }
     },
-    "lastRun": "2026-12-20T21:38:39.181Z"
+    "lastRun": "2026-12-21T05:43:08.260Z"
   }
 }
