@@ -1,5 +1,5 @@
 {
-  "lastRefresh": 1797899861885,
+  "lastRefresh": 1797948138090,
   "events": [
     {
       "id": "401841329",
@@ -10575,6 +10575,21 @@
       "aId": "244",
       "aName": "Real Betis",
       "aScore": 1
+    },
+    {
+      "id": "401885362",
+      "ts": 1797885900000,
+      "date": "2026-12-21T20:45Z",
+      "slug": "por.1",
+      "compName": "Liga Portugal",
+      "kind": "Campionato",
+      "flag": "🇵🇹",
+      "hId": "12698",
+      "hName": "FC Famalicao",
+      "hScore": 3,
+      "aId": "437",
+      "aName": "FC Porto",
+      "aScore": 4
     }
   ]
 }
