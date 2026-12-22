@@ -1,5 +1,5 @@
 {
-  "lastRefresh": 1797866675108,
+  "lastRefresh": 1797899861885,
   "events": [
     {
       "id": "401841329",
@@ -10514,6 +10514,66 @@
       "hScore": 1,
       "aId": "5309",
       "aName": "Vitória de Guimaraes",
+      "aScore": 1
+    },
+    {
+      "id": "401888220",
+      "ts": 1797872400000,
+      "date": "2026-12-21T17:00Z",
+      "slug": "tur.1",
+      "compName": "Süper Lig",
+      "kind": "Campionato",
+      "flag": "🇹🇷",
+      "hId": "997",
+      "hName": "Trabzonspor",
+      "hScore": 0,
+      "aId": "995",
+      "aName": "Kocaelispor",
+      "aScore": 1
+    },
+    {
+      "id": "401885360",
+      "ts": 1797878700000,
+      "date": "2026-12-21T18:45Z",
+      "slug": "por.1",
+      "compName": "Liga Portugal",
+      "kind": "Campionato",
+      "flag": "🇵🇹",
+      "hId": "3822",
+      "hName": "Rio Ave",
+      "hScore": 2,
+      "aId": "1929",
+      "aName": "Benfica",
+      "aScore": 5
+    },
+    {
+      "id": "401879202",
+      "ts": 1797883200000,
+      "date": "2026-12-21T20:00Z",
+      "slug": "eng.1",
+      "compName": "Premier League",
+      "kind": "Campionato",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "hId": "363",
+      "hName": "Chelsea",
+      "hScore": 0,
+      "aId": "362",
+      "aName": "Aston Villa",
+      "aScore": 2
+    },
+    {
+      "id": "401882765",
+      "ts": 1797883200000,
+      "date": "2026-12-21T20:00Z",
+      "slug": "esp.1",
+      "compName": "La Liga",
+      "kind": "Campionato",
+      "flag": "🇪🇸",
+      "hId": "93",
+      "hName": "Athletic Club",
+      "hScore": 2,
+      "aId": "244",
+      "aName": "Real Betis",
       "aScore": 1
     }
   ]
