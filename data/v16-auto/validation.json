@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-22T14:03:01.612Z",
+  "exportedAt": "2026-12-22T23:09:00.694Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -10347,7 +10347,7 @@
       "historyThrough": 1797034500000,
       "historyRefreshAt": 1797040432913,
       "captureRunId": "48915762325",
-      "lastCheckAt": 1797948138090
+      "lastCheckAt": 1797980886641
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -13161,7 +13161,7 @@
       "historyThrough": 1797465600000,
       "historyRefreshAt": 1797545189187,
       "captureRunId": "50169033846",
-      "lastCheckAt": 1797866675108,
+      "lastCheckAt": 1797980886641,
       "result": {
         "h": 2,
         "a": 0,
@@ -13208,7 +13208,7 @@
       "historyThrough": 1797552000000,
       "historyRefreshAt": 1797571489307,
       "captureRunId": "50232011588",
-      "lastCheckAt": 1797866675108,
+      "lastCheckAt": 1797980886641,
       "result": {
         "h": 1,
         "a": 0,
@@ -17578,7 +17578,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797897600000,
       "historyRefreshAt": 1797899861885,
-      "captureRunId": "50936822700"
+      "captureRunId": "50936822700",
+      "lastCheckAt": 1797980886641,
+      "result": {
+        "h": 3,
+        "a": 2,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1797980886641
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -17618,7 +17625,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797897600000,
       "historyRefreshAt": 1797899861885,
-      "captureRunId": "50936822700"
+      "captureRunId": "50936822700",
+      "lastCheckAt": 1797980886641,
+      "result": {
+        "h": 3,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1797980886641
+      }
     }
   ],
   "meta": {
@@ -17626,24 +17640,24 @@
     "message": "Acquisizione automatica completata",
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
-    "historyThrough": 1797900300000,
-    "lastHistoryRefresh": 1797948138090,
-    "historyMatches": 62672,
+    "historyThrough": 1797979500000,
+    "lastHistoryRefresh": 1797980886641,
+    "historyMatches": 62673,
     "refresh": {
       "ok": true,
       "groups": 28,
       "errors": 0,
       "conflicts": 0,
       "missingKnown": 0,
-      "found": 162,
+      "found": 163,
       "added": 1,
       "corrected": 0
     },
     "replay": {
       "teams": 783,
-      "trained": 59701,
-      "through": 1797900300000,
-      "retained": 59701
+      "trained": 59702,
+      "through": 1797979500000,
+      "retained": 59702
     },
     "capture": {
       "added": 0,
@@ -17651,7 +17665,7 @@
         {
           "offset": 0,
           "status": "LIVE REALE",
-          "count": 2
+          "count": 0
         },
         {
           "offset": 1,
@@ -17659,54 +17673,54 @@
           "count": 0
         }
       ],
-      "eligible": 2,
+      "eligible": 0,
       "standingsMissing": 0
     },
     "settlement": {
-      "checked": 15,
-      "updated": 0,
+      "checked": 4,
+      "updated": 2,
       "failed": 0
     },
     "network": {
-      "calls": 80,
+      "calls": 68,
       "failed": 0
     },
     "failures": [],
     "cohorts": {
       "github-actions": {
         "snapshots": 349,
-        "resolved": 344,
+        "resolved": 346,
         "markets": {
           "Over 1.5": {
             "baseline": {
-              "n": 344,
-              "brier": 0.14195476971131646,
-              "logloss": 0.45792440241762356,
-              "observed": 0.8343023255813954,
-              "mean_pred": 0.7824508028605649
+              "n": 346,
+              "brier": 0.14142129799908623,
+              "logloss": 0.4567304936948505,
+              "observed": 0.8352601156069365,
+              "mean_pred": 0.7824248536589647
             },
             "candidate": {
-              "n": 344,
-              "brier": 0.1413039848598018,
-              "logloss": 0.45648628452539713,
-              "observed": 0.8343023255813954,
-              "mean_pred": 0.7820342471413188
+              "n": 346,
+              "brier": 0.14076820019151565,
+              "logloss": 0.455275478593188,
+              "observed": 0.8352601156069365,
+              "mean_pred": 0.7820326416507934
             }
           },
           "Under 3.5": {
             "baseline": {
-              "n": 344,
-              "brier": 0.22795412136524767,
-              "logloss": 0.6480241610356474,
-              "observed": 0.6337209302325582,
-              "mean_pred": 0.6724442992598572
+              "n": 346,
+              "brier": 0.22913834897101837,
+              "logloss": 0.6504871481004176,
+              "observed": 0.630057803468208,
+              "mean_pred": 0.6723570176309068
             },
             "candidate": {
-              "n": 344,
-              "brier": 0.2278485647691732,
-              "logloss": 0.6480495897161601,
-              "observed": 0.6337209302325582,
-              "mean_pred": 0.6794074659431342
+              "n": 346,
+              "brier": 0.22910901346192553,
+              "logloss": 0.6507152001953814,
+              "observed": 0.630057803468208,
+              "mean_pred": 0.6793262781470858
             }
           }
         }
@@ -17750,6 +17764,6 @@
         }
       }
     },
-    "lastRun": "2026-12-22T14:03:01.612Z"
+    "lastRun": "2026-12-22T23:09:00.694Z"
   }
 }

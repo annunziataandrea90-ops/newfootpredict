@@ -1,5 +1,5 @@
 {
-  "lastRefresh": 1797948138090,
+  "lastRefresh": 1797980886641,
   "events": [
     {
       "id": "401841329",
@@ -10590,6 +10590,21 @@
       "aId": "437",
       "aName": "FC Porto",
       "aScore": 4
+    },
+    {
+      "id": "401885363",
+      "ts": 1797965100000,
+      "date": "2026-12-22T18:45Z",
+      "slug": "por.1",
+      "compName": "Liga Portugal",
+      "kind": "Campionato",
+      "flag": "🇵🇹",
+      "hId": "2994",
+      "hName": "Braga",
+      "hScore": 3,
+      "aId": "21607",
+      "aName": "Académico de Viseu",
+      "aScore": 2
     }
   ]
 }
