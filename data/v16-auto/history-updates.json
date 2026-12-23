@@ -1,5 +1,5 @@
 {
-  "lastRefresh": 1797980886641,
+  "lastRefresh": 1798005697860,
   "events": [
     {
       "id": "401841329",
@@ -10605,6 +10605,21 @@
       "aId": "21607",
       "aName": "Académico de Viseu",
       "aScore": 2
+    },
+    {
+      "id": "401885358",
+      "ts": 1797972300000,
+      "date": "2026-12-22T20:45Z",
+      "slug": "por.1",
+      "compName": "Liga Portugal",
+      "kind": "Campionato",
+      "flag": "🇵🇹",
+      "hId": "2250",
+      "hName": "Sporting CP",
+      "hScore": 3,
+      "aId": "12216",
+      "aName": "Estoril",
+      "aScore": 1
     }
   ]
 }
