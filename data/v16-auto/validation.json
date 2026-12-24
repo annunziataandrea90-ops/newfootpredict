@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-24T13:55:28.374Z",
+  "exportedAt": "2026-12-24T22:57:17.909Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -10347,7 +10347,7 @@
       "historyThrough": 1797034500000,
       "historyRefreshAt": 1797040432913,
       "captureRunId": "48915762325",
-      "lastCheckAt": 1798120488359
+      "lastCheckAt": 1798152991965
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -17641,7 +17641,7 @@
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
     "historyThrough": 1797986700000,
-    "lastHistoryRefresh": 1798120488359,
+    "lastHistoryRefresh": 1798152991965,
     "historyMatches": 62674,
     "refresh": {
       "ok": true,
@@ -17764,6 +17764,6 @@
         }
       }
     },
-    "lastRun": "2026-12-24T13:55:28.374Z"
+    "lastRun": "2026-12-24T22:57:17.909Z"
   }
 }
