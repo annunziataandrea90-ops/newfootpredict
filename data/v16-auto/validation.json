@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-24T22:57:17.909Z",
+  "exportedAt": "2026-12-25T06:02:26.518Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -10347,7 +10347,7 @@
       "historyThrough": 1797034500000,
       "historyRefreshAt": 1797040432913,
       "captureRunId": "48915762325",
-      "lastCheckAt": 1798152991965
+      "lastCheckAt": 1798178507112
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -12785,7 +12785,7 @@
       "historyThrough": 1797465600000,
       "historyRefreshAt": 1797545189187,
       "captureRunId": "50169033846",
-      "lastCheckAt": 1798066663634,
+      "lastCheckAt": 1798178507112,
       "result": {
         "h": 0,
         "a": 0,
@@ -12832,7 +12832,7 @@
       "historyThrough": 1797465600000,
       "historyRefreshAt": 1797545189187,
       "captureRunId": "50169033846",
-      "lastCheckAt": 1798066663634,
+      "lastCheckAt": 1798178507112,
       "result": {
         "h": 3,
         "a": 0,
@@ -12879,7 +12879,7 @@
       "historyThrough": 1797465600000,
       "historyRefreshAt": 1797545189187,
       "captureRunId": "50169033846",
-      "lastCheckAt": 1798066663634,
+      "lastCheckAt": 1798178507112,
       "result": {
         "h": 2,
         "a": 6,
@@ -12926,7 +12926,7 @@
       "historyThrough": 1797465600000,
       "historyRefreshAt": 1797545189187,
       "captureRunId": "50169033846",
-      "lastCheckAt": 1798066663634,
+      "lastCheckAt": 1798178507112,
       "result": {
         "h": 2,
         "a": 0,
@@ -12973,7 +12973,7 @@
       "historyThrough": 1797465600000,
       "historyRefreshAt": 1797545189187,
       "captureRunId": "50169033846",
-      "lastCheckAt": 1798066663634,
+      "lastCheckAt": 1798178507112,
       "result": {
         "h": 2,
         "a": 0,
@@ -13020,7 +13020,7 @@
       "historyThrough": 1797465600000,
       "historyRefreshAt": 1797545189187,
       "captureRunId": "50169033846",
-      "lastCheckAt": 1798066663634,
+      "lastCheckAt": 1798178507112,
       "result": {
         "h": 2,
         "a": 2,
@@ -13067,7 +13067,7 @@
       "historyThrough": 1797465600000,
       "historyRefreshAt": 1797545189187,
       "captureRunId": "50169033846",
-      "lastCheckAt": 1798066663634,
+      "lastCheckAt": 1798178507112,
       "result": {
         "h": 1,
         "a": 5,
@@ -13114,7 +13114,7 @@
       "historyThrough": 1797465600000,
       "historyRefreshAt": 1797545189187,
       "captureRunId": "50169033846",
-      "lastCheckAt": 1798066663634,
+      "lastCheckAt": 1798178507112,
       "result": {
         "h": 1,
         "a": 0,
@@ -15370,7 +15370,7 @@
       "historyThrough": 1797629400000,
       "historyRefreshAt": 1797631193493,
       "captureRunId": "50397142454",
-      "lastCheckAt": 1798066663634,
+      "lastCheckAt": 1798178507112,
       "result": {
         "h": 0,
         "a": 3,
@@ -15417,7 +15417,7 @@
       "historyThrough": 1797629400000,
       "historyRefreshAt": 1797631193493,
       "captureRunId": "50397142454",
-      "lastCheckAt": 1798066663634,
+      "lastCheckAt": 1798178507112,
       "result": {
         "h": 3,
         "a": 3,
@@ -15464,7 +15464,7 @@
       "historyThrough": 1797629400000,
       "historyRefreshAt": 1797631193493,
       "captureRunId": "50397142454",
-      "lastCheckAt": 1798066663634,
+      "lastCheckAt": 1798178507112,
       "result": {
         "h": 2,
         "a": 3,
@@ -15511,7 +15511,7 @@
       "historyThrough": 1797629400000,
       "historyRefreshAt": 1797631193493,
       "captureRunId": "50397142454",
-      "lastCheckAt": 1798066663634,
+      "lastCheckAt": 1798178507112,
       "result": {
         "h": 0,
         "a": 0,
@@ -15558,7 +15558,7 @@
       "historyThrough": 1797629400000,
       "historyRefreshAt": 1797631193493,
       "captureRunId": "50397142454",
-      "lastCheckAt": 1798066663634,
+      "lastCheckAt": 1798178507112,
       "result": {
         "h": 3,
         "a": 0,
@@ -15605,7 +15605,7 @@
       "historyThrough": 1797629400000,
       "historyRefreshAt": 1797631193493,
       "captureRunId": "50397142454",
-      "lastCheckAt": 1798066663634,
+      "lastCheckAt": 1798178507112,
       "result": {
         "h": 1,
         "a": 1,
@@ -17203,7 +17203,7 @@
       "historyThrough": 1797714900000,
       "historyRefreshAt": 1797715184629,
       "captureRunId": "50541051584",
-      "lastCheckAt": 1798066663634,
+      "lastCheckAt": 1798178507112,
       "result": {
         "h": 2,
         "a": 2,
@@ -17250,7 +17250,7 @@
       "historyThrough": 1797714900000,
       "historyRefreshAt": 1797715184629,
       "captureRunId": "50541051584",
-      "lastCheckAt": 1798066663634,
+      "lastCheckAt": 1798178507112,
       "result": {
         "h": 0,
         "a": 3,
@@ -17297,7 +17297,7 @@
       "historyThrough": 1797714900000,
       "historyRefreshAt": 1797715184629,
       "captureRunId": "50541051584",
-      "lastCheckAt": 1798066663634,
+      "lastCheckAt": 1798178507112,
       "result": {
         "h": 1,
         "a": 1,
@@ -17641,7 +17641,7 @@
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
     "historyThrough": 1797986700000,
-    "lastHistoryRefresh": 1798152991965,
+    "lastHistoryRefresh": 1798178507112,
     "historyMatches": 62674,
     "refresh": {
       "ok": true,
@@ -17649,7 +17649,7 @@
       "errors": 0,
       "conflicts": 0,
       "missingKnown": 0,
-      "found": 151,
+      "found": 130,
       "added": 0,
       "corrected": 0
     },
@@ -17670,19 +17670,19 @@
         {
           "offset": 1,
           "status": "LIVE REALE",
-          "count": 0
+          "count": 30
         }
       ],
       "eligible": 0,
       "standingsMissing": 0
     },
     "settlement": {
-      "checked": 1,
+      "checked": 15,
       "updated": 0,
       "failed": 0
     },
     "network": {
-      "calls": 65,
+      "calls": 84,
       "failed": 0
     },
     "failures": [],
@@ -17764,6 +17764,6 @@
         }
       }
     },
-    "lastRun": "2026-12-24T22:57:17.909Z"
+    "lastRun": "2026-12-25T06:02:26.518Z"
   }
 }
