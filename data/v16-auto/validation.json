@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-26T13:05:58.651Z",
+  "exportedAt": "2026-12-26T21:52:10.259Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -10347,7 +10347,7 @@
       "historyThrough": 1797034500000,
       "historyRefreshAt": 1797040432913,
       "captureRunId": "48915762325",
-      "lastCheckAt": 1798290304452
+      "lastCheckAt": 1798321883621
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -15652,7 +15652,7 @@
       "historyThrough": 1797660000000,
       "historyRefreshAt": 1797682188563,
       "captureRunId": "50485584066",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 2,
         "a": 1,
@@ -15699,7 +15699,7 @@
       "historyThrough": 1797660000000,
       "historyRefreshAt": 1797682188563,
       "captureRunId": "50485584066",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 3,
         "a": 0,
@@ -15746,7 +15746,7 @@
       "historyThrough": 1797660000000,
       "historyRefreshAt": 1797682188563,
       "captureRunId": "50485584066",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 1,
         "a": 3,
@@ -15793,7 +15793,7 @@
       "historyThrough": 1797660000000,
       "historyRefreshAt": 1797682188563,
       "captureRunId": "50485584066",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 0,
         "a": 3,
@@ -15840,7 +15840,7 @@
       "historyThrough": 1797699600000,
       "historyRefreshAt": 1797699999525,
       "captureRunId": "50515077858",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 0,
         "a": 2,
@@ -15887,7 +15887,7 @@
       "historyThrough": 1797699600000,
       "historyRefreshAt": 1797699999525,
       "captureRunId": "50515077858",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 3,
         "a": 2,
@@ -15934,7 +15934,7 @@
       "historyThrough": 1797699600000,
       "historyRefreshAt": 1797699999525,
       "captureRunId": "50515077858",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 1,
         "a": 1,
@@ -15981,7 +15981,7 @@
       "historyThrough": 1797699600000,
       "historyRefreshAt": 1797699999525,
       "captureRunId": "50515077858",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 1,
         "a": 2,
@@ -16028,7 +16028,7 @@
       "historyThrough": 1797699600000,
       "historyRefreshAt": 1797699999525,
       "captureRunId": "50515077858",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 1,
         "a": 4,
@@ -16075,7 +16075,7 @@
       "historyThrough": 1797699600000,
       "historyRefreshAt": 1797699999525,
       "captureRunId": "50515077858",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 1,
         "a": 0,
@@ -16122,7 +16122,7 @@
       "historyThrough": 1797699600000,
       "historyRefreshAt": 1797699999525,
       "captureRunId": "50515077858",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 1,
         "a": 2,
@@ -16169,7 +16169,7 @@
       "historyThrough": 1797699600000,
       "historyRefreshAt": 1797699999525,
       "captureRunId": "50515077858",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 2,
         "a": 2,
@@ -16216,7 +16216,7 @@
       "historyThrough": 1797699600000,
       "historyRefreshAt": 1797699999525,
       "captureRunId": "50515077858",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 4,
         "a": 0,
@@ -16263,7 +16263,7 @@
       "historyThrough": 1797699600000,
       "historyRefreshAt": 1797699999525,
       "captureRunId": "50515077858",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 2,
         "a": 1,
@@ -16310,7 +16310,7 @@
       "historyThrough": 1797699600000,
       "historyRefreshAt": 1797699999525,
       "captureRunId": "50515077858",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 1,
         "a": 1,
@@ -16357,7 +16357,7 @@
       "historyThrough": 1797699600000,
       "historyRefreshAt": 1797699999525,
       "captureRunId": "50515077858",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 4,
         "a": 1,
@@ -16404,7 +16404,7 @@
       "historyThrough": 1797699600000,
       "historyRefreshAt": 1797699999525,
       "captureRunId": "50515077858",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 2,
         "a": 1,
@@ -16451,7 +16451,7 @@
       "historyThrough": 1797699600000,
       "historyRefreshAt": 1797699999525,
       "captureRunId": "50515077858",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 5,
         "a": 1,
@@ -16498,7 +16498,7 @@
       "historyThrough": 1797699600000,
       "historyRefreshAt": 1797699999525,
       "captureRunId": "50515077858",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 0,
         "a": 2,
@@ -16545,7 +16545,7 @@
       "historyThrough": 1797699600000,
       "historyRefreshAt": 1797699999525,
       "captureRunId": "50515077858",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 1,
         "a": 1,
@@ -16592,7 +16592,7 @@
       "historyThrough": 1797699600000,
       "historyRefreshAt": 1797699999525,
       "captureRunId": "50515077858",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 0,
         "a": 0,
@@ -16639,7 +16639,7 @@
       "historyThrough": 1797699600000,
       "historyRefreshAt": 1797699999525,
       "captureRunId": "50515077858",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 3,
         "a": 0,
@@ -16686,7 +16686,7 @@
       "historyThrough": 1797699600000,
       "historyRefreshAt": 1797699999525,
       "captureRunId": "50515077858",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 5,
         "a": 0,
@@ -16733,7 +16733,7 @@
       "historyThrough": 1797699600000,
       "historyRefreshAt": 1797699999525,
       "captureRunId": "50515077858",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 3,
         "a": 2,
@@ -16780,7 +16780,7 @@
       "historyThrough": 1797699600000,
       "historyRefreshAt": 1797699999525,
       "captureRunId": "50515077858",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 1,
         "a": 5,
@@ -16827,7 +16827,7 @@
       "historyThrough": 1797699600000,
       "historyRefreshAt": 1797699999525,
       "captureRunId": "50515077858",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 0,
         "a": 2,
@@ -16874,7 +16874,7 @@
       "historyThrough": 1797714900000,
       "historyRefreshAt": 1797715184629,
       "captureRunId": "50541051584",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 2,
         "a": 2,
@@ -16921,7 +16921,7 @@
       "historyThrough": 1797714900000,
       "historyRefreshAt": 1797715184629,
       "captureRunId": "50541051584",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 1,
         "a": 0,
@@ -16968,7 +16968,7 @@
       "historyThrough": 1797714900000,
       "historyRefreshAt": 1797715184629,
       "captureRunId": "50541051584",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 2,
         "a": 0,
@@ -17015,7 +17015,7 @@
       "historyThrough": 1797714900000,
       "historyRefreshAt": 1797715184629,
       "captureRunId": "50541051584",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 1,
         "a": 1,
@@ -17062,7 +17062,7 @@
       "historyThrough": 1797714900000,
       "historyRefreshAt": 1797715184629,
       "captureRunId": "50541051584",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 3,
         "a": 2,
@@ -17109,7 +17109,7 @@
       "historyThrough": 1797714900000,
       "historyRefreshAt": 1797715184629,
       "captureRunId": "50541051584",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 2,
         "a": 1,
@@ -17156,7 +17156,7 @@
       "historyThrough": 1797714900000,
       "historyRefreshAt": 1797715184629,
       "captureRunId": "50541051584",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 1,
         "a": 0,
@@ -17344,7 +17344,7 @@
       "historyThrough": 1797802200000,
       "historyRefreshAt": 1797802665329,
       "captureRunId": "50683285066",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 0,
         "a": 1,
@@ -17391,7 +17391,7 @@
       "historyThrough": 1797802200000,
       "historyRefreshAt": 1797802665329,
       "captureRunId": "50683285066",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 2,
         "a": 5,
@@ -17438,7 +17438,7 @@
       "historyThrough": 1797802200000,
       "historyRefreshAt": 1797802665329,
       "captureRunId": "50683285066",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 0,
         "a": 2,
@@ -17485,7 +17485,7 @@
       "historyThrough": 1797802200000,
       "historyRefreshAt": 1797802665329,
       "captureRunId": "50683285066",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 2,
         "a": 1,
@@ -17532,7 +17532,7 @@
       "historyThrough": 1797802200000,
       "historyRefreshAt": 1797802665329,
       "captureRunId": "50683285066",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 3,
         "a": 4,
@@ -17579,7 +17579,7 @@
       "historyThrough": 1797897600000,
       "historyRefreshAt": 1797899861885,
       "captureRunId": "50936822700",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 3,
         "a": 2,
@@ -17626,7 +17626,7 @@
       "historyThrough": 1797897600000,
       "historyRefreshAt": 1797899861885,
       "captureRunId": "50936822700",
-      "lastCheckAt": 1798206511688,
+      "lastCheckAt": 1798321883621,
       "result": {
         "h": 3,
         "a": 1,
@@ -17672,7 +17672,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798206511688,
-      "captureRunId": "51794820401"
+      "captureRunId": "51794820401",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 2,
+        "a": 0,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -17712,7 +17719,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798206511688,
-      "captureRunId": "51794820401"
+      "captureRunId": "51794820401",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 2,
+        "a": 2,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -17752,7 +17766,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798206511688,
-      "captureRunId": "51794820401"
+      "captureRunId": "51794820401",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 1,
+        "a": 0,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -17792,7 +17813,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798206511688,
-      "captureRunId": "51794820401"
+      "captureRunId": "51794820401",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 2,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -17832,7 +17860,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 2,
+        "a": 3,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -17872,7 +17907,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 0,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -17912,7 +17954,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 3,
+        "a": 2,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -17952,7 +18001,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 1,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -17992,7 +18048,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 1,
+        "a": 0,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -18032,7 +18095,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 0,
+        "a": 4,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -18072,7 +18142,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 0,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -18112,7 +18189,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 0,
+        "a": 0,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -18152,7 +18236,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 0,
+        "a": 2,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -18192,7 +18283,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 2,
+        "a": 2,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -18232,7 +18330,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 1,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -18272,7 +18377,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 1,
+        "a": 2,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -18312,7 +18424,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 1,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -18352,7 +18471,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 1,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -18392,7 +18518,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 4,
+        "a": 4,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -18432,7 +18565,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 0,
+        "a": 0,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -18472,7 +18612,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 2,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -18512,7 +18659,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 0,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -18552,7 +18706,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 0,
+        "a": 2,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -18592,7 +18753,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 6,
+        "a": 0,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -18632,7 +18800,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 0,
+        "a": 0,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -18672,7 +18847,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 1,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -18712,7 +18894,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 1,
+        "a": 4,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -18752,7 +18941,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 0,
+        "a": 3,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -18792,7 +18988,14 @@
       "captureProtocol": "V16-auto-replay-v1",
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
-      "captureRunId": "51860705005"
+      "captureRunId": "51860705005",
+      "lastCheckAt": 1798321883621,
+      "result": {
+        "h": 0,
+        "a": 1,
+        "source": "ESPN scoreboard (GitHub)",
+        "settledAt": 1798321883621
+      }
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -18953,6 +19156,606 @@
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798290304452,
       "captureRunId": "51951766738"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401878736",
+      "startTs": 1798380000000,
+      "capturedAt": 1798321930188,
+      "league": "Premier League",
+      "slug": "eng.1",
+      "dp": "20261227",
+      "home": "Coventry City",
+      "away": "Chelsea",
+      "homeId": "388",
+      "awayId": "363",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.8356583991297671,
+          "lightgbm": 0.8003959456978743,
+          "catboost": 0.8087171137895875,
+          "candidate": 0.8233165404286047
+        },
+        "Under 3.5": {
+          "baseline": 0.5762112396856824,
+          "lightgbm": 0.6625136978863343,
+          "catboost": 0.654632087209515,
+          "candidate": 0.6232637481999821
+        }
+      },
+      "quality": {
+        "homeHistory": 16,
+        "awayHistory": 20,
+        "homeRest": 7.958333333333333,
+        "awayRest": 5.75
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798321500000,
+      "historyRefreshAt": 1798321883621,
+      "captureRunId": "52013884200"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401899470",
+      "startTs": 1798380000000,
+      "capturedAt": 1798321930188,
+      "league": "Serie B",
+      "slug": "ita.2",
+      "dp": "20261227",
+      "home": "Virtus Entella",
+      "away": "Benevento",
+      "homeId": "11137",
+      "awayId": "4059",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7322462265681758,
+          "lightgbm": 0.7132376801603412,
+          "catboost": 0.7165435230932165,
+          "candidate": 0.7255932353254337
+        },
+        "Under 3.5": {
+          "baseline": 0.75984372495318,
+          "lightgbm": 0.7126813842604642,
+          "catboost": 0.7312327610346427,
+          "candidate": 0.7426771466020576
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 18,
+        "homeRest": 6.90625,
+        "awayRest": 8
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798321500000,
+      "historyRefreshAt": 1798321883621,
+      "captureRunId": "52013884200"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401899471",
+      "startTs": 1798380000000,
+      "capturedAt": 1798321930188,
+      "league": "Serie B",
+      "slug": "ita.2",
+      "dp": "20261227",
+      "home": "Sudtirol",
+      "away": "Carrarese",
+      "homeId": "11139",
+      "awayId": "3988",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.6605854996900911,
+          "lightgbm": 0.65737884482472,
+          "catboost": 0.6706880730076148,
+          "candidate": 0.6594631704872111
+        },
+        "Under 3.5": {
+          "baseline": 0.8307515434046765,
+          "lightgbm": 0.8107725895588068,
+          "catboost": 0.8060188892961755,
+          "candidate": 0.8159119509395758
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 8,
+        "awayRest": 8
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798321500000,
+      "historyRefreshAt": 1798321883621,
+      "captureRunId": "52013884200"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401899474",
+      "startTs": 1798380000000,
+      "capturedAt": 1798321930188,
+      "league": "Serie B",
+      "slug": "ita.2",
+      "dp": "20261227",
+      "home": "Mantova",
+      "away": "Padova",
+      "homeId": "3991",
+      "awayId": "3952",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7526404260043218,
+          "lightgbm": 0.79418385485443,
+          "catboost": 0.795494302493492,
+          "candidate": 0.7671806261018597
+        },
+        "Under 3.5": {
+          "baseline": 0.749331474136038,
+          "lightgbm": 0.6970726083233107,
+          "catboost": 0.6789871473181343,
+          "candidate": 0.7071248780452957
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 8,
+        "awayRest": 8
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798321500000,
+      "historyRefreshAt": 1798321883621,
+      "captureRunId": "52013884200"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401899475",
+      "startTs": 1798380000000,
+      "capturedAt": 1798321930188,
+      "league": "Serie B",
+      "slug": "ita.2",
+      "dp": "20261227",
+      "home": "Cremonese",
+      "away": "Ascoli",
+      "homeId": "4050",
+      "awayId": "3346",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7506820281613211,
+          "lightgbm": 0.7351951178404708,
+          "catboost": 0.7533248950688526,
+          "candidate": 0.7452616095490235
+        },
+        "Under 3.5": {
+          "baseline": 0.7492782257610097,
+          "lightgbm": 0.7163314114665233,
+          "catboost": 0.7175636620531385,
+          "candidate": 0.7302494875362869
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 18,
+        "homeRest": 8.770833333333334,
+        "awayRest": 7.8125
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798321500000,
+      "historyRefreshAt": 1798321883621,
+      "captureRunId": "52013884200"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401899477",
+      "startTs": 1798380000000,
+      "capturedAt": 1798321930188,
+      "league": "Serie B",
+      "slug": "ita.2",
+      "dp": "20261227",
+      "home": "Catanzaro",
+      "away": "Empoli",
+      "homeId": "3257",
+      "awayId": "2574",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7779613687426523,
+          "lightgbm": 0.7774922654742031,
+          "catboost": 0.7757741811498401,
+          "candidate": 0.7777971825986951
+        },
+        "Under 3.5": {
+          "baseline": 0.7168170964345897,
+          "lightgbm": 0.6913784095944626,
+          "catboost": 0.676977361744096,
+          "candidate": 0.6929132556202935
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 7,
+        "awayRest": 7.90625
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798321500000,
+      "historyRefreshAt": 1798321883621,
+      "captureRunId": "52013884200"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401899479",
+      "startTs": 1798380000000,
+      "capturedAt": 1798321930188,
+      "league": "Serie B",
+      "slug": "ita.2",
+      "dp": "20261227",
+      "home": "Arezzo",
+      "away": "Vicenza",
+      "homeId": "3345",
+      "awayId": "120",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7252592250159421,
+          "lightgbm": 0.7440742142130174,
+          "catboost": 0.7362147774427511,
+          "candidate": 0.7318444712349185
+        },
+        "Under 3.5": {
+          "baseline": 0.7765397632628928,
+          "lightgbm": 0.764998797343675,
+          "catboost": 0.7586335575523004,
+          "candidate": 0.7657960398365373
+        }
+      },
+      "quality": {
+        "homeHistory": 16,
+        "awayHistory": 18,
+        "homeRest": 7,
+        "awayRest": 8
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798321500000,
+      "historyRefreshAt": 1798321883621,
+      "captureRunId": "52013884200"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401878905",
+      "startTs": 1798383600000,
+      "capturedAt": 1798321930188,
+      "league": "Pro League",
+      "slug": "bel.1",
+      "dp": "20261227",
+      "home": "Racing Genk",
+      "away": "Lommel SK",
+      "homeId": "938",
+      "awayId": "22269",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.8136042649005583,
+          "lightgbm": 0.8101702271761507,
+          "catboost": 0.7987311266173007,
+          "candidate": 0.8124023516970156
+        },
+        "Under 3.5": {
+          "baseline": 0.6301321378581837,
+          "lightgbm": 0.6997384678104599,
+          "catboost": 0.6751578470155868,
+          "candidate": 0.6571475633526256
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 11,
+        "homeRest": 7.802083333333333,
+        "awayRest": 7.802083333333333
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798321500000,
+      "historyRefreshAt": 1798321883621,
+      "captureRunId": "52013884200"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401885351",
+      "startTs": 1798385400000,
+      "capturedAt": 1798321930188,
+      "league": "Liga Portugal",
+      "slug": "por.1",
+      "dp": "20261227",
+      "home": "Santa Clara",
+      "away": "Estrela",
+      "homeId": "12215",
+      "awayId": "21610",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.748057160110322,
+          "lightgbm": 0.755091205349624,
+          "catboost": 0.7671731698874964,
+          "candidate": 0.7505190759440776
+        },
+        "Under 3.5": {
+          "baseline": 0.6966375345535318,
+          "lightgbm": 0.7186521848597401,
+          "catboost": 0.7158032707165178,
+          "candidate": 0.7081369762513234
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 6.791666666666667,
+        "awayRest": 6.895833333333333
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798321500000,
+      "historyRefreshAt": 1798321883621,
+      "captureRunId": "52013884200"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401899476",
+      "startTs": 1798388100000,
+      "capturedAt": 1798321930188,
+      "league": "Serie B",
+      "slug": "ita.2",
+      "dp": "20261227",
+      "home": "Cesena",
+      "away": "Pisa",
+      "homeId": "3337",
+      "awayId": "3956",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.723264711487591,
+          "lightgbm": 0.7619680738791093,
+          "catboost": 0.7583298289879686,
+          "candidate": 0.7368108883246224
+        },
+        "Under 3.5": {
+          "baseline": 0.7766222321332757,
+          "lightgbm": 0.7156815778491867,
+          "catboost": 0.7302193261979226,
+          "candidate": 0.7487804885720639
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 8.09375,
+        "awayRest": 8.09375
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798321500000,
+      "historyRefreshAt": 1798321883621,
+      "captureRunId": "52013884200"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401879195",
+      "startTs": 1798389000000,
+      "capturedAt": 1798321930188,
+      "league": "Premier League",
+      "slug": "eng.1",
+      "dp": "20261227",
+      "home": "Manchester United",
+      "away": "Nottingham Forest",
+      "homeId": "360",
+      "awayId": "393",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7831898727383948,
+          "lightgbm": 0.8177301428423862,
+          "catboost": 0.8211682516577605,
+          "candidate": 0.7952789672747917
+        },
+        "Under 3.5": {
+          "baseline": 0.6674310366110144,
+          "lightgbm": 0.6313608667255529,
+          "catboost": 0.6355636602436393,
+          "candidate": 0.6483106107905894
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 7,
+        "awayRest": 7.104166666666667
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798321500000,
+      "historyRefreshAt": 1798321883621,
+      "captureRunId": "52013884200"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401878904",
+      "startTs": 1798392600000,
+      "capturedAt": 1798321930188,
+      "league": "Pro League",
+      "slug": "bel.1",
+      "dp": "20261227",
+      "home": "KAA Gent",
+      "away": "Antwerp",
+      "homeId": "3611",
+      "awayId": "17544",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.8192983289234618,
+          "lightgbm": 0.7709301687571515,
+          "catboost": 0.7699356358075976,
+          "candidate": 0.8023694728652531
+        },
+        "Under 3.5": {
+          "baseline": 0.621929297576949,
+          "lightgbm": 0.7001204799476815,
+          "catboost": 0.7051633172167423,
+          "candidate": 0.671869709360825
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 6.96875,
+        "awayRest": 8.90625
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798321500000,
+      "historyRefreshAt": 1798321883621,
+      "captureRunId": "52013884200"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401878900",
+      "startTs": 1798395300000,
+      "capturedAt": 1798321930188,
+      "league": "Pro League",
+      "slug": "bel.1",
+      "dp": "20261227",
+      "home": "KV Mechelen",
+      "away": "Zulte-Waregem",
+      "homeId": "7879",
+      "awayId": "4691",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.8446055602607291,
+          "lightgbm": 0.81022321749178,
+          "catboost": 0.7991527142904099,
+          "candidate": 0.8325717402915969
+        },
+        "Under 3.5": {
+          "baseline": 0.5727149970407146,
+          "lightgbm": 0.6458682132548802,
+          "catboost": 0.647829743769152,
+          "candidate": 0.6177838450777771
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 8.135416666666666,
+        "awayRest": 8.041666666666666
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798321500000,
+      "historyRefreshAt": 1798321883621,
+      "captureRunId": "52013884200"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401899472",
+      "startTs": 1798396200000,
+      "capturedAt": 1798321930188,
+      "league": "Serie B",
+      "slug": "ita.2",
+      "dp": "20261227",
+      "home": "Sampdoria",
+      "away": "Hellas Verona",
+      "homeId": "2734",
+      "awayId": "119",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7217080404881177,
+          "lightgbm": 0.744652527174168,
+          "catboost": 0.745451109417922,
+          "candidate": 0.7297386108282353
+        },
+        "Under 3.5": {
+          "baseline": 0.7763559665387832,
+          "lightgbm": 0.7378263264054714,
+          "catboost": 0.7600787772917088,
+          "candidate": 0.7665896529905385
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 18,
+        "homeRest": 8.09375,
+        "awayRest": 8.958333333333334
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798321500000,
+      "historyRefreshAt": 1798321883621,
+      "captureRunId": "52013884200"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401878735",
+      "startTs": 1798398000000,
+      "capturedAt": 1798321930188,
+      "league": "Premier League",
+      "slug": "eng.1",
+      "dp": "20261227",
+      "home": "Crystal Palace",
+      "away": "Arsenal",
+      "homeId": "384",
+      "awayId": "359",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.8267521059916592,
+          "lightgbm": 0.8150049393705727,
+          "catboost": 0.8017479804544203,
+          "candidate": 0.822640597674279
+        },
+        "Under 3.5": {
+          "baseline": 0.5880963120012671,
+          "lightgbm": 0.6818566905922847,
+          "catboost": 0.6774609952470735,
+          "candidate": 0.6417151219487509
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 7.208333333333333,
+        "awayRest": 7.104166666666667
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798321500000,
+      "historyRefreshAt": 1798321883621,
+      "captureRunId": "52013884200"
     }
   ],
   "meta": {
@@ -18960,27 +19763,27 @@
     "message": "Acquisizione automatica completata",
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
-    "historyThrough": 1797986700000,
-    "lastHistoryRefresh": 1798290304452,
-    "historyMatches": 62674,
+    "historyThrough": 1798321500000,
+    "lastHistoryRefresh": 1798321883621,
+    "historyMatches": 62701,
     "refresh": {
       "ok": true,
       "groups": 28,
       "errors": 0,
       "conflicts": 0,
       "missingKnown": 0,
-      "found": 113,
-      "added": 0,
+      "found": 130,
+      "added": 27,
       "corrected": 0
     },
     "replay": {
       "teams": 783,
-      "trained": 59703,
-      "through": 1797986700000,
-      "retained": 59703
+      "trained": 59730,
+      "through": 1798321500000,
+      "retained": 59730
     },
     "capture": {
-      "added": 3,
+      "added": 15,
       "boards": [
         {
           "offset": 0,
@@ -18993,54 +19796,54 @@
           "count": 18
         }
       ],
-      "eligible": 29,
+      "eligible": 18,
       "standingsMissing": 0
     },
     "settlement": {
-      "checked": 10,
-      "updated": 0,
+      "checked": 21,
+      "updated": 29,
       "failed": 0
     },
     "network": {
-      "calls": 80,
+      "calls": 91,
       "failed": 0
     },
     "failures": [],
     "cohorts": {
       "github-actions": {
-        "snapshots": 382,
-        "resolved": 346,
+        "snapshots": 397,
+        "resolved": 375,
         "markets": {
           "Over 1.5": {
             "baseline": {
-              "n": 346,
-              "brier": 0.14142129799908623,
-              "logloss": 0.4567304936948505,
-              "observed": 0.8352601156069365,
-              "mean_pred": 0.7824248536589647
+              "n": 375,
+              "brier": 0.1481252729894655,
+              "logloss": 0.47243006277302063,
+              "observed": 0.824,
+              "mean_pred": 0.7823300911466514
             },
             "candidate": {
-              "n": 346,
-              "brier": 0.14076820019151565,
-              "logloss": 0.455275478593188,
-              "observed": 0.8352601156069365,
-              "mean_pred": 0.7820326416507934
+              "n": 375,
+              "brier": 0.14749967843805178,
+              "logloss": 0.4709400929460578,
+              "observed": 0.824,
+              "mean_pred": 0.7818214816192072
             }
           },
           "Under 3.5": {
             "baseline": {
-              "n": 346,
-              "brier": 0.22913834897101837,
-              "logloss": 0.6504871481004176,
-              "observed": 0.630057803468208,
-              "mean_pred": 0.6723570176309068
+              "n": 375,
+              "brier": 0.22675882166420544,
+              "logloss": 0.6454587856304921,
+              "observed": 0.6373333333333333,
+              "mean_pred": 0.6730281267881916
             },
             "candidate": {
-              "n": 346,
-              "brier": 0.22910901346192553,
-              "logloss": 0.6507152001953814,
-              "observed": 0.630057803468208,
-              "mean_pred": 0.6793262781470858
+              "n": 375,
+              "brier": 0.22660793796929415,
+              "logloss": 0.6454301213889401,
+              "observed": 0.6373333333333333,
+              "mean_pred": 0.6799831464472292
             }
           }
         }
@@ -19084,6 +19887,6 @@
         }
       }
     },
-    "lastRun": "2026-12-26T13:05:58.651Z"
+    "lastRun": "2026-12-26T21:52:10.259Z"
   }
 }
