@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-25T22:57:38.802Z",
+  "exportedAt": "2026-12-26T05:55:11.601Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -10347,7 +10347,7 @@
       "historyThrough": 1797034500000,
       "historyRefreshAt": 1797040432913,
       "captureRunId": "48915762325",
-      "lastCheckAt": 1798239421450
+      "lastCheckAt": 1798264472599
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -18841,7 +18841,7 @@
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
     "historyThrough": 1797986700000,
-    "lastHistoryRefresh": 1798239421450,
+    "lastHistoryRefresh": 1798264472599,
     "historyMatches": 62674,
     "refresh": {
       "ok": true,
@@ -18849,7 +18849,7 @@
       "errors": 0,
       "conflicts": 0,
       "missingKnown": 0,
-      "found": 130,
+      "found": 114,
       "added": 0,
       "corrected": 0
     },
@@ -18860,17 +18860,17 @@
       "retained": 59703
     },
     "capture": {
-      "added": 26,
+      "added": 0,
       "boards": [
         {
           "offset": 0,
           "status": "LIVE REALE",
-          "count": 0
+          "count": 30
         },
         {
           "offset": 1,
           "status": "LIVE REALE",
-          "count": 30
+          "count": 18
         }
       ],
       "eligible": 30,
@@ -18882,7 +18882,7 @@
       "failed": 0
     },
     "network": {
-      "calls": 70,
+      "calls": 71,
       "failed": 0
     },
     "failures": [],
@@ -18964,6 +18964,6 @@
         }
       }
     },
-    "lastRun": "2026-12-25T22:57:38.802Z"
+    "lastRun": "2026-12-26T05:55:11.601Z"
   }
 }
