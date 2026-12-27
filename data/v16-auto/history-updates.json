@@ -1,5 +1,5 @@
 {
-  "lastRefresh": 1798321883621,
+  "lastRefresh": 1798350402962,
   "events": [
     {
       "id": "401841329",
@@ -11025,6 +11025,51 @@
       "aId": "257",
       "aName": "Rangers",
       "aScore": 4
+    },
+    {
+      "id": "401878898",
+      "ts": 1798314300000,
+      "date": "2026-12-26T19:45Z",
+      "slug": "bel.1",
+      "compName": "Pro League",
+      "kind": "Campionato",
+      "flag": "🇧🇪",
+      "hId": "559",
+      "hName": "Standard Liege",
+      "hScore": 0,
+      "aId": "5807",
+      "aName": "Union St.-Gilloise",
+      "aScore": 3
+    },
+    {
+      "id": "401878899",
+      "ts": 1798314300000,
+      "date": "2026-12-26T19:45Z",
+      "slug": "bel.1",
+      "compName": "Pro League",
+      "kind": "Campionato",
+      "flag": "🇧🇪",
+      "hId": "131235",
+      "hName": "RAAL La Louvière",
+      "hScore": 0,
+      "aId": "13450",
+      "aName": "Waasland-Beveren",
+      "aScore": 1
+    },
+    {
+      "id": "401878732",
+      "ts": 1798315200000,
+      "date": "2026-12-26T20:00Z",
+      "slug": "eng.1",
+      "compName": "Premier League",
+      "kind": "Campionato",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "hId": "361",
+      "hName": "Newcastle United",
+      "hScore": 1,
+      "aId": "382",
+      "aName": "Manchester City",
+      "aScore": 2
     }
   ]
 }
