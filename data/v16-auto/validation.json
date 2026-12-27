@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-27T05:47:22.644Z",
+  "exportedAt": "2026-12-27T13:19:51.382Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -5277,7 +5277,7 @@
       "historyThrough": 1796497200000,
       "historyRefreshAt": 1796497692254,
       "captureRunId": "47557777680",
-      "lastCheckAt": 1797769143254
+      "lastCheckAt": 1798377552495
     },
     {
       "version": "16-shadow-2026-12-02-a",
@@ -17203,7 +17203,7 @@
       "historyThrough": 1797714900000,
       "historyRefreshAt": 1797715184629,
       "captureRunId": "50541051584",
-      "lastCheckAt": 1798290304452,
+      "lastCheckAt": 1798377552495,
       "result": {
         "h": 2,
         "a": 2,
@@ -17250,7 +17250,7 @@
       "historyThrough": 1797714900000,
       "historyRefreshAt": 1797715184629,
       "captureRunId": "50541051584",
-      "lastCheckAt": 1798290304452,
+      "lastCheckAt": 1798377552495,
       "result": {
         "h": 0,
         "a": 3,
@@ -17297,7 +17297,7 @@
       "historyThrough": 1797714900000,
       "historyRefreshAt": 1797715184629,
       "captureRunId": "50541051584",
-      "lastCheckAt": 1798290304452,
+      "lastCheckAt": 1798377552495,
       "result": {
         "h": 1,
         "a": 1,
@@ -19771,7 +19771,7 @@
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
     "historyThrough": 1798329600000,
-    "lastHistoryRefresh": 1798350402962,
+    "lastHistoryRefresh": 1798377552495,
     "historyMatches": 62704,
     "refresh": {
       "ok": true,
@@ -19780,7 +19780,7 @@
       "conflicts": 0,
       "missingKnown": 0,
       "found": 83,
-      "added": 3,
+      "added": 0,
       "corrected": 0
     },
     "replay": {
@@ -19803,16 +19803,16 @@
           "count": 3
         }
       ],
-      "eligible": 18,
+      "eligible": 8,
       "standingsMissing": 0
     },
     "settlement": {
-      "checked": 1,
-      "updated": 1,
+      "checked": 4,
+      "updated": 0,
       "failed": 0
     },
     "network": {
-      "calls": 70,
+      "calls": 73,
       "failed": 0
     },
     "failures": [],
@@ -19894,6 +19894,6 @@
         }
       }
     },
-    "lastRun": "2026-12-27T05:47:22.644Z"
+    "lastRun": "2026-12-27T13:19:51.382Z"
   }
 }
