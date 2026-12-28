@@ -1,5 +1,5 @@
 {
-  "lastRefresh": 1798439791965,
+  "lastRefresh": 1798496937199,
   "events": [
     {
       "id": "401841329",
@@ -11340,6 +11340,21 @@
       "aId": "359",
       "aName": "Arsenal",
       "aScore": 1
+    },
+    {
+      "id": "401885354",
+      "ts": 1798480800000,
+      "date": "2026-12-28T18:00Z",
+      "slug": "por.1",
+      "compName": "Liga Portugal",
+      "kind": "Campionato",
+      "flag": "🇵🇹",
+      "hId": "552",
+      "hName": "Maritimo",
+      "hScore": 0,
+      "aId": "2994",
+      "aName": "Braga",
+      "aScore": 2
     }
   ]
 }
