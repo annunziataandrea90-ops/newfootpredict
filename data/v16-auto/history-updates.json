@@ -1,5 +1,5 @@
 {
-  "lastRefresh": 1798409853540,
+  "lastRefresh": 1798439791965,
   "events": [
     {
       "id": "401841329",
@@ -11309,6 +11309,36 @@
       "hScore": 2,
       "aId": "4691",
       "aName": "Zulte-Waregem",
+      "aScore": 1
+    },
+    {
+      "id": "401899472",
+      "ts": 1798396200000,
+      "date": "2026-12-27T18:30Z",
+      "slug": "ita.2",
+      "compName": "Serie B",
+      "kind": "Campionato",
+      "flag": "🇮🇹",
+      "hId": "2734",
+      "hName": "Sampdoria",
+      "hScore": 2,
+      "aId": "119",
+      "aName": "Hellas Verona",
+      "aScore": 3
+    },
+    {
+      "id": "401878735",
+      "ts": 1798398000000,
+      "date": "2026-12-27T19:00Z",
+      "slug": "eng.1",
+      "compName": "Premier League",
+      "kind": "Campionato",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "hId": "384",
+      "hName": "Crystal Palace",
+      "hScore": 1,
+      "aId": "359",
+      "aName": "Arsenal",
       "aScore": 1
     }
   ]

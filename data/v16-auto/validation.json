@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-27T22:18:19.329Z",
+  "exportedAt": "2026-12-28T06:37:18.918Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -19036,7 +19036,7 @@
       "historyThrough": 1797986700000,
       "historyRefreshAt": 1798239421450,
       "captureRunId": "51860705005",
-      "lastCheckAt": 1798350402962,
+      "lastCheckAt": 1798439791965,
       "result": {
         "h": 1,
         "a": 2,
@@ -20016,49 +20016,49 @@
     "message": "Acquisizione automatica completata",
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
-    "historyThrough": 1798409700000,
-    "lastHistoryRefresh": 1798409853540,
-    "historyMatches": 62720,
+    "historyThrough": 1798412400000,
+    "lastHistoryRefresh": 1798439791965,
+    "historyMatches": 62722,
     "refresh": {
       "ok": true,
       "groups": 28,
       "errors": 0,
       "conflicts": 0,
       "missingKnown": 0,
-      "found": 92,
-      "added": 16,
+      "found": 55,
+      "added": 2,
       "corrected": 0
     },
     "replay": {
       "teams": 783,
-      "trained": 59749,
-      "through": 1798409700000,
-      "retained": 59749
+      "trained": 59751,
+      "through": 1798412400000,
+      "retained": 59751
     },
     "capture": {
-      "added": 3,
+      "added": 0,
       "boards": [
         {
           "offset": 0,
           "status": "LIVE REALE",
-          "count": 18
+          "count": 3
         },
         {
           "offset": 1,
           "status": "LIVE REALE",
-          "count": 3
+          "count": 17
         }
       ],
       "eligible": 3,
       "standingsMissing": 0
     },
     "settlement": {
-      "checked": 15,
-      "updated": 18,
+      "checked": 1,
+      "updated": 0,
       "failed": 0
     },
     "network": {
-      "calls": 84,
+      "calls": 68,
       "failed": 0
     },
     "failures": [],
@@ -20140,6 +20140,6 @@
         }
       }
     },
-    "lastRun": "2026-12-27T22:18:19.329Z"
+    "lastRun": "2026-12-28T06:37:18.918Z"
   }
 }
