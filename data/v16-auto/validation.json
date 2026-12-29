@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-29T07:09:49.412Z",
+  "exportedAt": "2026-12-29T19:59:26.835Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -20710,6 +20710,446 @@
       "historyThrough": 1798495200000,
       "historyRefreshAt": 1798496937199,
       "captureRunId": "52399271863"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401878730",
+      "startTs": 1798659000000,
+      "capturedAt": 1798574366771,
+      "league": "Premier League",
+      "slug": "eng.1",
+      "dp": "20261230",
+      "home": "Coventry City",
+      "away": "Brentford",
+      "homeId": "388",
+      "awayId": "337",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7827855305616059,
+          "lightgbm": 0.7350926151373061,
+          "catboost": 0.7771141246743815,
+          "candidate": 0.7660930101631009
+        },
+        "Under 3.5": {
+          "baseline": 0.6557569449739079,
+          "lightgbm": 0.6907532796442324,
+          "catboost": 0.6985204675113825,
+          "candidate": 0.6814150584963927
+        }
+      },
+      "quality": {
+        "homeHistory": 17,
+        "awayHistory": 20,
+        "homeRest": 3.2291666666666665,
+        "awayRest": 4.1875
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798505100000,
+      "historyRefreshAt": 1798574319104,
+      "captureRunId": "52601865306"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401879187",
+      "startTs": 1798659000000,
+      "capturedAt": 1798574366771,
+      "league": "Premier League",
+      "slug": "eng.1",
+      "dp": "20261230",
+      "home": "Newcastle United",
+      "away": "Nottingham Forest",
+      "homeId": "361",
+      "awayId": "393",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7608639913179694,
+          "lightgbm": 0.775934010510543,
+          "catboost": 0.7674527233744237,
+          "candidate": 0.7661384980353703
+        },
+        "Under 3.5": {
+          "baseline": 0.713580473318946,
+          "lightgbm": 0.7007801673401971,
+          "catboost": 0.7034115134818429,
+          "candidate": 0.7074790974166842
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 3.9791666666666665,
+        "awayRest": 3.125
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798505100000,
+      "historyRefreshAt": 1798574319104,
+      "captureRunId": "52601865306"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401879188",
+      "startTs": 1798659000000,
+      "capturedAt": 1798574366771,
+      "league": "Premier League",
+      "slug": "eng.1",
+      "dp": "20261230",
+      "home": "Manchester United",
+      "away": "Sunderland",
+      "homeId": "360",
+      "awayId": "366",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7788878222622582,
+          "lightgbm": 0.7745972475954809,
+          "catboost": 0.7946907773837686,
+          "candidate": 0.7773861211288862
+        },
+        "Under 3.5": {
+          "baseline": 0.6823368971338247,
+          "lightgbm": 0.694282089468897,
+          "catboost": 0.6765850589081489,
+          "candidate": 0.6788857941984192
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 3.125,
+        "awayRest": 4.1875
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798505100000,
+      "historyRefreshAt": 1798574319104,
+      "captureRunId": "52601865306"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401879191",
+      "startTs": 1798659000000,
+      "capturedAt": 1798574366771,
+      "league": "Premier League",
+      "slug": "eng.1",
+      "dp": "20261230",
+      "home": "Fulham",
+      "away": "Arsenal",
+      "homeId": "370",
+      "awayId": "359",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7631266952069832,
+          "lightgbm": 0.6848784367387508,
+          "catboost": 0.7164358545277043,
+          "candidate": 0.7357398047431019
+        },
+        "Under 3.5": {
+          "baseline": 0.682746936014707,
+          "lightgbm": 0.7655293231741047,
+          "catboost": 0.7608272768875964,
+          "candidate": 0.7295951405384407
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 4.1875,
+        "awayRest": 3.0208333333333335
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798505100000,
+      "historyRefreshAt": 1798574319104,
+      "captureRunId": "52601865306"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401879193",
+      "startTs": 1798659000000,
+      "capturedAt": 1798574366771,
+      "league": "Premier League",
+      "slug": "eng.1",
+      "dp": "20261230",
+      "home": "Crystal Palace",
+      "away": "AFC Bournemouth",
+      "homeId": "384",
+      "awayId": "349",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7994851894309895,
+          "lightgbm": 0.7480667162605045,
+          "catboost": 0.7729586146512615,
+          "candidate": 0.7814887238213197
+        },
+        "Under 3.5": {
+          "baseline": 0.6508014459436596,
+          "lightgbm": 0.719602572651597,
+          "catboost": 0.684026292432361,
+          "candidate": 0.6707363538368805
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 3.0208333333333335,
+        "awayRest": 4.1875
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798505100000,
+      "historyRefreshAt": 1798574319104,
+      "captureRunId": "52601865306"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401878291",
+      "startTs": 1798659900000,
+      "capturedAt": 1798574366771,
+      "league": "Premiership",
+      "slug": "sco.1",
+      "dp": "20261230",
+      "home": "St Johnstone",
+      "away": "Heart of Midlothian",
+      "homeId": "267",
+      "awayId": "262",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.8828694709904229,
+          "lightgbm": 0.8830227912842576,
+          "catboost": 0.8833116622803462,
+          "candidate": 0.882923133093265
+        },
+        "Under 3.5": {
+          "baseline": 0.50669560526784,
+          "lightgbm": 0.47541978819230396,
+          "catboost": 0.5557269652999844,
+          "candidate": 0.5361144212871266
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 4.197916666666667,
+        "awayRest": 3.3229166666666665
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798505100000,
+      "historyRefreshAt": 1798574319104,
+      "captureRunId": "52601865306"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401878292",
+      "startTs": 1798659900000,
+      "capturedAt": 1798574366771,
+      "league": "Premiership",
+      "slug": "sco.1",
+      "dp": "20261230",
+      "home": "Rangers",
+      "away": "Dundee",
+      "homeId": "257",
+      "awayId": "261",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.8351326478273752,
+          "lightgbm": 0.85752123383634,
+          "catboost": 0.8458576941393361,
+          "candidate": 0.8429686529305128
+        },
+        "Under 3.5": {
+          "baseline": 0.5976161974678506,
+          "lightgbm": 0.5625617824462246,
+          "catboost": 0.5498785518229706,
+          "candidate": 0.5689736100809226
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 4.083333333333333,
+        "awayRest": 4.197916666666667
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798505100000,
+      "historyRefreshAt": 1798574319104,
+      "captureRunId": "52601865306"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401878293",
+      "startTs": 1798659900000,
+      "capturedAt": 1798574366771,
+      "league": "Premiership",
+      "slug": "sco.1",
+      "dp": "20261230",
+      "home": "Kilmarnock",
+      "away": "Falkirk",
+      "homeId": "260",
+      "awayId": "254",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7651838640972027,
+          "lightgbm": 0.7083649426511658,
+          "catboost": 0.7265755176284538,
+          "candidate": 0.7452972415910898
+        },
+        "Under 3.5": {
+          "baseline": 0.7085878364081848,
+          "lightgbm": 0.72385484402985,
+          "catboost": 0.7363034549770061,
+          "candidate": 0.7252172075494776
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 4.083333333333333,
+        "awayRest": 4.197916666666667
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798505100000,
+      "historyRefreshAt": 1798574319104,
+      "captureRunId": "52601865306"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401878294",
+      "startTs": 1798659900000,
+      "capturedAt": 1798574366771,
+      "league": "Premiership",
+      "slug": "sco.1",
+      "dp": "20261230",
+      "home": "Hibernian",
+      "away": "St Mirren",
+      "homeId": "258",
+      "awayId": "250",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.8001804212430589,
+          "lightgbm": 0.7813870504363956,
+          "catboost": 0.756812521237836,
+          "candidate": 0.7936027414607267
+        },
+        "Under 3.5": {
+          "baseline": 0.6582675719388684,
+          "lightgbm": 0.6897364944202329,
+          "catboost": 0.6890761470379339,
+          "candidate": 0.6767527169983076
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 3.3229166666666665,
+        "awayRest": 4.197916666666667
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798505100000,
+      "historyRefreshAt": 1798574319104,
+      "captureRunId": "52601865306"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401878295",
+      "startTs": 1798659900000,
+      "capturedAt": 1798574366771,
+      "league": "Premiership",
+      "slug": "sco.1",
+      "dp": "20261230",
+      "home": "Dundee United",
+      "away": "Celtic",
+      "homeId": "264",
+      "awayId": "256",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.8049231120495124,
+          "lightgbm": 0.8304116709635391,
+          "catboost": 0.8052333016375298,
+          "candidate": 0.8138441076694216
+        },
+        "Under 3.5": {
+          "baseline": 0.6520028392354255,
+          "lightgbm": 0.6445464093583289,
+          "catboost": 0.6288596392964926,
+          "candidate": 0.6381169192720657
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 4.197916666666667,
+        "awayRest": 4.197916666666667
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798505100000,
+      "historyRefreshAt": 1798574319104,
+      "captureRunId": "52601865306"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401878296",
+      "startTs": 1798659900000,
+      "capturedAt": 1798574366771,
+      "league": "Premiership",
+      "slug": "sco.1",
+      "dp": "20261230",
+      "home": "Aberdeen",
+      "away": "Motherwell",
+      "homeId": "263",
+      "awayId": "266",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7579909990772935,
+          "lightgbm": 0.7271395855349801,
+          "catboost": 0.7253536494522919,
+          "candidate": 0.7471930043374839
+        },
+        "Under 3.5": {
+          "baseline": 0.7158103317638261,
+          "lightgbm": 0.7245127266186897,
+          "catboost": 0.7197018352896255,
+          "candidate": 0.7181452338793057
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 4.197916666666667,
+        "awayRest": 4.197916666666667
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798505100000,
+      "historyRefreshAt": 1798574319104,
+      "captureRunId": "52601865306"
     }
   ],
   "meta": {
@@ -20718,7 +21158,7 @@
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
     "historyThrough": 1798505100000,
-    "lastHistoryRefresh": 1798528149027,
+    "lastHistoryRefresh": 1798574319104,
     "historyMatches": 62725,
     "refresh": {
       "ok": true,
@@ -20727,7 +21167,7 @@
       "conflicts": 0,
       "missingKnown": 0,
       "found": 53,
-      "added": 2,
+      "added": 0,
       "corrected": 0
     },
     "replay": {
@@ -20737,7 +21177,7 @@
       "retained": 59754
     },
     "capture": {
-      "added": 0,
+      "added": 11,
       "boards": [
         {
           "offset": 0,
@@ -20750,22 +21190,22 @@
           "count": 14
         }
       ],
-      "eligible": 17,
+      "eligible": 11,
       "standingsMissing": 0
     },
     "settlement": {
-      "checked": 2,
-      "updated": 1,
+      "checked": 0,
+      "updated": 0,
       "failed": 0
     },
     "network": {
-      "calls": 70,
+      "calls": 68,
       "failed": 0
     },
     "failures": [],
     "cohorts": {
       "github-actions": {
-        "snapshots": 417,
+        "snapshots": 428,
         "resolved": 397,
         "markets": {
           "Over 1.5": {
@@ -20841,6 +21281,6 @@
         }
       }
     },
-    "lastRun": "2026-12-29T07:09:49.412Z"
+    "lastRun": "2026-12-29T19:59:26.835Z"
   }
 }
