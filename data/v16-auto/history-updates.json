@@ -1,5 +1,5 @@
 {
-  "lastRefresh": 1798496937199,
+  "lastRefresh": 1798528149027,
   "events": [
     {
       "id": "401841329",
@@ -11355,6 +11355,36 @@
       "aId": "2994",
       "aName": "Braga",
       "aScore": 2
+    },
+    {
+      "id": "401885355",
+      "ts": 1798483500000,
+      "date": "2026-12-28T18:45Z",
+      "slug": "por.1",
+      "compName": "Liga Portugal",
+      "kind": "Campionato",
+      "flag": "🇵🇹",
+      "hId": "3699",
+      "hName": "Gil Vicente",
+      "hScore": 1,
+      "aId": "15784",
+      "aName": "Arouca",
+      "aScore": 1
+    },
+    {
+      "id": "401885352",
+      "ts": 1798490700000,
+      "date": "2026-12-28T20:45Z",
+      "slug": "por.1",
+      "compName": "Liga Portugal",
+      "kind": "Campionato",
+      "flag": "🇵🇹",
+      "hId": "437",
+      "hName": "FC Porto",
+      "hScore": 3,
+      "aId": "3472",
+      "aName": "C.D. Nacional",
+      "aScore": 1
     }
   ]
 }
