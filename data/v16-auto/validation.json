@@ -1,6 +1,6 @@
 {
   "version": "16-shadow-2026-12-02-a",
-  "exportedAt": "2026-12-31T19:52:32.321Z",
+  "exportedAt": "2027-01-01T06:56:41.516Z",
   "snapshots": [
     {
       "version": "16-shadow-2026-12-02-a",
@@ -20869,7 +20869,7 @@
       "historyThrough": 1798505100000,
       "historyRefreshAt": 1798574319104,
       "captureRunId": "52601865306",
-      "lastCheckAt": 1798698224960,
+      "lastCheckAt": 1798786569905,
       "result": {
         "h": 1,
         "a": 3,
@@ -20916,7 +20916,7 @@
       "historyThrough": 1798505100000,
       "historyRefreshAt": 1798574319104,
       "captureRunId": "52601865306",
-      "lastCheckAt": 1798698224960,
+      "lastCheckAt": 1798786569905,
       "result": {
         "h": 2,
         "a": 2,
@@ -20963,7 +20963,7 @@
       "historyThrough": 1798505100000,
       "historyRefreshAt": 1798574319104,
       "captureRunId": "52601865306",
-      "lastCheckAt": 1798698224960,
+      "lastCheckAt": 1798786569905,
       "result": {
         "h": 2,
         "a": 0,
@@ -21010,7 +21010,7 @@
       "historyThrough": 1798505100000,
       "historyRefreshAt": 1798574319104,
       "captureRunId": "52601865306",
-      "lastCheckAt": 1798698224960,
+      "lastCheckAt": 1798786569905,
       "result": {
         "h": 1,
         "a": 2,
@@ -21057,7 +21057,7 @@
       "historyThrough": 1798505100000,
       "historyRefreshAt": 1798574319104,
       "captureRunId": "52601865306",
-      "lastCheckAt": 1798698224960,
+      "lastCheckAt": 1798786569905,
       "result": {
         "h": 0,
         "a": 2,
@@ -21104,7 +21104,7 @@
       "historyThrough": 1798505100000,
       "historyRefreshAt": 1798574319104,
       "captureRunId": "52601865306",
-      "lastCheckAt": 1798698224960,
+      "lastCheckAt": 1798786569905,
       "result": {
         "h": 0,
         "a": 0,
@@ -21151,7 +21151,7 @@
       "historyThrough": 1798505100000,
       "historyRefreshAt": 1798574319104,
       "captureRunId": "52601865306",
-      "lastCheckAt": 1798698224960,
+      "lastCheckAt": 1798786569905,
       "result": {
         "h": 3,
         "a": 0,
@@ -21198,7 +21198,7 @@
       "historyThrough": 1798505100000,
       "historyRefreshAt": 1798574319104,
       "captureRunId": "52601865306",
-      "lastCheckAt": 1798698224960,
+      "lastCheckAt": 1798786569905,
       "result": {
         "h": 2,
         "a": 1,
@@ -21245,7 +21245,7 @@
       "historyThrough": 1798505100000,
       "historyRefreshAt": 1798574319104,
       "captureRunId": "52601865306",
-      "lastCheckAt": 1798698224960,
+      "lastCheckAt": 1798786569905,
       "result": {
         "h": 1,
         "a": 0,
@@ -21292,7 +21292,7 @@
       "historyThrough": 1798505100000,
       "historyRefreshAt": 1798574319104,
       "captureRunId": "52601865306",
-      "lastCheckAt": 1798698224960,
+      "lastCheckAt": 1798786569905,
       "result": {
         "h": 1,
         "a": 2,
@@ -21339,7 +21339,7 @@
       "historyThrough": 1798505100000,
       "historyRefreshAt": 1798574319104,
       "captureRunId": "52601865306",
-      "lastCheckAt": 1798698224960,
+      "lastCheckAt": 1798786569905,
       "result": {
         "h": 1,
         "a": 1,
@@ -21386,7 +21386,7 @@
       "historyThrough": 1798591500000,
       "historyRefreshAt": 1798612231525,
       "captureRunId": "52695090595",
-      "lastCheckAt": 1798698224960,
+      "lastCheckAt": 1798786569905,
       "result": {
         "h": 0,
         "a": 4,
@@ -21433,7 +21433,7 @@
       "historyThrough": 1798591500000,
       "historyRefreshAt": 1798612231525,
       "captureRunId": "52695090595",
-      "lastCheckAt": 1798698224960,
+      "lastCheckAt": 1798786569905,
       "result": {
         "h": 2,
         "a": 5,
@@ -21480,7 +21480,7 @@
       "historyThrough": 1798591500000,
       "historyRefreshAt": 1798612231525,
       "captureRunId": "52695090595",
-      "lastCheckAt": 1798698224960,
+      "lastCheckAt": 1798786569905,
       "result": {
         "h": 1,
         "a": 1,
@@ -21967,6 +21967,46 @@
       "historyThrough": 1798676100000,
       "historyRefreshAt": 1798746705357,
       "captureRunId": "53028514473"
+    },
+    {
+      "version": "16-shadow-2026-12-02-a",
+      "id": "401879182",
+      "startTs": 1798833600000,
+      "capturedAt": 1798786601240,
+      "league": "Premier League",
+      "slug": "eng.1",
+      "dp": "20270101",
+      "home": "Leeds United",
+      "away": "Everton",
+      "homeId": "357",
+      "awayId": "368",
+      "markets": {
+        "Over 1.5": {
+          "baseline": 0.7443387788199086,
+          "lightgbm": 0.7283924075675194,
+          "catboost": 0.7507179397649949,
+          "candidate": 0.7387575488815724
+        },
+        "Under 3.5": {
+          "baseline": 0.7376153675921318,
+          "lightgbm": 0.7250791196208499,
+          "catboost": 0.7325543677685327,
+          "candidate": 0.7345787676979723
+        }
+      },
+      "quality": {
+        "homeHistory": 20,
+        "awayHistory": 20,
+        "homeRest": 3.0208333333333335,
+        "awayRest": 2.9895833333333335
+      },
+      "oddsAvailable": false,
+      "lineupsAvailable": false,
+      "captureSource": "github-actions",
+      "captureProtocol": "V16-auto-replay-v1",
+      "historyThrough": 1798676100000,
+      "historyRefreshAt": 1798786569905,
+      "captureRunId": "53103578749"
     }
   ],
   "meta": {
@@ -21975,11 +22015,11 @@
     "protocol": "V16-auto-replay-v1",
     "seedMatches": 61966,
     "historyThrough": 1798676100000,
-    "lastHistoryRefresh": 1798746705357,
+    "lastHistoryRefresh": 1798786569905,
     "historyMatches": 62756,
     "refresh": {
       "ok": true,
-      "groups": 28,
+      "groups": 56,
       "errors": 0,
       "conflicts": 0,
       "missingKnown": 0,
@@ -21994,35 +22034,35 @@
       "retained": 59785
     },
     "capture": {
-      "added": 12,
+      "added": 1,
       "boards": [
         {
           "offset": 0,
           "status": "LIVE REALE",
-          "count": 0
+          "count": 13
         },
         {
           "offset": 1,
           "status": "LIVE REALE",
-          "count": 13
+          "count": 26
         }
       ],
-      "eligible": 12,
+      "eligible": 13,
       "standingsMissing": 0
     },
     "settlement": {
-      "checked": 14,
+      "checked": 3,
       "updated": 0,
       "failed": 0
     },
     "network": {
-      "calls": 80,
+      "calls": 102,
       "failed": 0
     },
     "failures": [],
     "cohorts": {
       "github-actions": {
-        "snapshots": 443,
+        "snapshots": 444,
         "resolved": 428,
         "markets": {
           "Over 1.5": {
@@ -22098,6 +22138,6 @@
         }
       }
     },
-    "lastRun": "2026-12-31T19:52:32.321Z"
+    "lastRun": "2027-01-01T06:56:41.516Z"
   }
 }
