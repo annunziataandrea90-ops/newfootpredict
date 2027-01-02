@@ -1,5 +1,5 @@
 {
-  "lastRefresh": 1798833197869,
+  "lastRefresh": 1798870715184,
   "events": [
     {
       "id": "401841329",
@@ -12015,6 +12015,36 @@
       "aId": "358",
       "aName": "Bolton Wanderers",
       "aScore": 2
+    },
+    {
+      "id": "401879663",
+      "ts": 1798824600000,
+      "date": "2027-01-01T17:30Z",
+      "slug": "eng.2",
+      "compName": "Championship",
+      "kind": "Campionato",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "hId": "379",
+      "hName": "Burnley",
+      "hScore": 4,
+      "aId": "398",
+      "aName": "Sheffield United",
+      "aScore": 2
+    },
+    {
+      "id": "401879182",
+      "ts": 1798833600000,
+      "date": "2027-01-01T20:00Z",
+      "slug": "eng.1",
+      "compName": "Premier League",
+      "kind": "Campionato",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "hId": "357",
+      "hName": "Leeds United",
+      "hScore": 3,
+      "aId": "368",
+      "aName": "Everton",
+      "aScore": 1
     }
   ]
 }
